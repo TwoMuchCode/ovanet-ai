@@ -5,7 +5,7 @@ C6 fusion. The production predict() loads weights/fusion_v2.joblib (trained
 in ovanet/fusion/train.py on radiomics + graph-stat features ONLY -- e_gnn
 excluded, see fusion/features.py for why).
 
-Attribution and the baseline vote are computed directly here, inline,
+Attribution is computed directly here, inline,
 from the real fitted model -- not from a separate module -- so there is
 exactly one source of truth and no risk of it drifting out of sync with
 whatever model version is actually loaded.
@@ -13,14 +13,17 @@ whatever model version is actually loaded.
 
 import numpy as np
 import joblib
+from pathlib import Path
 
-from ovanet.contracts import FusionResult, TopFeature, BaselineVote
+from ovanet.contracts import FusionResult, TopFeature
 from ovanet.fusion.features import FEATURE_COLS
+from ovanet.fusion.baseline_vote import baseline_vote
 
-MODEL_PATH = "weights/fusion_v2.joblib"
-SCALER_PATH = "weights/fusion_scaler_v2.joblib"
-FEATURE_COLS_PATH = "weights/fusion_feature_cols_v2.joblib"
-BANDS_PATH = "weights/fusion_bands_v2.joblib"
+WEIGHTS = Path(__file__).resolve().parents[2] / "weights"
+MODEL_PATH = WEIGHTS / "fusion_v2.joblib"
+SCALER_PATH = WEIGHTS / "fusion_scaler_v2.joblib"
+FEATURE_COLS_PATH = WEIGHTS / "fusion_feature_cols_v2.joblib"
+BANDS_PATH = WEIGHTS / "fusion_bands_v2.joblib"
 
 _model = None
 _scaler = None
@@ -42,10 +45,14 @@ def _family_of(feature_name: str) -> str:
 def _lazy_load():
     global _model, _scaler, _feature_cols, _bands
     if _model is None:
-        _model = joblib.load(MODEL_PATH)
+        columns = joblib.load(FEATURE_COLS_PATH)
+        if list(columns) != FEATURE_COLS:
+            raise ValueError("Fusion v2 feature order does not match the saved model")
+        _feature_cols = columns
         _scaler = joblib.load(SCALER_PATH)
-        _feature_cols = joblib.load(FEATURE_COLS_PATH)
         _bands = joblib.load(BANDS_PATH)
+        _model = joblib.load(MODEL_PATH)
+
 
 
 def band_from_score(score: float) -> str:
@@ -102,6 +109,6 @@ def predict(feature_dict: dict) -> FusionResult:
         band=band,
         family_attribution=family_totals,
         top_features=top_features[:5],
-        baseline_vote=BaselineVote(votes_pcos=0, of=5, label="see A0 baseline in evaluation table"),
+        baseline_vote=baseline_vote(feature_dict),
         model_version="fusion-v2-radiomics-graph-only",
     )

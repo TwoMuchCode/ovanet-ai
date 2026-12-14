@@ -17,12 +17,10 @@ Dropping them is both more honest and strictly simpler.
 import numpy as np
 import pandas as pd
 
+from ovanet.contracts import GRAPH_STAT_NAMES
+
 RADIOMICS_COLS = ["rad_mean", "rad_std", "rad_entropy", "rad_glcm_contrast", "rad_glcm_homogeneity"]
-GRAPH_STAT_COLS = [
-    "graph_n_follicles", "graph_mean_nn_dist_rel", "graph_std_nn_dist_rel",
-    "graph_mean_degree", "graph_clustering_coeff", "graph_peripheral_index",
-    "graph_size_cv", "graph_follicle_area_fraction",
-]
+GRAPH_STAT_COLS = [f"graph_{name}" for name in GRAPH_STAT_NAMES]
 FEATURE_COLS = RADIOMICS_COLS + GRAPH_STAT_COLS
 
 

@@ -105,15 +105,3 @@ def gcn_embed(graph) -> np.ndarray:
         embed = _default_model(x_t, adj_t)
 
     return embed.numpy().astype(np.float32)
-
-# ---------------------------------------------------------------------------
-# is_trained() -- used by pipeline.py/app to know whether gcn_embed() output
-# is a real learned embedding or just an untrained/random-init forward pass.
-# No final GCN has been trained yet (see docs/DECISIONS.md, issue E), so this
-# currently always returns False until weights/gcn_v1.pt exists.
-# ---------------------------------------------------------------------------
-
-import os
-
-def is_trained() -> bool:
-    return os.path.exists("weights/gcn_v1.pt")

@@ -39,7 +39,10 @@ def explain_prediction(x_row: np.ndarray, X_background: np.ndarray, feature_cols
     """
     import shap  # heavy; imported lazily so family_of() works without it
 
-    model = joblib.load("weights/fusion_v1.joblib")
+    from ovanet.fusion.model import MODEL_PATH, FEATURE_COLS
+    if list(feature_cols) != FEATURE_COLS:
+        raise ValueError("SHAP requires ordered fusion v2 features")
+    model = joblib.load(MODEL_PATH)
 
     background = shap.kmeans(X_background, 10)
     explainer = shap.KernelExplainer(lambda x: model.predict_proba(x)[:, 1], background)

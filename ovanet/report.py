@@ -1,7 +1,7 @@
 """
 ovanet/report.py
 
-PDF export of a single analysis result: risk score, key features, SHAP-style
+PDF export of a single analysis result: risk score, key features, coefficient-based
 family attribution, and disclaimers. Uses ReportLab.
 """
 
@@ -12,6 +12,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from datetime import datetime
 import io
+from xml.sax.saxutils import escape
 
 
 def generate_pdf_report(result, patient_label: str = "Anonymous") -> bytes:
@@ -31,7 +32,7 @@ def generate_pdf_report(result, patient_label: str = "Anonymous") -> bytes:
     elements.append(Paragraph("OvaNet AI — PCOS Risk Assessment Report", title_style))
     elements.append(Spacer(1, 6))
     elements.append(Paragraph(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M')}", styles["Normal"]))
-    elements.append(Paragraph(f"Reference: {patient_label}", styles["Normal"]))
+    elements.append(Paragraph(f"Reference: {escape(patient_label)}", styles["Normal"]))
     elements.append(Spacer(1, 14))
 
     elements.append(Paragraph(

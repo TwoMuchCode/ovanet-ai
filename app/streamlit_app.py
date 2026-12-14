@@ -8,7 +8,8 @@ renders their real outputs. No model, contract or pipeline logic lives here.
 Run:  streamlit run app/streamlit_app.py
 """
 
-from PIL import Image
+from hashlib import sha256
+from PIL import Image, UnidentifiedImageError
 import numpy as np
 import streamlit as st
 import sys
@@ -16,7 +17,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ovanet.preprocessing import preprocess as real_preprocess
 from ovanet.visualization import draw_follicle_overlay, draw_graph_overlay
-from ovanet.pipeline import analyze
+from ovanet.pipeline import analyze_preprocessed
 from ovanet.checklist import evaluate_checklist
 from ovanet.longitudinal import compare as real_compare
 from ovanet.report import generate_pdf_report
@@ -31,7 +32,7 @@ st.markdown(CSS, unsafe_allow_html=True)
 
 # ----------------------------------------------------------------- helpers
 def _file_key(f):
-    return (f.name, f.size)
+    return sha256(f.getbuffer()).digest()
 
 
 def _region_view(raw01, mask):
@@ -52,9 +53,16 @@ def _run(f, tl_slot=None):
         if tl_slot is not None:
             with tl_slot.container():
                 ui.timeline("running")
-        img = np.array(Image.open(f).convert("L"))
+        try:
+            f.seek(0)
+            with Image.open(f, formats=["PNG", "JPEG"]) as source:
+                img = np.array(source.convert("L"))
+        except (UnidentifiedImageError, OSError, Image.DecompressionBombError) as exc:
+            raise ValueError("Please upload a readable PNG or JPEG image.") from exc
         prep = real_preprocess(img)
-        result = analyze(img)
+        result = analyze_preprocessed(prep)
+        if len(cache) >= 3:
+            cache.pop(next(iter(cache)))
         cache[k] = (img, prep, result)
     return cache[k]
 
@@ -98,21 +106,21 @@ if data:
 
     # ---- image viewer ----
     with st.container(key="viewer_main"):
-        tabs = st.tabs(["Original", "Enhanced", "Ovary Region", "Follicles", "Spatial Graph"])
+        tabs = st.tabs(["Original", "Enhanced", "Scan Region", "Follicles", "Spatial Graph"])
         with tabs[0]:
-            st.image(img, clamp=True, use_container_width=True)
+            st.image(img, clamp=True, width="stretch")
             ui.html('<span class="badge">Original upload</span>')
         with tabs[1]:
-            st.image(prep.enh, clamp=True, use_container_width=True)
+            st.image(prep.enh, clamp=True, width="stretch")
             ui.html('<span class="badge">Enhanced · 256×256 normalized</span>')
         with tabs[2]:
-            st.image(_region_view(prep.raw, result.vision.ovary_mask), use_container_width=True)
-            ui.html(f'<span class="badge ok">Ovary mask (violet tint)</span><span class="badge">Method: {ui.e(result.vision.seg_method)}</span>')
+            st.image(_region_view(prep.raw, result.vision.ovary_mask), width="stretch")
+            ui.html(f'<span class="badge ok">Scan mask (violet tint)</span><span class="badge">Method: {ui.e(result.vision.seg_method)}</span>')
         with tabs[3]:
-            st.image(draw_follicle_overlay(prep.raw, result.vision.follicles), use_container_width=True)
+            st.image(draw_follicle_overlay(prep.raw, result.vision.follicles), width="stretch")
             ui.html(f'<span class="badge ok">{len(result.vision.follicles)} follicles</span><span class="badge">Circled &amp; numbered</span>')
         with tabs[4]:
-            st.image(draw_graph_overlay(prep.raw, result.vision.follicles, result.graph), use_container_width=True)
+            st.image(draw_graph_overlay(prep.raw, result.vision.follicles, result.graph), width="stretch")
             ui.html('<span class="badge ok">kNN graph</span><span class="badge">Brighter / thicker edge = stronger connection</span>')
     ui.status_strip(result.quality.ok, result.quality.reasons, bool(np.asarray(result.vision.ovary_mask).any()),
                     len(result.vision.follicles), result.graph.n, len(result.graph.edges))
@@ -121,8 +129,8 @@ if data:
     ui.section("Result", "Risk Assessment")
     ui.risk_card(result.fusion.risk_score, result.fusion.band, getattr(result.fusion, "model_version", ""))
     bv = getattr(result.fusion, "baseline_vote", None)
-    if bv is not None:
-        ui.html(f'<div class="note">Baseline models: {ui.e(bv.votes_pcos)} of {ui.e(bv.of)} voted PCOS-pattern ({ui.e(bv.label)}).</div>')
+    if bv is not None and bv.label != "unavailable":
+        ui.html(f'<div class="note">Baseline rule: {ui.e(bv.votes_pcos)} of {ui.e(bv.of)} features voted PCOS-pattern ({ui.e(bv.label)}).</div>')
     try:
         pdf_bytes = generate_pdf_report(result, patient_label=uploaded.name)
         st.download_button("Download PDF report", data=pdf_bytes, file_name=f"ovanet_report_{uploaded.name}.pdf", mime="application/pdf")
@@ -140,14 +148,7 @@ if data:
     ui.follicle_section(result.vision.follicles, result.graph.stats)
 
     ui.section("Graph", "Spatial Relationships")
-    from ovanet.gnn import gcn_embed, is_trained
-    e_gnn = None
-    if is_trained():  # never show an untrained (random) embedding as if it were a result
-        try:
-            e_gnn = gcn_embed(result.graph)
-        except Exception:
-            e_gnn = None
-    ui.graph_section(result.graph, GRAPH_STAT_NAMES, e_gnn)
+    ui.graph_section(result.graph, GRAPH_STAT_NAMES)
 else:
     ui.section("Result", "Risk Assessment")
     ui.empty("Upload an ultrasound above to generate a risk estimate. Nothing is shown until real model output exists.")
@@ -200,10 +201,10 @@ with st.container(key="glass_compare"):
                 comparison = real_compare(r1, r2, is_demo_pair=True)
             v1c, v2c = st.columns(2)
             with v1c:
-                st.image(draw_follicle_overlay(p1.raw, r1.vision.follicles), use_container_width=True)
+                st.image(draw_follicle_overlay(p1.raw, r1.vision.follicles), width="stretch")
                 ui.visit_summary(r1)
             with v2c:
-                st.image(draw_follicle_overlay(p2.raw, r2.vision.follicles), use_container_width=True)
+                st.image(draw_follicle_overlay(p2.raw, r2.vision.follicles), width="stretch")
                 ui.visit_summary(r2)
             ui.comparison_result(comparison, r1, r2)
         except Exception as exc:

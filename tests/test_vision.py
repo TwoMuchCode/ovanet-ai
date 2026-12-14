@@ -31,8 +31,12 @@ def test_analyze_vision_conforms_to_contract_c2():
     assert isinstance(res.warnings, list)
 
 
-def test_extract_ecnn_dimensions():
+def test_extract_ecnn_dimensions(monkeypatch):
     """Verify E_cnn extracted from raw image is strictly 512-dim float32."""
+    # Exercise the actual encoder offline without fetching pretrained weights.
+    from ovanet.vision.unet import build_unet
+    encoder = build_unet(encoder_weights=None).eval()
+    monkeypatch.setattr("ovanet.vision.infer.get_encoder_model", lambda: encoder)
     raw = np.random.uniform(0.0, 1.0, (IMAGE_SIZE, IMAGE_SIZE)).astype(np.float32)
     e_cnn = extract_ecnn(raw)
 

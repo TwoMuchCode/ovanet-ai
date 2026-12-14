@@ -94,7 +94,7 @@ def hero_visual() -> str:
       <g fill="#0b1236" stroke="#22d3ee" stroke-width="1.4"><circle cx="232" cy="214" r="7" class="nd"/><circle cx="268" cy="200" r="9" class="nd"/>
         <circle cx="296" cy="232" r="6" class="nd"/><circle cx="262" cy="258" r="8" class="nd"/><circle cx="226" cy="244" r="5" class="nd"/></g>
       <text x="260" y="346" font-size="9" fill="#6b78a3" text-anchor="middle" letter-spacing="1.5">ILLUSTRATIVE VISUALISATION</text>
-      {_card(-4, 111, "Ovary region", "fl1")}{_card(-4, 188, "Follicles", "fl2")}{_card(-4, 265, "Radiomics", "fl3")}
+      {_card(-4, 111, "Scan region", "fl1")}{_card(-4, 188, "Follicles", "fl2")}{_card(-4, 265, "Radiomics", "fl3")}
       {_card(392, 143, "Graph", "fl4")}{_card(392, 235, "Risk assessment", "fl5")}
       {pipe_line}{pipe}
     </svg></div>"""
@@ -118,7 +118,7 @@ def hero() -> None:
 
 
 def how_it_works() -> None:
-    items = [("Ultrasound", "Upload and quality-check the image."), ("Vision", "Ovary region and follicles are delineated."),
+    items = [("Ultrasound", "Upload and quality-check the image."), ("Vision", "Scan region and follicles are delineated."),
              ("Radiomics", "Texture and intensity features from the region."), ("Spatial graph", "Follicles become nodes linked by proximity."),
              ("Explainable risk", "Fusion model yields a score with family attribution."), ("Clinical review", "Rule-based checklist for the reviewer."),
              ("Tracking", "Compare two visits over time.")]
@@ -169,7 +169,7 @@ def status_strip(quality_ok: bool, reasons, has_mask: bool, n_fol: int, n_nodes:
     q = "✓ Passed" if quality_ok else "⚠ Flagged"
     html(f"""<div class="strip">
       <div><small>Image quality</small><b>{q}</b></div>
-      <div><small>Ovary region</small><b>{'✓ Segmented' if has_mask else '○ Not found'}</b></div>
+      <div><small>Scan region</small><b>{'✓ Segmented' if has_mask else '○ Not found'}</b></div>
       <div><small>Follicles</small><b>{'✓ ' + str(n_fol) if n_fol else '○ None detected'}</b></div>
       <div><small>Graph</small><b>{'✓ ' + str(n_nodes) + ' nodes · ' + str(n_edges) + ' edges' if n_nodes else '○ Not built'}</b></div></div>""")
     if not quality_ok and reasons:
@@ -199,7 +199,6 @@ def attribution(family_attr: dict, top_features) -> None:
     if not family_attr:
         empty("Feature-family attribution is not available for this analysis.")
         return
-    mx = max((abs(v) for v in family_attr.values()), default=0) or 1.0
     rows = ""
     for fam in FAMILY_ORDER + [k for k in family_attr if k not in FAMILY_ORDER]:
         if fam not in family_attr:
@@ -207,11 +206,11 @@ def attribution(family_attr: dict, top_features) -> None:
         v = float(family_attr[fam])
         name, tags = FAMILY_INFO.get(fam, (fam.title(), []))
         chips = "".join(f'<span class="tag">{t}</span>' for t in tags)
-        d = "raises estimate" if v > 0 else "lowers estimate" if v < 0 else "no contribution"
+        d = "relative share" if v else "no contribution"
         rows += (f'<div class="attr"><div><div class="n">{e(name)}</div>{chips}</div>'
-                 f'<div><div class="bar" style="height:10px"><i style="width:{abs(v)/mx*100:.0f}%"></i></div></div>'
-                 f'<div class="d">{v:+.3f} · {d}</div></div>')
-    html(f'<div class="glass"><b>Why this assessment?</b><div class="note" style="margin:2px 0 8px">Contribution of each feature family to the model’s log-odds (linear model: coefficient × standardised value). Right of centre raises the estimate, left lowers it. Families the model does not use show 0.</div>{rows}</div>')
+                 f'<div><div class="bar" style="height:10px"><i style="width:{abs(v)*100:.0f}%"></i></div></div>'
+                 f'<div class="d">{v:.1%} · {d}</div></div>')
+    html(f'<div class="glass"><b>Why this assessment?</b><div class="note" style="margin:2px 0 8px">Each percentage shows the relative size of a feature family&apos;s net contribution. It does not show whether the estimate went up or down.</div>{rows}</div>')
     if top_features:
         tags = "".join(f'<span class="tag">{e(str(getattr(t, "name", t)).replace("rad_", "radiomics ").replace("graph_", "graph ").replace("e_gnn_", "GNN dim ").replace("_", " "))}' +
                        (f' · {float(t.contribution):+.3f}' if hasattr(t, "contribution") else "") + '</span>' for t in top_features)
@@ -238,7 +237,7 @@ def follicle_section(follicles, stats: dict) -> None:
     radii = np.array([f.eq_radius_px for f in follicles], dtype=float)
     ecc = np.array([f.eccentricity for f in follicles], dtype=float)
     sol = np.array([f.solidity for f in follicles], dtype=float)
-    metric_cards([("Follicle count", str(len(follicles)), "Detected in the ovary region"),
+    metric_cards([("Follicle count", str(len(follicles)), "Detected in the scan region"),
                   ("Mean radius", f"{radii.mean():.1f} px", "Equivalent radius (pixels)"),
                   ("Mean eccentricity", fmt(ecc.mean(), 2), "0 = circular"),
                   ("Mean solidity", fmt(sol.mean(), 2), "1 = convex")], 4)

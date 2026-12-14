@@ -8,10 +8,10 @@ Constructs a spatial graph of detected follicles:
   - Adjacency: k-NN (k = min(3, n-1)), symmetrized, with Gaussian weights
     w_ij = exp(-d_ij^2 / tau), where tau = median(d^2)
   - 8 summary statistics in fixed order (GRAPH_STAT_NAMES):
-    n_follicles, mean_area_rel, std_area_rel, mean_dist_to_center_rel,
-    std_dist_to_center_rel, peripheral_index, mean_degree, clustering_coeff
+    n_follicles, mean_nn_dist_rel, std_nn_dist_rel, mean_degree,
+    clustering_coeff, peripheral_index, size_cv, follicle_area_fraction
 
-Edge case: n < 3 returns empty/zero arrays, valid=False, and stats=0.0
+Edge case: n < 3 returns empty/zero arrays and stats=0.0
 except n_follicles per frozen contract.
 """
 

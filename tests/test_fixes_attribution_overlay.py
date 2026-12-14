@@ -45,10 +45,6 @@ def test_gcn_is_deterministic_and_flagged_untrained():
 
 
 def test_fusion_attribution_is_not_a_constant():
-    pytest.importorskip("torch")
-    import pathlib
-    if not pathlib.Path("weights/fusion_v1.joblib").exists():
-        pytest.skip("fusion weights not present")
     from ovanet.fusion.model import predict
     a = predict({"rad_mean": 0.1, "rad_entropy": 3.0, "graph_n_follicles": 5.0})
     b = predict({"rad_mean": 0.5, "rad_entropy": 5.5, "graph_n_follicles": 30.0})
