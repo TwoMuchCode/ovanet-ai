@@ -1,5 +1,14 @@
 # OvaNet AI progress
 
+## 2026-12-14 — Phase 2A investigation
+
+Owner confirmed the Phase 1 website runs. [Phase 2A decision report](docs/PHASE_2A.md) records the local audit, five repository reviews, public archive checks and Phase 2B proposal.
+
+- Original raw folder absent. Dimensions separate labels on all 287 test rows. Saved Fusion V2 test AUROC 0.9611 was reproduced from stored features only. Live graph features differed on all 15 bundled images and three score bands changed. Treat V2 as a frozen demo.
+- PCOSGen is a conditional cleanup candidate. In-memory checks found conflicting labels on identical files and 929/1,468 test files within four perceptual hash bits of a training file. No independent evaluation dataset has been established.
+- Next, establish permission, group independence, consistent extraction and a usable target before fitting anything. Prefer masked texture features with logistic regression, with frozen ResNet18 as fallback. Keep checklist separate.
+- Documentation only. No training, new weights, pipeline edits or push. Phase 2B awaits approval.
+
 ## 2026-12-14 — Phase 1 implementation
 
 Approved after initialization. Local application checks completed on dev. No push, retraining, changes to weights or system security changes. Phase 2 awaits approval.

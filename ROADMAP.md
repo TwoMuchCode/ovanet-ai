@@ -2,7 +2,7 @@
 
 ## Phase 1 — Restore local startup
 
-Approved and implemented on dev. The local application passed its workflow checks. See PROGRESS.md for evidence and the optional SHAP restriction. Wait for approval before Phase 2.
+Approved and implemented on dev. The local application passed its workflow checks. See PROGRESS.md for evidence and the optional SHAP restriction.
 
 1. Check the editor's selected Python, terminal Python and pip paths. Look for an existing project environment. Record package versions and reproduce import errors there before changing anything.
 2. If needed, create an isolated Python 3.11 environment. Review requirements.txt and pyproject.toml together. The former installs the project with -e . and requests headless OpenCV while the latter requests standard OpenCV. Select one compatible provider for cv2 and review shared dependency edits with the team.
@@ -14,7 +14,7 @@ Phase 1 is complete when setup is repeatable, the app renders and finishes a sam
 
 ## Later phases
 
-2. Audit dataset sources, permissions, duplicates, patient grouping and acquisition shortcuts. Compare against a metadata baseline. Reconcile the peripheral index definition with the training data before considering retraining.
+2. Phase 2A investigation complete. See [dataset and model decision](docs/PHASE_2A.md). Phase 2B awaits approval. Resolve permissions, related-image grouping, source shortcuts and detector version mismatch before training. Keep existing artifacts frozen.
 3. Evaluate ultrasound detection against annotations and review clinical checklist behavior separately.
 4. Improve PDF reports and assessment history. Test privacy, missing values and repeat visits.
 5. Redesign the existing frontend for clarity, accessibility and responsive use.
