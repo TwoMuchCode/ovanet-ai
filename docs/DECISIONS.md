@@ -1,5 +1,9 @@
 # OvaNet AI — Decisions Log
 
+## 2026-12-14 — Phase 2B evidence
+
+The [dataset audit](PHASE_2B.md) rules out the supplied PCOSGen split and Telkom as an independent test source. Hold unresolved cases by manifest status. Keep all archives private. No training or evaluation partition is approved. Historical detector replay reproduced the 15 stored vectors. Keep V2 frozen and disclose live graph drift. Use sector-texture-1 for both future texture training and inference.
+
 ## 2026-12-14 — Phase 1 compatibility
 
 - Retain fusion v2 and all seven saved artifacts. Verify the 13 ordered feature names against the saved list before prediction. Share one preprocessing result between the viewer and inference.

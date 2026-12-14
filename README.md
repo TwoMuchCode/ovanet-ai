@@ -8,6 +8,8 @@ Built by Team TwoMuchCode for HackSpire '26.
 
 ## What it does
 
+**Fusion V2 is a legacy demonstration.** The live detector differs from the version that generated the training features. Historical metrics apply to stored features only. See the [Phase 2B audit](docs/PHASE_2B.md).
+
 1. **Preprocess** — grayscale, resize to 256×256, quality check
 2. **Vision** — classical CV detects the ultrasound scan region and individual follicles
 3. **Radiomics** — texture features (mean, std, entropy, GLCM contrast/homogeneity), reproducing a published baseline method

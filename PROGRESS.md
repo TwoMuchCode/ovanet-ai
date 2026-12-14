@@ -1,5 +1,11 @@
 # OvaNet AI progress
 
+## 2026-12-14 — Phase 2B
+
+Downloaded and verified 4,668 PCOSGen and 54 Telkom images under ignored data/raw/phase2b. [Audit report and reproduction steps](docs/PHASE_2B.md). Review holds leave 271 unassigned PCOSGen candidates, including 24 visible cases. All Telkom images had a close PCOSGen match. No trustworthy split or training. Obtain source and patient grouping and resolve conflicting labels first.
+
+Replayed the old detector on 15 scans and matched all saved feature vectors. Live graph drift changed three bands. Fusion V2 remains a legacy demonstration. Added a shared texture extractor for future experiments. The full suite passed 70 tests in 13.49 seconds. No model replacement or ResNet18 training authorized.
+
 ## 2026-12-14 — Phase 2A investigation
 
 Owner confirmed the Phase 1 website runs. [Phase 2A decision report](docs/PHASE_2A.md) records the local audit, five repository reviews, public archive checks and Phase 2B proposal.
