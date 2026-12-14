@@ -1,5 +1,11 @@
 # OvaNet AI progress
 
+## 2026-12-14 — Phase 2C
+
+[Reviewed results and commands](docs/PHASE_2C.md). Recovered 325 held rows and retained 219 earlier candidates. Evaluated four baselines across three grouped folds. Only nine groups contained visible examples. Texture found 66/89, with 65 detections concentrated in two groups. No deployment change. The historical replay matched all 15 saved feature and prediction references. Default app behavior remains unchanged.
+
+Prepared optional frozen ResNet18 and Grad-CAM code. No network training or Colab execution. Final suite passed 77 tests in 20.88 seconds. Await Phase 3 approval.
+
 ## 2026-12-14 — Phase 2B
 
 Downloaded and verified 4,668 PCOSGen and 54 Telkom images under ignored data/raw/phase2b. [Audit report and reproduction steps](docs/PHASE_2B.md). Review holds leave 271 unassigned PCOSGen candidates, including 24 visible cases. All Telkom images had a close PCOSGen match. No trustworthy split or training. Obtain source and patient grouping and resolve conflicting labels first.

@@ -14,7 +14,7 @@ Phase 1 is complete when setup is repeatable, the app renders and finishes a sam
 
 ## Later phases
 
-2. [Phase 2B audit](docs/PHASE_2B.md) complete. Training is on hold. Obtain independently sourced, permission-cleared grouped images and review ambiguous pairs before splitting. Compare controls and texture only after clearance. ResNet18 and model replacement require approval.
+2. [Phase 2C](docs/PHASE_2C.md) complete. Exploratory grouped baselines showed strong sequence dependence. Keep Fusion V2 as a legacy demo. No ResNet18 training or model replacement pending stronger evidence and approval.
 3. Evaluate ultrasound detection against annotations and review clinical checklist behavior separately.
 4. Improve PDF reports and assessment history. Test privacy, missing values and repeat visits.
 5. Redesign the existing frontend for clarity, accessibility and responsive use.

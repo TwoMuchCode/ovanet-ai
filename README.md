@@ -8,6 +8,8 @@ Built by Team TwoMuchCode for HackSpire '26.
 
 ## What it does
 
+[Phase 2C experiment](docs/PHASE_2C.md) documents the optional historical replay, grouped baselines and why the app retains its existing model.
+
 **Fusion V2 is a legacy demonstration.** The live detector differs from the version that generated the training features. Historical metrics apply to stored features only. See the [Phase 2B audit](docs/PHASE_2B.md).
 
 1. **Preprocess** — grayscale, resize to 256×256, quality check

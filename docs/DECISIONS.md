@@ -1,5 +1,9 @@
 # OvaNet AI — Decisions Log
 
+## 2026-12-14 — Phase 2C
+
+Keep the tuned website path separate from the opt-in historical replay. Use [reviewed group results](PHASE_2C.md) only for teaching. One texture fold missed every visible case. No automatic model promotion, no clinical interpretation and no further training on the current evidence.
+
 ## 2026-12-14 — Phase 2B evidence
 
 The [dataset audit](PHASE_2B.md) rules out the supplied PCOSGen split and Telkom as an independent test source. Hold unresolved cases by manifest status. Keep all archives private. No training or evaluation partition is approved. Historical detector replay reproduced the 15 stored vectors. Keep V2 frozen and disclose live graph drift. Use sector-texture-1 for both future texture training and inference.
