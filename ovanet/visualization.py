@@ -24,8 +24,10 @@ def draw_follicle_overlay(raw01: np.ndarray, follicles: list) -> Image.Image:
     draw = ImageDraw.Draw(img)
     for f in follicles:
         x, y, r = f.cx, f.cy, max(f.eq_radius_px, 3.0)
-        draw.ellipse([x - r, y - r, x + r, y + r], outline=(255, 70, 70), width=2)
-        draw.text((x + r + 1, y - r), str(f.id), fill=(255, 220, 60))
+        draw.ellipse([x-r-1, y-r-1, x+r+1, y+r+1], outline="black", width=4)
+        draw.ellipse([x-r, y-r, x+r, y+r], outline=(255, 140, 50), width=2)
+        label = (min(x+r+1, img.width-22), max(1, min(y-r, img.height-15)))
+        draw.text(label, str(f.id), fill="white", stroke_width=1, stroke_fill="black")
     return img
 
 
@@ -55,7 +57,8 @@ def draw_graph_overlay(raw01: np.ndarray, follicles: list, graph) -> Image.Image
         if 0 <= e.source < len(pts) and 0 <= e.target < len(pts):
             (x1, y1), (x2, y2) = pts[e.source], pts[e.target]
             w = max(1, min(4, int(round(e.weight * 4))))
-            draw.line([x1, y1, x2, y2], fill=(90, 200, 255), width=w)
+            draw.line([x1, y1, x2, y2], fill="black", width=w+2)
+            draw.line([x1, y1, x2, y2], fill=(90, 220, 255), width=w)
 
     for x, y in pts:
         r = 4

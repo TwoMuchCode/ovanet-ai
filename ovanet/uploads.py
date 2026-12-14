@@ -38,6 +38,8 @@ def decode(content):
     try:
         with Image.open(BytesIO(content), formats=["PNG", "JPEG"]) as source:
             w, h = source.size
+            if source.format == "PNG" and content[24:25] != b"\x08":
+                raise UploadError("Use an 8-bit PNG export for consistent grayscale measurements.")
             if min(w, h) < 128 or w * h > MAX_PIXELS or max(w, h) > 8192:
                 raise UploadError("Use at least 128 pixels per side, at most 8192 per side and 12 megapixels.")
             if getattr(source, "is_animated", False) or source.mode not in ("RGB", "L", "RGBA", "P"):

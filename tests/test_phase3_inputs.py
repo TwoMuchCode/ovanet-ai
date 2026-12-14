@@ -75,3 +75,28 @@ def test_adult_history():
                                               professional_pcom=True, hyperandrogenism=False))
     assert result["adult_context"]
     assert len(result["criteria_unknown"]) == len(result["reported_absent"]) == len(result["criteria_met"]) == 1
+
+
+def test_nonfatal_quality_flags():
+    ramp = np.tile(np.arange(256, dtype=np.uint8), (256, 1))
+    ramp[::2] = np.minimum(ramp[::2], 254) + 1
+    mild = uploads.screen(np.repeat(ramp[:, :, None], 3, axis=2))
+    assert 2 <= mild.quality.blur_var < 10 and not mild.quality.ok
+    for start in [6, 231]:
+        a = np.random.default_rng(2).integers(start, start + 16, (256, 256), dtype=np.uint8)
+        assert "exposure" in str(uploads.screen(np.repeat(a[:, :, None], 3, axis=2)).quality.reasons)
+    color = np.repeat(ramp[:, :, None], 3, axis=2)
+    color[:20] = [255, 0, 0]
+    assert "Color overlays" in str(uploads.screen(color).quality.reasons)
+    with pytest.raises(uploads.UploadError, match="8-bit"):
+        uploads.decode(encoded(ramp.astype(np.uint16)))
+    with pytest.raises(uploads.UploadError, match="Transparent"):
+        uploads.decode(encoded(np.zeros((256, 256, 4), dtype=np.uint8)))
+
+
+def test_all_active_reference_scores():
+    for path in SAMPLES.glob("*.jpg"):
+        content = path.read_bytes()
+        result = uploads.analyze_upload(content).result
+        assert result.fusion.model_version == "fusion-v2-radiomics-graph-only"
+        assert result.fusion == analyze_fusion_v2_legacy(content).fusion

@@ -26,14 +26,11 @@ def compare(visit_a_result, visit_b_result, is_demo_pair: bool = True) -> Longit
     else:
         trend = "IMPROVING"
 
-    pair_note = ("DEMO PAIR -- these are two unrelated sample images, not a real patient's visits. "
-                 if is_demo_pair else "")
-
     report_text = (
-        f"{pair_note}Risk score changed from {score_a:.0f} to {score_b:.0f} "
-        f"({delta_score:+.0f} points). Follicle count changed from {follicles_a} to {follicles_b} "
-        f"({delta_follicles:+d}). Trend classified as {trend} based on a {TREND_MARGIN}-point margin. "
-        f"This is a heuristic comparison, not a validated longitudinal clinical assessment."
+        f"Model score changed from {score_a:.1f} to {score_b:.1f} "
+        f"({delta_score:+.1f} points). Legacy candidates changed from {follicles_a} to {follicles_b}. "
+        "The five-point display threshold is experimental. Differences in scan settings can "
+        "change both outputs. No clinical progression can be inferred."
     )
 
     return LongitudinalResult(

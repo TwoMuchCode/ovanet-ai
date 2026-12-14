@@ -268,7 +268,7 @@ def detect_follicles(
         follicle_id += 1
 
     if len(follicles) == 0:
-        warnings.append("No follicles detected with classical morphology.")
+        warnings.append("No candidate spots detected by this detector.")
 
     # 6. E_cnn: PLACEHOLDER — deterministic pixel-hash embedding.
     #    This is NOT a real neural network embedding. It fills the contract shape

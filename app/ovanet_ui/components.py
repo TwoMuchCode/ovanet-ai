@@ -13,15 +13,15 @@ import streamlit as st
 
 FAMILY_INFO = {
     "radiomics": ("Radiomics", ["Texture", "Intensity", "Homogeneity", "Contrast"]),
-    "follicle": ("Follicle", ["Count", "Distribution", "Morphology"]),
+    "follicle": ("Candidate measurements", ["Count", "Area fraction", "Size variation"]),
     "graph": ("Graph", ["Spatial relationships", "Connectivity", "Distribution"]),
     "cnn": ("CNN", ["Learned image embedding"]),
     "gnn": ("GNN", ["Learned graph embedding"]),
 }
 FAMILY_ORDER = ["radiomics", "follicle", "graph", "cnn", "gnn"]
-TREND_LABEL = {"IMPROVING": "Improving", "STABLE": "Stable", "WORSENING": "Worsening",
+TREND_LABEL = {"IMPROVING": "Lower score", "STABLE": "Within 5 points", "WORSENING": "Higher score",
                "INSUFFICIENT_DATA": "Insufficient data"}
-STAGES = ["Preprocessing", "Vision Analysis", "Radiomics", "Graph Analysis", "Fusion", "Risk Assessment"]
+STAGES = ["Preprocessing", "Vision Analysis", "Radiomics", "Graph Analysis", "Fusion", "Model output"]
 
 
 def html(s: str) -> None:
@@ -69,7 +69,7 @@ def _card(x, y, text, cls):
 
 
 def hero_visual() -> str:
-    stages = ["Ultrasound", "Ovary Region", "Follicles", "Spatial Graph", "AI Risk"]
+    stages = ["Ultrasound", "Scan region", "Candidates", "Spatial Graph", "Score"]
     pipe = "".join(
         f'<circle cx="{60+i*100}" cy="440" r="7" fill="#0d1538" stroke="url(#hg)" stroke-width="2"/>'
         f'<circle cx="{60+i*100}" cy="440" r="2.5" fill="#22d3ee" class="nd"/>'
@@ -94,22 +94,22 @@ def hero_visual() -> str:
       <g fill="#0b1236" stroke="#22d3ee" stroke-width="1.4"><circle cx="232" cy="214" r="7" class="nd"/><circle cx="268" cy="200" r="9" class="nd"/>
         <circle cx="296" cy="232" r="6" class="nd"/><circle cx="262" cy="258" r="8" class="nd"/><circle cx="226" cy="244" r="5" class="nd"/></g>
       <text x="260" y="346" font-size="9" fill="#6b78a3" text-anchor="middle" letter-spacing="1.5">ILLUSTRATIVE VISUALISATION</text>
-      {_card(-4, 111, "Scan region", "fl1")}{_card(-4, 188, "Follicles", "fl2")}{_card(-4, 265, "Radiomics", "fl3")}
-      {_card(392, 143, "Graph", "fl4")}{_card(392, 235, "Risk assessment", "fl5")}
+      {_card(-4, 111, "Scan region", "fl1")}{_card(-4, 188, "Candidates", "fl2")}{_card(-4, 265, "Radiomics", "fl3")}
+      {_card(392, 143, "Graph", "fl4")}{_card(392, 235, "Model output", "fl5")}
       {pipe_line}{pipe}
     </svg></div>"""
 
 
 def hero() -> None:
     chips = "".join(f'<span class="ov-chip">{c}</span>' for c in
-                    ["Image analysis", "Radiomics", "Follicle-level features", "Spatial relationships", "Graph-based analysis", "Explainable risk"])
+                    ["Image analysis", "Radiomics", "Candidate features", "Spatial relationships", "Graph-based analysis", "Model explanation"])
     html(f"""<div id="overview" class="ov-anchor"></div>
     <section class="ov-hero"><div>
       <div class="ov-eyebrow">AI-assisted ovarian ultrasound analysis</div>
       <h1 class="ov-h1">From Pixels<br>to <span>Patterns.</span></h1>
-      <div class="ov-sub">Explainable AI-assisted risk assessment from ovarian ultrasound imagery.</div>
-      <p class="ov-desc">OvaNet combines image analysis, radiomics, follicle-level features and graph-based spatial
-      relationships into one explainable risk estimate, built for research and decision support.</p>
+      <div class="ov-sub">Explainable experimental scoring from ovarian ultrasound imagery.</div>
+      <p class="ov-desc">OvaNet combines image analysis, radiomics, candidate features and graph-based spatial
+      relationships into one experimental score, built for research and decision support.</p>
       <div class="ov-chips">{chips}</div>
       <div class="ov-btns"><a class="ov-btn p" href="#analysis" target="_self">Start Analysis</a>
         <a class="ov-btn s" href="#how" target="_self">View How It Works</a></div>
@@ -118,13 +118,13 @@ def hero() -> None:
 
 
 def how_it_works() -> None:
-    items = [("Ultrasound", "Upload and quality-check the image."), ("Vision", "Scan region and follicles are delineated."),
-             ("Radiomics", "Texture and intensity features from the region."), ("Spatial graph", "Follicles become nodes linked by proximity."),
-             ("Explainable risk", "Fusion model yields a score with family attribution."), ("Clinical review", "Rule-based checklist for the reviewer."),
+    items = [("Ultrasound", "Upload and quality-check the image."), ("Vision", "Estimate a scan region and candidate spots."),
+             ("Radiomics", "Texture and intensity features from the region."), ("Spatial graph", "Candidate spots become nodes linked by proximity."),
+             ("Model explanation", "Fusion model yields a score with family attribution."), ("Clinical review", "Rule-based checklist for the reviewer."),
              ("Tracking", "Compare two visits over time.")]
     cards = "".join(f'<div class="glass metric" style="animation-delay:{i*70}ms"><div class="l">0{i+1}</div><div class="v" style="font-size:1.1rem">{t}</div><div class="h">{d}</div></div>'
                     for i, (t, d) in enumerate(items))
-    html(f'<div id="how" class="ov-anchor"></div><div class="ov-sec" style="margin-top:20px"><div class="k">How it works</div><h2>Ultrasound to explainable risk</h2></div>'
+    html(f'<div id="how" class="ov-anchor"></div><div class="ov-sec" style="margin-top:20px"><div class="k">How it works</div><h2>Ultrasound to model output</h2></div>'
          f'<div class="grid g4">{cards}</div>')
 
 
@@ -162,7 +162,7 @@ def timeline(state: str = "idle", total_s=None) -> None:
 
 def workflow_strip() -> None:
     html('<div class="steps"><span><b>1</b>Upload ultrasound</span><span><b>2</b>Analyze</span>'
-         '<span><b>3</b>Review evidence</span><span><b>4</b>Understand risk</span></div>')
+         '<span><b>3</b>Review evidence</span><span><b>4</b>Review score</span></div>')
 
 
 def status_strip(quality_ok: bool, reasons, has_mask: bool, n_fol: int, n_nodes: int, n_edges: int) -> None:
@@ -170,7 +170,7 @@ def status_strip(quality_ok: bool, reasons, has_mask: bool, n_fol: int, n_nodes:
     html(f"""<div class="strip">
       <div><small>Image quality</small><b>{q}</b></div>
       <div><small>Scan region</small><b>{'✓ Segmented' if has_mask else '○ Not found'}</b></div>
-      <div><small>Follicles</small><b>{'✓ ' + str(n_fol) if n_fol else '○ None detected'}</b></div>
+      <div><small>Candidates</small><b>{'✓ ' + str(n_fol) if n_fol else '○ None detected'}</b></div>
       <div><small>Graph</small><b>{'✓ ' + str(n_nodes) + ' nodes · ' + str(n_edges) + ' edges' if n_nodes else '○ Not built'}</b></div></div>""")
     if not quality_ok and reasons:
         html(f'<span class="badge warn">Quality flags: {e(reasons)}</span>')
@@ -182,16 +182,16 @@ def risk_card(score: float, band: str, model_version: str = "") -> None:
     off = c * (1 - max(0, min(100, score)) / 100)
     col = {"LOW": "#2dd4bf", "MODERATE": "#fbbf24", "HIGH": "#fb7185"}.get(band, "#8b5cf6")
     ver = f'<span class="badge">Model {e(model_version)}</span>' if model_version else ""
-    html(f"""<div class="glass risk"><svg viewBox="0 0 220 220" role="img" aria-label="Risk score {score:.0f} out of 100">
+    html(f"""<div class="glass risk"><svg viewBox="0 0 220 220" role="img" aria-label="Model score {score:.0f} out of 100">
       <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#4f7cff"/><stop offset="1" stop-color="{col}"/></linearGradient></defs>
       <circle cx="110" cy="110" r="{r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/>
       <circle cx="110" cy="110" r="{r}" fill="none" stroke="url(#rg)" stroke-width="14" stroke-linecap="round"
         stroke-dasharray="{c:.1f}" stroke-dashoffset="{off:.1f}" transform="rotate(-90 110 110)" style="filter:drop-shadow(0 0 8px {col}55)"/>
       <text x="110" y="118" text-anchor="middle" font-size="52" font-weight="800" fill="#e6eaff">{score:.0f}</text>
       <text x="110" y="144" text-anchor="middle" font-size="14" fill="#6b78a3">/ 100</text></svg>
-      <div><div class="rs">RISK SCORE</div><div class="big">{score:.0f}<small> / 100</small></div>
+      <div><div class="rs">MODEL SCORE</div><div class="big">{score:.0f}<small> / 100</small></div>
       <span class="band {e(band)}">{e(band)}</span>{ver}
-      <div class="disc">AI-generated risk estimate for research and decision-support purposes.<br>
+      <div class="disc">Experimental model output. The band describes the model scale, not the probability of PCOS.<br>
       <b>This result is not a medical diagnosis and has not been clinically validated.</b></div></div></div>""")
 
 
@@ -218,9 +218,9 @@ def attribution(family_attr: dict, top_features) -> None:
 
 
 def radiomics_cards(rad) -> None:
-    items = [("Mean", rad.mean, "Average intensity", True), ("Std. deviation", rad.std, "Intensity spread", True),
-             ("Entropy", rad.entropy, "Texture randomness", False), ("GLCM contrast", rad.glcm_contrast, "Local intensity variation", False),
-             ("GLCM homogeneity", rad.glcm_homogeneity, "Texture uniformity", True)]
+    items = [("Mean", rad.mean, "Average brightness inside the scan mask", True), ("Std. deviation", rad.std, "How widely brightness varies", True),
+             ("Entropy", rad.entropy, "How varied the gray levels are", False), ("GLCM contrast", rad.glcm_contrast, "Differences between nearby pixels", False),
+             ("GLCM homogeneity", rad.glcm_homogeneity, "How similar nearby pixels are", True)]
     cards = []
     for l, v, h, bounded in items:
         bar = min(1, max(0, float(v))) if bounded else None  # bar only where the value is naturally bounded to 0-1
@@ -231,13 +231,13 @@ def radiomics_cards(rad) -> None:
 
 def follicle_section(follicles, stats: dict) -> None:
     if not follicles:
-        empty("No follicles were detected in this image, so follicle-level statistics are not available.")
+        empty("No candidate spots were detected in this image, so candidate statistics are not available.")
         return
     areas = np.array([f.area_px for f in follicles], dtype=float)
     radii = np.array([f.eq_radius_px for f in follicles], dtype=float)
     ecc = np.array([f.eccentricity for f in follicles], dtype=float)
     sol = np.array([f.solidity for f in follicles], dtype=float)
-    metric_cards([("Follicle count", str(len(follicles)), "Detected in the scan region"),
+    metric_cards([("Candidate count", str(len(follicles)), "Detected in the scan region"),
                   ("Mean radius", f"{radii.mean():.1f} px", "Equivalent radius (pixels)"),
                   ("Mean eccentricity", fmt(ecc.mean(), 2), "0 = circular"),
                   ("Mean solidity", fmt(sol.mean(), 2), "1 = convex")], 4)
@@ -246,15 +246,15 @@ def follicle_section(follicles, stats: dict) -> None:
     sp = [("Mean NN distance (rel.)", stats.get("mean_nn_dist_rel")), ("NN distance SD (rel.)", stats.get("std_nn_dist_rel")),
           ("Peripheral index", stats.get("peripheral_index")), ("Size CV", stats.get("size_cv")),
           ("Area fraction", stats.get("follicle_area_fraction"))]
-    pills = "".join(f'<span class="tag">{k}: {fmt(v)}</span>' for k, v in sp)
-    html(f'<div class="glass" style="margin-top:14px"><b>Size distribution</b><div class="note" style="margin:2px 0 0">Follicle area histogram, px² (hover bars for ranges). Measurements are in pixels, not calibrated units.</div>'
+    pills = "".join(f'<span class="tag">{k}: {fmt(v)}</span>' for k, v in sp) if len(follicles) >= 3 else "Spacing statistics require at least three candidates."
+    html(f'<div class="glass" style="margin-top:14px"><b>Size distribution</b><div class="note" style="margin:2px 0 0">Candidate area histogram, px² (hover bars for ranges). Measurements are in pixels, not calibrated units.</div>'
          f'<div class="hist">{bars}</div><div style="margin-top:12px"><b>Spatial &amp; morphological statistics</b><br>{pills}</div></div>')
 
 
 def graph_section(graph, stats_names, e_gnn=None) -> None:
-    pills = "".join(f'<span class="tag">{k.replace("_", " ")}: {fmt(graph.stats.get(k))}</span>' for k in stats_names)
+    pills = "".join(f'<span class="tag">{k.replace("n_follicles", "candidate_count").replace("follicle", "candidate").replace("_", " ")}: {fmt(graph.stats.get(k))}</span>' for k in stats_names)
     html(f'<div class="glass"><b>Spatial relationships</b>'
-         f'<p class="note" style="margin:6px 0 10px">OvaNet represents follicle relationships as a spatial graph to capture patterns that isolated image features may miss.</p>'
+         f'<p class="note" style="margin:6px 0 10px">OvaNet represents candidate relationships as a spatial graph to capture patterns that isolated image features may miss.</p>'
          f'<span class="badge ok">{graph.n} nodes</span><span class="badge ok">{len(graph.edges)} edges</span><div style="margin-top:8px">{pills}</div></div>')
     if e_gnn is not None and len(e_gnn):
         a = np.asarray(e_gnn, dtype=float)
@@ -267,11 +267,11 @@ def graph_section(graph, stats_names, e_gnn=None) -> None:
 def checklist_cards(res: dict) -> None:
     cards = []
     for t in res["criteria_met"]:
-        cards.append(("ok", "✓", t, "Criterion met"))
+        cards.append(("ok", "✓", t, "Reported present"))
+    for t in res["reported_absent"]:
+        cards.append(("unk", "-", t, "Reported absent"))
     for t in res["criteria_unknown"]:
-        cards.append(("unk", "○", t, "Not entered"))
-    if res.get("adolescent_caution"):
-        cards.append(("warn", "⚠", "Adolescent caution", res["adolescent_caution"]))
+        cards.append(("unk", "○", t, "Unknown"))
     body = "".join(f'<div class="glass ck {c}" style="animation-delay:{i*70}ms"><div class="ic">{ic}</div><div><b>{e(t)}</b><small>{e(s)}</small></div></div>'
                    for i, (c, ic, t, s) in enumerate(cards))
     html(f'<div class="glass" style="margin:14px 0"><b>{e(res["summary"])}</b></div>'
@@ -285,17 +285,17 @@ def visit_header(n: int, label: str) -> None:
 
 
 def visit_summary(res) -> None:
-    metric_cards([("Risk score", f"{res.fusion.risk_score:.0f}", f"Band: {res.fusion.band}"),
-                  ("Follicles", str(len(res.vision.follicles)), "Detected")], 2)
+    metric_cards([("Model score", f"{res.fusion.risk_score:.0f}", f"Band: {res.fusion.band}"),
+                  ("Legacy candidates", str(len(res.vision.follicles)), "Scoring detector")], 2)
 
 
 def comparison_result(cmp, r1, r2) -> None:
-    d = cmp.deltas
+    d = dict(cmp.deltas)
     link = ('<svg viewBox="0 0 420 50" aria-hidden="true"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#4f7cff"/>'
             '<stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><line x1="30" y1="25" x2="390" y2="25" stroke="url(#cg)" stroke-width="2" class="flow"/>'
             f'<circle cx="30" cy="25" r="9" fill="#0b1236" stroke="#4f7cff" stroke-width="2"/><circle cx="390" cy="25" r="9" fill="#0b1236" stroke="#8b5cf6" stroke-width="2"/>'
-            f'<text x="210" y="16" text-anchor="middle" font-size="12" fill="#93a0c8">{d.get("risk_score", 0):+.0f} risk points</text></svg>')
-    rows = "".join(f'<span class="tag">{e(k.replace("_", " "))}: {v:+.2f}</span>' if isinstance(v, float) else f'<span class="tag">{e(k.replace("_", " "))}: {v:+d}</span>'
+            f'<text x="210" y="16" text-anchor="middle" font-size="12" fill="#93a0c8">{d.get("risk_score", 0):+.0f} model points</text></svg>')
+    rows = "".join(f'<span class="tag">{e(k.replace("risk_score", "model_score").replace("follicle_count", "legacy_candidates").replace("_", " "))}: {v:+.2f}</span>' if isinstance(v, float) else f'<span class="tag">{e(k.replace("risk_score", "model_score").replace("follicle_count", "legacy_candidates").replace("_", " "))}: {v:+d}</span>'
                    for k, v in d.items())
     demo = '<span class="badge warn">Demo pair — unless verified to be the same patient’s real scans</span>' if cmp.is_demo_pair else ""
     html(f'<div class="link">{link}</div><div class="glass"><span class="trend {e(cmp.trend)}">{TREND_LABEL.get(cmp.trend, cmp.trend)}</span> {demo}'

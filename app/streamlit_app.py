@@ -9,16 +9,14 @@ Run:  streamlit run app/streamlit_app.py
 """
 
 from hashlib import sha256
-from PIL import Image, UnidentifiedImageError
 import numpy as np
 import streamlit as st
 import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ovanet.preprocessing import preprocess as real_preprocess
 from ovanet.visualization import draw_follicle_overlay, draw_graph_overlay
-from ovanet.pipeline import analyze_preprocessed
-from ovanet.checklist import evaluate_checklist
+from ovanet.uploads import analyze_upload, UploadError, MAX_BYTES
+from ovanet.checklist import evaluate_checklist, adult_context
 from ovanet.longitudinal import compare as real_compare
 from ovanet.report import generate_pdf_report
 from ovanet.contracts import GRAPH_STAT_NAMES, ClinicalInput
@@ -45,147 +43,174 @@ def _region_view(raw01, mask):
     return rgb.astype(np.uint8)
 
 
+def _reset_history():
+    for key in ("age", "years", "stage", "cycle", "androgen", "pcom", "_checklist", "_history_input"):
+        st.session_state.pop(key, None)
+
+
+def _reset_scan():
+    st.session_state.pop("_cache", None)
+    _reset_history()
+
+
 def _run(f, tl_slot=None):
-    """Run the existing pipeline once per uploaded file and cache it for this session."""
+    # Cache only successful results. Never fall back to a previous image.
+    if f.size > MAX_BYTES:
+        raise UploadError("File exceeds 10 MiB. Export a smaller scan.")
     cache = st.session_state.setdefault("_cache", {})
-    k = _file_key(f)
-    if k not in cache:
+    key = _file_key(f)
+    if key not in cache:
         if tl_slot is not None:
             with tl_slot.container():
                 ui.timeline("running")
-        try:
-            f.seek(0)
-            with Image.open(f, formats=["PNG", "JPEG"]) as source:
-                img = np.array(source.convert("L"))
-        except (UnidentifiedImageError, OSError, Image.DecompressionBombError) as exc:
-            raise ValueError("Please upload a readable PNG or JPEG image.") from exc
-        prep = real_preprocess(img)
-        result = analyze_preprocessed(prep)
+        scan = analyze_upload(f.getvalue())
         if len(cache) >= 3:
             cache.pop(next(iter(cache)))
-        cache[k] = (img, prep, result)
-    return cache[k]
+        cache[key] = scan
+    return cache[key]
 
 
 ui.nav()
 ui.hero()
-st.caption("Fusion V2 is a legacy demonstration. The detector changed after training. "
-           "Historical results do not establish the reliability of current scores.")
+st.caption("Legacy Fusion V2 uses historical detector 8eaa328. Its score is an experimental "
+           "image output and has no established clinical probability interpretation.")
 ui.how_it_works()
-
-# =========================================================================
-# ANALYSIS WORKSPACE
-# =========================================================================
 ui.section("Analysis workspace", "Ultrasound analysis workspace",
-           "Upload an ovarian ultrasound, review the evidence at every stage, then see how the risk estimate was formed.", anchor="analysis")
+           "Use a de-identified grayscale ovarian ultrasound. Quality checks cannot confirm "
+           "that an image is an ultrasound or identify the anatomy.", anchor="analysis")
 
 with st.container(key="glass_workspace"):
     ui.workflow_strip()
-    uploaded = st.file_uploader("Upload ovarian ultrasound", type=["png", "jpg", "jpeg"], key="single",
-                                help="Supported image formats: PNG, JPG, JPEG")
-    st.caption("Supported image formats: PNG, JPG, JPEG")
+    uploaded = st.file_uploader("Upload ovarian ultrasound", type=["png", "jpg", "jpeg"], key="single", on_change=_reset_scan)
+    st.caption("Single PNG or JPEG up to 10 MiB and 12 megapixels. Each side must be 128 to 8192 pixels. Changing the upload clears the checklist.")
     tl_slot = st.empty()
-
-    data = None
-    if uploaded:
+    scan = None
+    if uploaded is not None:
         try:
-            data = _run(uploaded, tl_slot)
-        except Exception as exc:  # surface failures without breaking the page
-            tl_slot.empty()
-            st.error(f"The image could not be analyzed: {exc}")
-    if data:
-        img, prep, result = data
-        with tl_slot.container():
-            ui.timeline("done", result.timings.get("total_s"))
+            scan = _run(uploaded, tl_slot)
+        except UploadError as exc:
+            tl_slot.error(str(exc))
+        except Exception:
+            tl_slot.error("Analysis failed. Check the local Fusion V2 files and retry. No score was generated.")
+        if scan is not None:
+            with tl_slot.container():
+                ui.timeline("done", scan.result.timings["total_s"])
     else:
-        with tl_slot.container():
-            ui.timeline("idle")
+        ui.timeline("idle")
 
-if data:
-    img, prep, result = data
-    for w in result.warnings:
-        st.caption(f"⚠️ {w}")
-
-    # ---- image viewer ----
+if scan is not None:
+    result, prep, view = scan.result, scan.prep, scan.candidates
+    count = len(view.follicles)
+    for message in result.warnings:
+        st.warning(message)
+    st.caption("Viewer detector e9d9555 marks experimental candidates. These overlays do not supply "
+               "the historical model inputs. Neither detector verifies anatomical follicles.")
     with st.container(key="viewer_main"):
-        tabs = st.tabs(["Original", "Enhanced", "Scan Region", "Follicles", "Spatial Graph"])
+        tabs = st.tabs(["Original", "Enhanced", "Scan Region", "Follicle Candidates", "Spatial Graph"])
         with tabs[0]:
-            st.image(img, clamp=True, width="stretch")
-            ui.html('<span class="badge">Original upload</span>')
+            st.image(scan.original, width="stretch")
         with tabs[1]:
             st.image(prep.enh, clamp=True, width="stretch")
-            ui.html('<span class="badge">Enhanced · 256×256 normalized</span>')
+            st.caption("Contrast-enhanced 256 x 256 image. Texture measurements use the unenhanced grayscale frame.")
         with tabs[2]:
-            st.image(_region_view(prep.raw, result.vision.ovary_mask), width="stretch")
-            ui.html(f'<span class="badge ok">Scan mask (violet tint)</span><span class="badge">Method: {ui.e(result.vision.seg_method)}</span>')
+            st.image(_region_view(prep.raw, view.ovary_mask), width="stretch")
+            st.caption("Violet marks the estimated scan region. It does not trace an anatomical ovary boundary.")
         with tabs[3]:
-            st.image(draw_follicle_overlay(prep.raw, result.vision.follicles), width="stretch")
-            ui.html(f'<span class="badge ok">{len(result.vision.follicles)} follicles</span><span class="badge">Circled &amp; numbered</span>')
+            st.image(draw_follicle_overlay(prep.raw, view.follicles), width="stretch")
+            st.caption(f"{count} candidate spots. Orange circles show equivalent areas. Numbers identify spots."
+                       if count else "No candidate spots detected. This does not establish absence of follicles.")
         with tabs[4]:
-            st.image(draw_graph_overlay(prep.raw, result.vision.follicles, result.graph), width="stretch")
-            ui.html('<span class="badge ok">kNN graph</span><span class="badge">Brighter / thicker edge = stronger connection</span>')
-    ui.status_strip(result.quality.ok, result.quality.reasons, bool(np.asarray(result.vision.ovary_mask).any()),
-                    len(result.vision.follicles), result.graph.n, len(result.graph.edges))
-
-    # ---- risk ----
-    ui.section("Result", "Risk Assessment")
-    ui.risk_card(result.fusion.risk_score, result.fusion.band, getattr(result.fusion, "model_version", ""))
-    bv = getattr(result.fusion, "baseline_vote", None)
-    if bv is not None and bv.label != "unavailable":
-        ui.html(f'<div class="note">Baseline rule: {ui.e(bv.votes_pcos)} of {ui.e(bv.of)} features voted PCOS-pattern ({ui.e(bv.label)}).</div>')
+            st.image(draw_graph_overlay(prep.raw, view.follicles, scan.graph), width="stretch")
+            st.caption("Yellow points mark candidates. Thicker blue links carry larger proximity weights."
+                       if count >= 3 else "At least three candidates are needed for graph connections.")
+    ui.status_strip(prep.quality.ok, [], bool(view.ovary_mask.any()), count, scan.graph.n, len(scan.graph.edges))
+    ui.section("Result", "Experimental model score")
+    ui.risk_card(result.fusion.risk_score, result.fusion.band, result.fusion.model_version)
+    st.write(f"The scoring detector used {result.graph.n} candidate spots. The viewer marked {count}. "
+             "The historical detector uses different intensity and area thresholds and lacks the newer contrast filter.")
     try:
-        pdf_bytes = generate_pdf_report(result, patient_label=uploaded.name)
-        st.download_button("Download PDF report", data=pdf_bytes, file_name=f"ovanet_report_{uploaded.name}.pdf", mime="application/pdf")
-    except Exception as exc:
-        st.caption(f"PDF report unavailable: {exc}")
+        pdf_bytes = generate_pdf_report(result, patient_label="Uploaded scan", display_count=count)
+        st.download_button("Download PDF report", data=pdf_bytes, file_name="ovanet_report.pdf", mime="application/pdf")
+    except Exception:
+        st.error("The report could not be created for this image. Retry after checking ReportLab.")
 
-    # ---- insights ----
-    ui.section("Insights", "Why this assessment?", "Evidence behind the estimate, from feature families to individual follicles.", anchor="insights")
-    ui.attribution(result.fusion.family_attribution, result.fusion.top_features)
-
-    ui.section("Radiomics", "Texture & intensity features")
+    ui.section("Insights", "What shaped the score?", anchor="insights")
+    st.write("Fusion V2 uses five texture measurements and eight spatial measurements. "
+             "The table multiplies each standardized input by its average fitted coefficient. "
+             "Positive and negative signs show direction in the underlying linear models. "
+             "These terms are associations, not medical causes or changes in probability.")
     ui.radiomics_cards(result.radiomics)
-
-    ui.section("Follicles", "Follicle-Level Analysis")
-    ui.follicle_section(result.vision.follicles, result.graph.stats)
-
-    ui.section("Graph", "Spatial Relationships")
-    ui.graph_section(result.graph, GRAPH_STAT_NAMES)
+    st.table([{"Scoring input": name.replace("graph_n_follicles", "candidate_count").replace("follicle", "candidate").replace("_", " "),
+               "Value": f"{value:.5g}", "Signed term": f"{term:+.4f}"}
+              for name, value, term in result.fusion.inputs])
+    st.caption("Neighbor distances describe spacing relative to the scan radius. Degree counts connections. "
+               "Clustering measures links between neighbors. Peripheral index describes distance from the scan center. "
+               "Size CV compares area spread to mean area. Area fraction measures how much of the scan mask the spots cover.")
+    if result.graph.n < 3:
+        st.info("The scoring graph has fewer than three candidates. Its seven non-count inputs default to zero.")
+    ui.attribution({k: v for k, v in result.fusion.family_attribution.items() if k not in ("cnn", "gnn")}, [])
+    ui.section("Viewer only", "Experimental candidate measurements")
+    st.caption("Measurements refer to the resized 256 x 256 image. There is no physical calibration.")
+    ui.follicle_section(view.follicles, scan.graph.stats)
+    if count >= 3:
+        ui.graph_section(scan.graph, GRAPH_STAT_NAMES)
 else:
-    ui.section("Result", "Risk Assessment")
-    ui.empty("Upload an ultrasound above to generate a risk estimate. Nothing is shown until real model output exists.")
-    ui.section("Insights", "Why this assessment?", anchor="insights")
-    ui.empty("Feature-family attribution, radiomics, follicle and graph evidence will appear here after analysis.")
+    ui.section("Result", "Experimental model score")
+    ui.empty("A usable scan is required for a score and report.")
+    ui.section("Insights", "What shaped the score?", anchor="insights")
+    ui.empty("Measurements will appear after a successful analysis.")
 
-# =========================================================================
-# CLINICAL CHECKLIST
-# =========================================================================
+
+def answer(label, key):
+    choice = st.selectbox(label, ["Unknown", "Yes", "No"], key=key)
+    return {"Unknown": None, "Yes": True, "No": False}[choice]
+
+
 ui.section("Clinical review", "Clinical Review Checklist",
-           "Rule-based and transparent. Not used by the AI model. For clinician/researcher review — not a diagnostic conclusion.", anchor="checklist")
+           "Record history separately from image analysis. Leave uncertain information as Unknown.", anchor="checklist")
 with st.container(key="glass_checklist"):
-    with st.form("checklist_form"):
-        c1, c2 = st.columns(2)
-        with c1:
-            cycle_irregular = st.checkbox("Irregular menstrual cycles")
-            hyperandrogenism = st.checkbox("Clinical/biochemical hyperandrogenism (acne, hirsutism, elevated androgens)")
-            years_since_menarche = st.number_input("Years since menarche", min_value=0.0, max_value=30.0, value=5.0, step=0.5)
-        with c2:
-            lh_fsh = st.number_input("LH/FSH ratio (optional, 0 = not entered)", min_value=0.0, max_value=20.0, value=0.0, step=0.1)
-            amh = st.number_input("AMH level ng/mL (optional, 0 = not entered)", min_value=0.0, max_value=20.0, value=0.0, step=0.1)
-        submitted = st.form_submit_button("Evaluate checklist")
-    if submitted:
-        clinical = ClinicalInput(cycle_irregular=cycle_irregular, hyperandrogenism=hyperandrogenism,
-                                 lh_fsh=lh_fsh if lh_fsh > 0 else None, amh=amh if amh > 0 else None,
-                                 years_since_menarche=years_since_menarche, source="user_entered")
+    c1, c2 = st.columns(2)
+    with c1:
+        age = st.number_input("Age in completed years", min_value=1, max_value=120, value=None, key="age")
+        years = st.number_input("Years since first period", min_value=0.0, max_value=100.0, value=None, step=0.5, key="years")
+        stage = answer("In the reproductive years, before perimenopause?", "stage")
+    with c2:
+        cycle = answer("Irregular cycles reported?", "cycle")
+        androgen = answer("Has a clinician identified clinical or biochemical androgen excess?", "androgen")
+        pcom = None
+        if adult_context(age, years, stage):
+            pcom = answer("Did a qualified professional report polycystic ovarian morphology on ultrasound?", "pcom")
+            st.caption("Use a professional report only. Never infer this answer from OvaNet.")
+        else:
+            st.caption("Adult ultrasound findings are excluded for adolescents and when eligibility is uncertain.")
+    st.caption("Cycle timing varies after the first period. During year one, variability is common. "
+               "From 1 to under 3 years, discuss cycles shorter than 21 or longer than 45 days. "
+               "From 3 years to perimenopause, discuss cycles shorter than 21 or longer than 35 days, "
+               "or fewer than eight per year. After year one, discuss any gap over 90 days. "
+               "If periods have not started, leave timing unknown and seek review by age 15 "
+               "or if more than three years have passed since breast development began.")
+    clinical = ClinicalInput(age=age, years_since_menarche=years, reproductive_age=stage,
+                             cycle_irregular=cycle, hyperandrogenism=androgen, professional_pcom=pcom)
+    if st.session_state.get("_history_input") != clinical:
+        st.session_state.pop("_checklist", None)
+        st.session_state["_history_input"] = clinical
+    if st.button("Evaluate checklist"):
         st.session_state["_checklist"] = evaluate_checklist(clinical)
-if st.session_state.get("_checklist"):
-    ui.checklist_cards(st.session_state["_checklist"])
+    st.button("Clear checklist", on_click=_reset_history)
+    if st.session_state.get("_checklist"):
+        review = st.session_state["_checklist"]
+        ui.checklist_cards(review)
+        for note in review["notes"]:
+            st.write(note)
+    st.markdown("Seek professional review for absent periods or rapid changes in androgen-related symptoms. "
+                "See the [2023 International PCOS Guideline](https://academic.oup.com/jcem/article/108/10/2447/7242360) "
+                "and [adolescent guidance](https://pmc.ncbi.nlm.nih.gov/articles/PMC11899933/).")
 
-# =========================================================================
+
 # LONGITUDINAL COMPARISON
 # =========================================================================
-ui.section("Longitudinal", "Track Changes Over Time",
-           "Compare two scans. Treated as a demo pair unless verified to be the same patient’s real visits.", anchor="comparison")
+ui.section("Longitudinal", "Compare model outputs",
+           "Comparison overlays show historical scoring candidates. The images are not verified to be the same patient’s real visits.", anchor="comparison")
 with st.container(key="glass_compare"):
     col1, col2 = st.columns(2)
     with col1:
@@ -195,11 +220,13 @@ with st.container(key="glass_compare"):
         ui.visit_header(2, "Current Scan")
         img2_file = st.file_uploader("Visit 2 image", type=["png", "jpg", "jpeg"], key="v2")
 
-    if img1_file and img2_file:
+    if img1_file is not None and img2_file is not None:
         try:
             with st.spinner("Analyzing both visits…"):
-                _, p1, r1 = _run(img1_file)
-                _, p2, r2 = _run(img2_file)
+                first = _run(img1_file)
+                p1, r1 = first.prep, first.result
+                second = _run(img2_file)
+                p2, r2 = second.prep, second.result
                 comparison = real_compare(r1, r2, is_demo_pair=True)
             v1c, v2c = st.columns(2)
             with v1c:
@@ -209,44 +236,21 @@ with st.container(key="glass_compare"):
                 st.image(draw_follicle_overlay(p2.raw, r2.vision.follicles), width="stretch")
                 ui.visit_summary(r2)
             ui.comparison_result(comparison, r1, r2)
-        except Exception as exc:
-            st.error(f"The comparison could not be completed: {exc}")
+        except UploadError as exc:
+            st.error(str(exc))
+        except Exception:
+            st.error("Comparison failed. Please check both scans and the model files.")
     else:
-        ui.empty("Upload both visits to compare risk score, follicle count and trend.")
+        ui.empty("Upload both visits to compare model scores and legacy candidate counts.")
 
 # =========================================================================
-# PCOS PRECAUTIONS (general health guidance, not tool-specific)
-# =========================================================================
-ui.section("Precautions", "General Precautions & Lifestyle Guidance",
-           "General, widely-recommended guidance for people managing or at risk of PCOS. Not personalized medical advice — always consult a qualified clinician.", anchor="precautions")
-with st.container(key="glass_precautions"):
-    c1, c2 = st.columns(2)
-    with c1:
-        st.markdown("""
-#### ✅ Generally recommended
-- Maintain a balanced diet with controlled refined-sugar and processed-carb intake
-- Regular moderate exercise (150+ min/week is a commonly cited general target)
-- Prioritize consistent sleep (7–9 hours); poor sleep is linked to worse insulin resistance
-- Track menstrual cycles to identify irregularity patterns early
-- Manage stress — chronic stress affects hormonal balance
-- Regular check-ups with a gynecologist or endocrinologist, especially if symptoms are present
-- Discuss family history of PCOS, diabetes, or metabolic conditions with your doctor
-""")
-    with c2:
-        st.markdown("""
-#### ⚠️ Generally discouraged
-- Self-diagnosing or self-medicating without professional input
-- Ignoring persistent irregular cycles, excess hair growth, or acne without medical review
-- Crash dieting or extreme calorie restriction without professional guidance
-- Delaying care due to symptom embarrassment — PCOS is common and manageable
-- Relying on unverified online "cures" or unregulated supplements
-""")
-    st.markdown("""
----
-**When to see a doctor promptly:** significantly irregular or absent periods,
-sudden or severe acne/hair growth changes, difficulty conceiving, or any
-symptom that concerns you.
-""")
+ui.section("Precautions", "Professional review and general care", anchor="precautions")
+st.markdown("Discuss persistent cycle changes, excess hair growth or other concerns with a qualified "
+            "clinician. Seek prompt review for sudden or rapidly worsening symptoms. "
+            "Do not change treatment based on this score. The "
+            "[international guideline](https://academic.oup.com/jcem/article/108/10/2447/7242360) "
+            "supports individualized healthy eating and physical activity. "
+            "A record of cycle dates and symptoms can help a clinician review your history.")
 
 ui.transparency()
 ui.footer()

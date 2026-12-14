@@ -52,7 +52,7 @@ def test_streamlit_upload_checklist_and_visits():
     assert not at.exception and not at.error
     assert len(at.get("download_button")) == 1
     assert len(at.tabs) == 5
-    at.checkbox[0].check()
+    at.selectbox(key="cycle").select("Yes")
     at.button[0].click().run()
     assert at.session_state["_checklist"]["criteria_met"]
     at.file_uploader(key="v1").upload("sample.png", a, "image/png")
