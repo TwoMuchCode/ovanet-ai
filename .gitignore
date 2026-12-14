@@ -23,3 +23,10 @@ venv/
 
 # os
 .DS_Store
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.pth
+ovanet_report_*.pdf

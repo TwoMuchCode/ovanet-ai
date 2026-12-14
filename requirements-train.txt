@@ -1,3 +1,1 @@
-# Extra deps only needed for training on Colab/Kaggle GPU (not for local inference)
-segmentation-models-pytorch
-pytorch-grad-cam
+-e .[train]
