@@ -69,6 +69,8 @@ def _run(f, tl_slot=None):
 
 ui.nav()
 ui.hero()
+st.caption("Fusion V2 is a legacy demonstration. The detector changed after training. "
+           "Historical results do not establish the reliability of current scores.")
 ui.how_it_works()
 
 # =========================================================================

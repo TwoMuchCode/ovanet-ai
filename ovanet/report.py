@@ -108,10 +108,9 @@ def generate_pdf_report(result, patient_label: str = "Anonymous") -> bytes:
 
     elements.append(Paragraph("Known Limitations", styles["Heading2"]))
     limitations = (
-        "This dataset has a confirmed metadata-based shortcut (a classifier using only image "
-        "size/brightness/contrast achieves AUROC=1.0), indicating possible confounding between "
-        "image acquisition conditions and labels. Risk scores should be interpreted with caution "
-        "pending further validation on external data. No mm-calibration is available; follicle "
+        "Fusion V2 is a legacy demonstration. Image dimensions alone separated the original "
+        "dataset labels. The detector changed after training, so historical results cannot "
+        "establish the reliability of current scores. No mm-calibration is available; follicle "
         "sizes are relative, not absolute."
     )
     elements.append(Paragraph(limitations, styles["Normal"]))
