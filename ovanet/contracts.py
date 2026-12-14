@@ -145,6 +145,8 @@ class ClinicalInput:
     amh: Optional[float] = None
     years_since_menarche: Optional[float] = None
     source: str = "user_entered"  # "user_entered" | "synthetic_demo"
+    professional_pcom: Optional[bool] = None
+    reproductive_age: Optional[bool] = None
 
 
 # ---------------------------------------------------------------------------
@@ -173,6 +175,7 @@ class FusionResult:
     top_features: list
     baseline_vote: BaselineVote
     model_version: str
+    inputs: tuple = ()
 
 
 # ---------------------------------------------------------------------------
@@ -201,6 +204,7 @@ class AnalysisResult:
     timings: dict
     warnings: list
     is_mock: bool = False
+    detector_version: str = "e9d9555"
 
 
 # ---------------------------------------------------------------------------

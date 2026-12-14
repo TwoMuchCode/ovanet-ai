@@ -111,4 +111,6 @@ def predict(feature_dict: dict) -> FusionResult:
         top_features=top_features[:5],
         baseline_vote=baseline_vote(feature_dict),
         model_version="fusion-v2-radiomics-graph-only",
+        inputs=tuple((name, float(value), float(term)) for name, value, term
+                     in zip(_feature_cols, x_raw[0], contributions)),
     )

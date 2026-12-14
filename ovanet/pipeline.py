@@ -30,10 +30,14 @@ def analyze_fusion_v2_legacy(encoded: bytes) -> AnalysisResult:
     image = cv2.imdecode(np.frombuffer(encoded, dtype=np.uint8), cv2.IMREAD_COLOR) if encoded else None
     if image is None:
         raise ValueError("Unreadable image")
-    prep = preprocess(image)
+    return legacy_from_preprocessed(preprocess(image))
+
+
+def legacy_from_preprocessed(prep: PreprocessResult) -> AnalysisResult:
     start = time.time()
     vision = detect_follicles(prep.raw, enh=prep.enh, version=DetectorVersion.FUSION_V2_8EAA328)
     result = _assemble(prep, vision, start)
+    result.detector_version = "8eaa328"
     result.warnings.append("Experimental Fusion V2 replay (8eaa328). Unvalidated follicle estimates.")
     return result
 
@@ -48,7 +52,7 @@ def _assemble(prep, vision, t0) -> AnalysisResult:
     warnings = []
 
     if not prep.quality.ok:
-        warnings.append(f"Quality check: {prep.quality.reasons}")
+        warnings.extend(prep.quality.reasons)
 
     radiomics = extract(prep.raw, mask=vision.ovary_mask)
     graph = build_graph(vision.follicles, vision.ovary_mask)
