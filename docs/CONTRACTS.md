@@ -64,13 +64,12 @@ C3, C4, C6, timings, warnings, is_mock.
 **Adjacency (C4):** kNN with k = min(3, n-1), symmetrised (union), no self-loops.
 Weight = exp(-d²/τ), τ = median of d² over edges (τ = 1.0 if no edges exist).
 
-**peripheral_index:** = 1 - mean(dist_to_boundary / d_max), range [0, 1].
-Higher = more peripheral distribution of follicles.
+**peripheral_index (Phase 1 clarification):** Deployed code uses the fraction of detected centers whose distance from the scan centroid in R units is at least half of max(1, largest such distance). The earlier proposal used 1 - mean(dist_to_boundary / d_max). These differ. Preserve the implementation until Phase 2 verifies training compatibility.
 
 **n < 3 handling:** all graph stats = 0.0 except `n_follicles`.
-`GraphResult` also carries `"valid": False` in this case.
+Use `GraphResult.n < 3` to identify this case. There is no separate valid field.
 
-**Vision encoder (C2):** ResNet18-based encoder, output dim 512 (matches E_CNN_DIM).
+**Vision encoder (C2):** Optional experimental ResNet18 encoder, output dim 512. The default classical path retains a 512-value detector descriptor for compatibility. Fusion v2 ignores this field.
 
 **ovary_mask definition:** until a real ovary outline exists, `ovary_mask` = the
 ultrasound sector/fan region, used as the analysis ROI.

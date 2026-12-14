@@ -1,5 +1,12 @@
 # OvaNet AI — Decisions Log
 
+## 2026-12-14 — Phase 1 compatibility
+
+- Retain fusion v2 and all seven saved artifacts. Verify the 13 ordered feature names against the saved list before prediction. Share one preprocessing result between the viewer and inference.
+- Use classical detection by default. The detector's fixed-shape descriptor occupies e_cnn for compatibility and is ignored by fusion. Experimental callers can request include_encoder=True. Encoder failures propagate instead of substituting random values. GCN remains experimental.
+- Show the separate five-feature baseline only when its training-split thresholds are available. Family percentages represent absolute net shares. They carry no direction.
+- Preserve the implemented graph formula and document the discrepancy in CONTRACTS.md. Investigate historical feature generation in Phase 2 before changing any calculations.
+
 Running record of every decision, finding, and fix that affects contracts, evaluation, or reported results. Anything that changes a number a judge might see is logged here.
 
 ---

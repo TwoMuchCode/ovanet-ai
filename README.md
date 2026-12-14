@@ -33,10 +33,39 @@ Python, Streamlit, OpenCV, scikit-learn, PyTorch, ReportLab.
 
 ## Running locally
 
-```bash
-pip install -e .
-streamlit run app/streamlit_app.py
+Use 64-bit Python 3.11 and PowerShell from the repository root. For a fresh checkout, run the first two commands once. Keep the repository's trusted weights and processed data in place.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py --server.address 127.0.0.1
 ```
+
+Open http://127.0.0.1:8501 and press Ctrl+C in PowerShell to stop. Select .venv\Scripts\python.exe in the editor. Activation is optional.
+
+### Verify the installation
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[test]"
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m pytest -q -ra
+```
+
+The full suite includes optional GCN and U-Net checks. Normal prediction needs no PyTorch. Direct runtime versions live in pyproject.toml. The optional requirements-train.txt installs extra experimental tools. No training step is needed to run the app.
+
+### Manual smoke test
+
+1. Upload data/gold_test_annotations/images/img_0_1195.jpg. Check all five tabs and the quality messages. A scan mask is an approximate analysis region.
+2. Look for a fusion v2 result, attribution and graph statistics. Download and open the PDF. Compare its rounded score and band with the page.
+3. Submit the checklist. Confirm the image score stays the same. Compare the sample with img_0_1590.jpg as a demo pair.
+4. Replace the main upload with a text file saved with a .png extension. Expect a readable-image error and no report for that file.
+
+### Windows troubleshooting
+
+- For missing modules or pandas DLL errors, confirm the interpreter with ` .\.venv\Scripts\python.exe -c "import sys, pandas; print(sys.executable, pandas.__version__)"`. Use the project installation commands above. Avoid mixing global packages and virtual environments.
+- For torch shm.dll or c10.dll failures, use the tested CPU combination from the test extra (torch 2.8.0 and torchvision 0.23.0). Keep Windows protections enabled.
+- On the development PC, Application Control blocked scikit-learn's _binning extension when importing optional SHAP. Consult the device administrator if experimental SHAP is needed. App explanations use the fitted coefficients.
+- For missing model files, confirm all four fusion v2 joblib files are in weights/. Only load trusted artifacts. Missing baseline data hides the separate vote.
 
 ## Team
 
