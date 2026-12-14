@@ -33,12 +33,16 @@ Must return valid zero/default stats when n<3.
 gcn_embed(graph) -> float32[16] (zeros + flag when n<3)
 
 ## C5 clinical
+Phase 3 adds optional boolean professional_pcom and reproductive_age. None means unknown. Hormone fields remain for compatibility only.
+
 {"age": float|None, "bmi": float|None, "cycle_irregular": bool|None, "hyperandrogenism": bool|None,
 "lh_fsh": float|None, "amh": float|None, "years_since_menarche": float|None,
 "source": "user_entered"|"synthetic_demo"}
 Used only by the rule-based checklist. Not fed to the ML model in the MVP.
 
 ## C6 fusion
+Phase 3 adds inputs, an ordered tuple of (feature name, raw value, signed linear term).
+
 predict(features) -> {"risk_score": float 0-100, "band": "LOW"|"MODERATE"|"HIGH",
 "family_attribution": {"radiomics","follicle","graph","cnn","gnn": float},
 "top_features": [{"name","family","contribution"}],
@@ -49,6 +53,8 @@ compare(visit_a, visit_b) -> {"trend": "IMPROVING"|"STABLE"|"WORSENING"|"INSUFFI
 "deltas": {...}, "report_text": str, "is_demo_pair": bool}
 
 ## C8 pipeline
+Phase 3 adds detector_version. Website uploads return a Scan whose result is historical-compatible scoring. Its candidates and graph are separate viewer outputs. See [Phase 3](PHASE_3.md).
+
 analyze(image, clinical=None) -> AnalysisResult with preprocess quality, C2 overlays,
 C3, C4, C6, timings, warnings, is_mock.
 

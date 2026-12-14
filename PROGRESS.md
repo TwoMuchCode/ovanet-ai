@@ -1,5 +1,11 @@
 # OvaNet AI progress
 
+## 2026-12-14 — Phase 3
+
+Activated compatible Fusion V2 with detector 8eaa328 after parity checks on 15 reference scans. Tuned e9d9555 remains separate for visualization. Added validated uploads, signed model terms, clinical history eligibility, anonymous report details and state reset. [Guide and test steps](docs/PHASE_3.md).
+
+Full suite passed 92 tests in 20.63 seconds. Live local Edge smoke checks covered five tabs, a 4,275-byte PDF download, unknown checklist answers, comparison and corrupt replacement clearing the report. Tests verified PDF content programmatically. No clinical validation, model training or dataset investigation. Phase 4 awaits approval.
+
 ## 2026-12-14 — Phase 2C
 
 [Reviewed results and commands](docs/PHASE_2C.md). Recovered 325 held rows and retained 219 earlier candidates. Evaluated four baselines across three grouped folds. Only nine groups contained visible examples. Texture found 66/89, with 65 detections concentrated in two groups. No deployment change. The historical replay matched all 15 saved feature and prediction references. Default app behavior remains unchanged.

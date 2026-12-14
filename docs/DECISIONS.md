@@ -1,5 +1,9 @@
 # OvaNet AI — Decisions Log
 
+## 2026-12-14 — Phase 3
+
+Use the historical-compatible detector for web scoring and comparison, preserving the tuned overlay separately. Keep offline research functions unchanged in purpose. C5 adds optional professional morphology and reproductive-stage history. Fixed hormone cutoffs are retired. C6 records ordered signed inputs. C8 records detector version. [Thresholds, explanation and clinical references](PHASE_3.md). No changes to fitted parameters or feature definitions.
+
 ## 2026-12-14 — Phase 2C
 
 Keep the tuned website path separate from the opt-in historical replay. Use [reviewed group results](PHASE_2C.md) only for teaching. One texture fold missed every visible case. No automatic model promotion, no clinical interpretation and no further training on the current evidence.

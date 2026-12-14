@@ -1,6 +1,6 @@
 # OvaNet AI
 
-Explainable, decision-support research prototype for PCOS risk estimation from ovarian ultrasound images.
+Experimental ovarian ultrasound image analysis with a separate clinical history checklist.
 
 Built by Team TwoMuchCode for HackSpire '26.
 
@@ -8,24 +8,18 @@ Built by Team TwoMuchCode for HackSpire '26.
 
 ## What it does
 
-[Phase 2C experiment](docs/PHASE_2C.md) documents the optional historical replay, grouped baselines and why the app retains its existing model.
+[Phase 3 guide](docs/PHASE_3.md) covers validation thresholds, model explanations, clinical references and manual tests.
 
-**Fusion V2 is a legacy demonstration.** The live detector differs from the version that generated the training features. Historical metrics apply to stored features only. See the [Phase 2B audit](docs/PHASE_2B.md).
-
-1. **Preprocess** — grayscale, resize to 256×256, quality check
-2. **Vision** — classical CV detects the ultrasound scan region and individual follicles
-3. **Radiomics** — texture features (mean, std, entropy, GLCM contrast/homogeneity), reproducing a published baseline method
-4. **Spatial graph** — follicles become nodes in a kNN graph; 8 statistics describe their spatial distribution
-5. **Fusion** — a calibrated logistic regression model combines radiomics + graph features into a 0–100 risk score with LOW/MODERATE/HIGH bands
-6. **Explainability** — every score comes with real, coefficient-based feature-family attribution, not a black box
-7. **Clinical checklist** — a separate, rule-based Rotterdam-criteria checklist for reviewer cross-reference (never fed into the model)
-8. **Longitudinal tracking** — compares two visits for risk trend
-9. **PDF export** — structured report for the record
+1. The website checks uploaded grayscale scans before scoring. It cannot verify that an image is an ovarian ultrasound.
+2. Experimental legacy Fusion V2 uses historical detector 8eaa328, five texture summaries and eight spatial inputs. Its 0-100 output and bands are unvalidated model values.
+3. The viewer uses tuned detector e9d9555 separately. Candidate spots are unverified. The scan mask is an estimate.
+4. The explanation shows signed terms from fitted coefficients. The checklist records history independently and does not diagnose PCOS.
+5. Compare two model outputs and export a single-scan PDF. The [grouped radiomics benchmark](docs/PHASE_2C.md) remains separate.
 
 ## Honest findings (reported, not hidden)
 
 - **Dataset confound:** labels in the underlying public dataset correlate strongly with image-acquisition metadata (width, height, brightness, contrast) — a model using *only* that metadata reaches AUROC ≈ 0.99. Our real radiomics+graph model (AUROC ≈ 0.96 on held-out test) does not exceed this baseline. We report the shortcut baseline next to every headline number rather than hiding it.
-- **Follicle detection** uses classical computer vision (no pretrained segmentation model was available). Validated against 15 expert-annotated images: precision ≈ 0.13, recall ≈ 0.20 after tuning. A real limitation, not a solved problem.
+- **Follicle detection** uses classical computer vision (no pretrained segmentation model was available). Tuned on 15 annotated images with precision ≈ 0.13, recall ≈ 0.20 after tuning. A real limitation, not a solved problem.
 - **"Ovary region"** is the detected ultrasound scan area, not a verified anatomical ovary boundary.
 - A graph neural network (GCN) embedding was tested separately and found to carry no real signal (AUROC ≈ 0.50 alone) — excluded from the deployed model for this reason.
 
@@ -69,7 +63,7 @@ The full suite includes optional GCN and U-Net checks. Normal prediction needs n
 - For missing modules or pandas DLL errors, confirm the interpreter with ` .\.venv\Scripts\python.exe -c "import sys, pandas; print(sys.executable, pandas.__version__)"`. Use the project installation commands above. Avoid mixing global packages and virtual environments.
 - For torch shm.dll or c10.dll failures, use the tested CPU combination from the test extra (torch 2.8.0 and torchvision 0.23.0). Keep Windows protections enabled.
 - On the development PC, Application Control blocked scikit-learn's _binning extension when importing optional SHAP. Consult the device administrator if experimental SHAP is needed. App explanations use the fitted coefficients.
-- For missing model files, confirm all four fusion v2 joblib files are in weights/. Only load trusted artifacts. Missing baseline data hides the separate vote.
+- For missing model files, confirm all four fusion v2 joblib files are in weights/. Only load trusted artifacts. The historical baseline vote is excluded from the website summary.
 
 ## Team
 
