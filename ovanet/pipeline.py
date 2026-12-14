@@ -5,9 +5,11 @@ Real end-to-end analyze() function, replacing mocks entirely.
 Orchestrates C1 -> C2 (via analyze_vision) -> C3 -> C4 -> C6.
 """
 
+import cv2
 import time
 import numpy as np
 
+from ovanet.detector import DetectorVersion, detect_follicles
 from ovanet.preprocessing import preprocess
 from ovanet.vision.infer import analyze_vision
 from ovanet.radiomics import extract
@@ -20,16 +22,34 @@ def analyze(image: np.ndarray, clinical=None) -> AnalysisResult:
     return analyze_preprocessed(preprocess(image))
 
 
+def analyze_fusion_v2_legacy(encoded: bytes) -> AnalysisResult:
+    """Opt-in historical replay. Uses the original BGR decode and detector.
+
+    This reproduces feature generation, without validating anatomical accuracy.
+    """
+    image = cv2.imdecode(np.frombuffer(encoded, dtype=np.uint8), cv2.IMREAD_COLOR) if encoded else None
+    if image is None:
+        raise ValueError("Unreadable image")
+    prep = preprocess(image)
+    start = time.time()
+    vision = detect_follicles(prep.raw, enh=prep.enh, version=DetectorVersion.FUSION_V2_8EAA328)
+    result = _assemble(prep, vision, start)
+    result.warnings.append("Experimental Fusion V2 replay (8eaa328). Unvalidated follicle estimates.")
+    return result
+
+
 def analyze_preprocessed(prep: PreprocessResult) -> AnalysisResult:
+    start = time.time()
+    return _assemble(prep, analyze_vision(prep), start)
+
+
+def _assemble(prep, vision, t0) -> AnalysisResult:
     """Use the same preprocessing result for display and inference."""
-    t0 = time.time()
     warnings = []
 
     if not prep.quality.ok:
         warnings.append(f"Quality check: {prep.quality.reasons}")
 
-    # C2: analyze_vision() uses classical detection (Gate G2 winner)
-    vision = analyze_vision(prep)
     radiomics = extract(prep.raw, mask=vision.ovary_mask)
     graph = build_graph(vision.follicles, vision.ovary_mask)
 

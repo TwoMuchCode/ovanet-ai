@@ -11,7 +11,7 @@ from PIL import Image
 
 from ovanet.fusion.model import FEATURE_COLS, predict
 from ovanet.graph import build_graph
-from ovanet.pipeline import analyze
+from ovanet.pipeline import analyze, analyze_fusion_v2_legacy
 from ovanet.preprocessing import preprocess
 from ovanet.radiomics import extract
 
@@ -45,7 +45,13 @@ def replay():
         with Image.open(path) as image:
             current = analyze(np.array(image.convert("L")))
         live = vector(current.radiomics, current.graph)
-        rows.append(dict(historical_match=np.allclose(original, saved, atol=1e-5, rtol=0),
+        legacy = analyze_fusion_v2_legacy(path.read_bytes())
+        expected = predict(saved.to_dict())
+        rows.append(dict(legacy_match=np.allclose(vector(legacy.radiomics, legacy.graph), saved,
+                                                   atol=1e-5, rtol=0),
+                         prediction_match=(legacy.fusion.band == expected.band and
+                                           abs(legacy.fusion.risk_score - expected.risk_score) < 1e-5),
+                         historical_match=np.allclose(original, saved, atol=1e-5, rtol=0),
                          texture_match=np.allclose(live[:5], saved.iloc[:5], atol=1e-5, rtol=0),
                          graph_match=np.allclose(live[5:], saved.iloc[5:], atol=1e-5, rtol=0),
                          band_changed=predict(saved.to_dict()).band != current.fusion.band))
@@ -58,5 +64,5 @@ if __name__ == "__main__":
     checks = replay()
     print(len(checks), "scans")
     print(checks.sum())
-    if not checks.historical_match.all() or not checks.texture_match.all():
+    if not checks[["historical_match", "texture_match", "legacy_match", "prediction_match"]].all().all():
         raise SystemExit("Feature mismatch requires investigation")

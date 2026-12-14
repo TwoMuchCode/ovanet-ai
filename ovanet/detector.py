@@ -32,6 +32,7 @@ shape-based matching (e.g. Hough circle transform) or a trained segmentation
 model. See docs/DECISIONS.md for the full finding.
 """
 
+from enum import Enum
 import math
 import numpy as np
 import cv2
@@ -111,10 +112,17 @@ def _calculate_eccentricity(moments: dict, contour: np.ndarray) -> float:
     return 0.0
 
 
+class DetectorVersion(Enum):
+    # percentile, minimum area, optional minimum local contrast
+    FUSION_V2_8EAA328 = (88, 12.0, None)
+    TUNED_E9D9555 = (75, 40.0, 0.08)
+
+
 def detect_follicles(
     raw: np.ndarray,
     enh: np.ndarray | None = None,
     ovary_mask: np.ndarray | None = None,
+    *, version: DetectorVersion = DetectorVersion.TUNED_E9D9555,
 ) -> VisionResult:
     """
     Contract C2 classical follicle detection.
@@ -160,10 +168,10 @@ def detect_follicles(
     tophat_masked = cv2.bitwise_and(tophat, tophat, mask=mask)
 
     # 3. Dynamic percentile threshold within mask
-    # TUNED: percentile 88 -> 75 (grid-searched against gold-test-15, see module docstring)
+    percentile, minimum_area, minimum_contrast = version.value
     mask_pixels = tophat[mask > 0]
     if len(mask_pixels) > 0 and mask_pixels.max() > 0:
-        thresh_val = float(np.percentile(mask_pixels, 75))
+        thresh_val = float(np.percentile(mask_pixels, percentile))
         thresh_val = max(15.0, min(thresh_val, 180.0))
         _, thresh = cv2.threshold(tophat_masked, thresh_val, 255, cv2.THRESH_BINARY)
     else:
@@ -191,7 +199,7 @@ def detect_follicles(
     for cnt in contours:
         area = float(cv2.contourArea(cnt))
         # TUNED: min area 12 -> 40 (grid-searched against gold-test-15)
-        if area < 40.0 or area > 800.0:
+        if area < minimum_area or area > 800.0:
             continue
 
         # Solidity
@@ -229,23 +237,19 @@ def detect_follicles(
         if mean_intensity > 0.55:
             continue
 
-        # NEW: Local contrast check. A real follicle has a sharp anechoic
-        # boundary -- its interior is meaningfully darker than the tissue
-        # ring immediately surrounding it. Generic speckle noise lacks this
-        # boundary and would otherwise pass the absolute-brightness check
-        # above. Threshold 0.08 grid-searched against gold-test-15.
-        eq_radius_int = max(3, int(round(math.sqrt(area / math.pi))))
-        ring_kernel = cv2.getStructuringElement(
-            cv2.MORPH_ELLIPSE, (eq_radius_int * 2 + 1, eq_radius_int * 2 + 1)
-        )
-        dilated = cv2.dilate(c_mask, ring_kernel)
-        ring_mask = (dilated > 0) & (c_mask == 0) & (mask > 0)
-        if ring_mask.sum() < 5:
-            continue  # ring fell mostly outside the ROI, unreliable measurement
-        ring_mean = float(raw[ring_mask].mean())
-        local_contrast = ring_mean - mean_intensity
-        if local_contrast < 0.08:
-            continue  # not meaningfully darker than surrounding tissue -> likely speckle
+        if minimum_contrast is not None:
+            eq_radius_int = max(3, int(round(math.sqrt(area / math.pi))))
+            ring_kernel = cv2.getStructuringElement(
+                cv2.MORPH_ELLIPSE, (eq_radius_int * 2 + 1, eq_radius_int * 2 + 1)
+            )
+            dilated = cv2.dilate(c_mask, ring_kernel)
+            ring_mask = (dilated > 0) & (c_mask == 0) & (mask > 0)
+            if ring_mask.sum() < 5:
+                continue  # ring fell mostly outside the ROI, unreliable measurement
+            ring_mean = float(raw[ring_mask].mean())
+            local_contrast = ring_mean - mean_intensity
+            if local_contrast < minimum_contrast:
+                continue  # not meaningfully darker than surrounding tissue -> likely speckle
 
         eq_radius = float(math.sqrt(area / math.pi))
 
