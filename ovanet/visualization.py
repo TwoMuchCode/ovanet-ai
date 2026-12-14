@@ -65,3 +65,13 @@ def draw_graph_overlay(raw01: np.ndarray, follicles: list, graph) -> Image.Image
         draw.ellipse([x - r, y - r, x + r, y + r], fill=(255, 220, 60), outline=(0, 0, 0))
 
     return img
+
+
+def region_view(raw01, mask):
+    """Tint the existing ovary mask over the preprocessed image (display only)."""
+    g = np.clip(raw01 * 255.0, 0, 255).astype(np.float32)
+    rgb = np.stack([g, g, g], axis=-1)
+    m = np.asarray(mask) > 0
+    tint = np.array([139, 92, 246], dtype=np.float32)
+    rgb[m] = rgb[m] * 0.62 + tint * 0.38
+    return rgb.astype(np.uint8)

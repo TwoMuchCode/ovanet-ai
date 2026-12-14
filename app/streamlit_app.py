@@ -9,7 +9,7 @@ Run:  streamlit run app/streamlit_app.py
 """
 
 from hashlib import sha256
-import numpy as np
+from ovanet.visualization import region_view as _region_view
 import streamlit as st
 import sys
 import os
@@ -31,16 +31,6 @@ st.markdown(CSS, unsafe_allow_html=True)
 # ----------------------------------------------------------------- helpers
 def _file_key(f):
     return sha256(f.getbuffer()).digest()
-
-
-def _region_view(raw01, mask):
-    """Tint the existing ovary mask over the preprocessed image (display only)."""
-    g = np.clip(raw01 * 255.0, 0, 255).astype(np.float32)
-    rgb = np.stack([g, g, g], axis=-1)
-    m = np.asarray(mask) > 0
-    tint = np.array([139, 92, 246], dtype=np.float32)
-    rgb[m] = rgb[m] * 0.62 + tint * 0.38
-    return rgb.astype(np.uint8)
 
 
 def _reset_history():

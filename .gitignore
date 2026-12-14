@@ -30,3 +30,9 @@ build/
 dist/
 *.pth
 ovanet_report_*.pdf
+
+# Private local assessments and sample exports
+.local/
+*.sqlite*
+*.db
+*.db-*
