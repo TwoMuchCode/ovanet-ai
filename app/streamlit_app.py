@@ -2,7 +2,7 @@
 app/streamlit_app.py
 
 OvaNet AI -- redesigned frontend. PRESENTATION ONLY: calls the same pipeline functions
-as before (preprocess, analyze, evaluate_checklist, compare, generate_pdf_report) and
+as before (preprocess, analyze, evaluate_checklist, compare, report) and
 renders their real outputs. No model, contract or pipeline logic lives here.
 
 Run:  streamlit run app/streamlit_app.py
@@ -18,7 +18,7 @@ from ovanet.visualization import draw_follicle_overlay, draw_graph_overlay
 from ovanet.uploads import analyze_upload, UploadError, MAX_BYTES
 from ovanet.checklist import evaluate_checklist, adult_context
 from ovanet.longitudinal import compare as real_compare
-from ovanet.report import generate_pdf_report
+from ovanet_ui.history import panel
 from ovanet.contracts import GRAPH_STAT_NAMES, ClinicalInput
 
 from ovanet_ui.theme import CSS
@@ -34,12 +34,13 @@ def _file_key(f):
 
 
 def _reset_history():
-    for key in ("age", "years", "stage", "cycle", "androgen", "pcom", "_checklist", "_history_input"):
+    for key in ("age", "years", "stage", "cycle", "androgen", "pcom", "_checklist", "_history_input", "_include_clinical"):
         st.session_state.pop(key, None)
 
 
 def _reset_scan():
-    st.session_state.pop("_cache", None)
+    for key in ("_cache", "_assessment", "_pictures", "_save_images", "_saved_id"):
+        st.session_state.pop(key, None)
     _reset_history()
 
 
@@ -118,12 +119,6 @@ if scan is not None:
     ui.risk_card(result.fusion.risk_score, result.fusion.band, result.fusion.model_version)
     st.write(f"The scoring detector used {result.graph.n} candidate spots. The viewer marked {count}. "
              "The historical detector uses different intensity and area thresholds and lacks the newer contrast filter.")
-    try:
-        pdf_bytes = generate_pdf_report(result, patient_label="Uploaded scan", display_count=count)
-        st.download_button("Download PDF report", data=pdf_bytes, file_name="ovanet_report.pdf", mime="application/pdf")
-    except Exception:
-        st.error("The report could not be created for this image. Retry after checking ReportLab.")
-
     ui.section("Insights", "What shaped the score?", anchor="insights")
     st.write("Fusion V2 uses five texture measurements and eight spatial measurements. "
              "The table multiplies each standardized input by its average fitted coefficient. "
@@ -183,6 +178,7 @@ with st.container(key="glass_checklist"):
                              cycle_irregular=cycle, hyperandrogenism=androgen, professional_pcom=pcom)
     if st.session_state.get("_history_input") != clinical:
         st.session_state.pop("_checklist", None)
+        st.session_state.pop("_include_clinical", None)
         st.session_state["_history_input"] = clinical
     if st.button("Evaluate checklist"):
         st.session_state["_checklist"] = evaluate_checklist(clinical)
@@ -196,6 +192,9 @@ with st.container(key="glass_checklist"):
                 "See the [2023 International PCOS Guideline](https://academic.oup.com/jcem/article/108/10/2447/7242360) "
                 "and [adolescent guidance](https://pmc.ncbi.nlm.nih.gov/articles/PMC11899933/).")
 
+
+ui.section("Reports", "Assessment History", anchor="history")
+panel(scan, clinical)
 
 # LONGITUDINAL COMPARISON
 # =========================================================================
