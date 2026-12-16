@@ -96,3 +96,7 @@ Running record of every decision, finding, and fix that affects contracts, evalu
 - `app/streamlit_app.py` import of `ovanet_ui` made robust to working-directory differences via an explicit `sys.path.insert` at the top of the file.
 
 ---
+
+## 2026-12-16 | Local history and reporting
+
+Keep SQLite and ReportLab separate from scoring. Save once per upload on request, store optional PNGs inside the transaction and build downloads in memory. Restrict local launch to loopback because history has no authentication. Withhold all differences across incompatible versions. See [Phase 4](PHASE_4.md) for the data lifecycle and checks.

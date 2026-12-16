@@ -14,7 +14,13 @@ Built by Team TwoMuchCode for HackSpire '26.
 2. Experimental legacy Fusion V2 uses historical detector 8eaa328, five texture summaries and eight spatial inputs. Its 0-100 output and bands are unvalidated model values.
 3. The viewer uses tuned detector e9d9555 separately. Candidate spots are unverified. The scan mask is an estimate.
 4. The explanation shows signed terms from fitted coefficients. The checklist records history independently and does not diagnose PCOS.
-5. Compare two model outputs and export a single-scan PDF. The [grouped radiomics benchmark](docs/PHASE_2C.md) remains separate.
+5. Download an illustrated research PDF, explicitly save local snapshots and compare two saved records. See the [Phase 4 instructions](docs/PHASE_4.md). The [grouped radiomics benchmark](docs/PHASE_2C.md) remains separate.
+
+## Private local use
+
+Launch from the repository root with `.venv\Scripts\python -m streamlit run app/streamlit_app.py`. The project config binds to 127.0.0.1. Never expose this app to a shared network. Anyone who can access the app can read and delete its shared, unencrypted history in `.local/assessments.sqlite3`.
+
+Use de-identified research data only. Save Assessment stores measurements once per upload. Checklist inclusion and local image storage require separate selections. The live PDF contains images even when local image storage is off. Downloads remain on your device after deletion.
 
 ## Honest findings (reported, not hidden)
 

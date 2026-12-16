@@ -15,7 +15,7 @@ Phase 1 is complete when setup is repeatable, the app renders and finishes a sam
 ## Later phases
 
 2. [Phase 2C](docs/PHASE_2C.md) complete. Exploratory grouped baselines showed strong sequence dependence. Keep Fusion V2 as a legacy demo. No ResNet18 training or model replacement pending stronger evidence and approval.
-3. [Phase 3](docs/PHASE_3.md) complete. Compatible V2 scoring, separate candidate overlays, quality screening and independent clinical history are active. Phase 4 awaits approval.
-4. Improve PDF reports and assessment history. Test privacy, missing values and repeat visits.
+3. [Phase 3](docs/PHASE_3.md) complete. Compatible V2 scoring, separate candidate overlays, quality screening and independent clinical history are active.
+4. [Phase 4](docs/PHASE_4.md) complete. Local opt-in history, illustrated PDFs and saved comparisons. Stop for owner review before Phase 5.
 5. Redesign the existing frontend for clarity, accessibility and responsive use.
 6. Complete regression tests, README, setup documentation and deployment checks.

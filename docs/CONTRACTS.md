@@ -87,3 +87,7 @@ Frozen as of 2026-09-23 (Day 2).
 RadiomicsResult, GraphResult, FusionResult, LongitudinalResult, AnalysisResult) are accessed
 via attributes (e.g. `result.raw`, `result.quality.ok`), NOT dict keys (`result["raw"]` will
 raise TypeError). Confirmed against Madhumita's real preprocess() output, Day 2.
+
+## Phase 4 storage boundary
+
+Analysis objects retain attribute access. Only the serialization layer in ovanet/assessment.py creates version 1 JSON dictionaries for history and reports. Each input row holds the feature key, model input value and signed term in scoring order. Missing measurements use null. The independent checklist is optional. See [storage design](PHASE_4.md).

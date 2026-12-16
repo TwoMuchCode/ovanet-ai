@@ -1,5 +1,9 @@
 # OvaNet AI progress
 
+## 2026-12-16 | Phase 4
+
+Implemented opt-in SQLite snapshots, image consent, illustrated research reports, history filters, confirmed deletion and version-aware comparisons. See [Phase 4](docs/PHASE_4.md) for storage limits and manual checks. All 100 tests passed. A fresh process reopened saved data. Edge completed the synthetic workflow after fixing test timing. Inspected 15 rendered pages after correcting a comparison table spill. History is local, shared and unencrypted. No model changes or push. Await owner approval before Phase 5.
+
 ## 2026-12-14 — Phase 3
 
 Activated compatible Fusion V2 with detector 8eaa328 after parity checks on 15 reference scans. Tuned e9d9555 remains separate for visualization. Added validated uploads, signed model terms, clinical history eligibility, anonymous report details and state reset. [Guide and test steps](docs/PHASE_3.md).
