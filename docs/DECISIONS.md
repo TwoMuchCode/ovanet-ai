@@ -100,3 +100,7 @@ Running record of every decision, finding, and fix that affects contracts, evalu
 ## 2026-12-16 | Local history and reporting
 
 Keep SQLite and ReportLab separate from scoring. Save once per upload on request, store optional PNGs inside the transaction and build downloads in memory. Restrict local launch to loopback because history has no authentication. Withhold all differences across incompatible versions. See [Phase 4](PHASE_4.md) for the data lifecycle and checks.
+
+## 2026-12-16 | No external accuracy claim
+
+Freeze test membership before scoring. Use the deployed upload validation and model unchanged. Keep moderate results separate and restrict binary agreement to unique original Kaggle split labels. Telkom and XAI overlap other sources. Hospital photos have record-level context only. Retain Fusion V2 for education only and require privacy review before any public demo. [Evidence](PHASE_4_5.md).

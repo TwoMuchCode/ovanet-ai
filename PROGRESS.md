@@ -1,5 +1,9 @@
 # OvaNet AI progress
 
+## 2026-12-16 | Phase 4.5
+
+[Private validation collections and results](docs/PHASE_4_5.md). Recovered original Kaggle, XAI and hospital archives. Evaluated 8,048 distinct JPEG/PNG inputs plus five controls. Internal test had 166 correct, 16 errors and 105 moderate outputs. Overlap, acquisition bias and gradient acceptance preclude clinical claims. Manual privacy review remains outstanding. 105 tests passed and all 20 demonstration uploads matched in AppTest. No Phase 5 or push.
+
 ## 2026-12-16 | Phase 4
 
 Implemented opt-in SQLite snapshots, image consent, illustrated research reports, history filters, confirmed deletion and version-aware comparisons. See [Phase 4](docs/PHASE_4.md) for storage limits and manual checks. All 100 tests passed. A fresh process reopened saved data. Edge completed the synthetic workflow after fixing test timing. Inspected 15 rendered pages after correcting a comparison table spill. History is local, shared and unencrypted. No model changes or push. Await owner approval before Phase 5.
