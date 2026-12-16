@@ -100,3 +100,11 @@ def test_all_active_reference_scores():
         result = uploads.analyze_upload(content).result
         assert result.fusion.model_version == "fusion-v2-radiomics-graph-only"
         assert result.fusion == analyze_fusion_v2_legacy(content).fusion
+
+
+def test_flat_graphics_rejected_before_fusion(monkeypatch):
+    monkeypatch.setattr(uploads,"legacy_from_preprocessed", lambda *_:pytest.fail("Called Fusion"))
+    y, x = np.indices((256,256))
+    for im in [(x + y) % 256, (x * 2 + y) % 256]:
+        with pytest.raises(uploads.UploadError, match="local detail"):
+            uploads.analyze_upload(encoded(im.astype(np.uint8)))

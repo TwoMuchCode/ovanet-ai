@@ -87,10 +87,23 @@ def screen(image):
     return prep
 
 
+def reject_flat_graphics(image):
+    """Catch smooth ramps and flat UI fills before scoring, without altering pixels."""
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    small = cv2.resize(gray, (256, 256), interpolation=cv2.INTER_AREA)
+    curvature = np.abs(cv2.Laplacian(small, cv2.CV_32F))
+    if small.std() > 15 and (curvature >= 6).mean() < .05:
+        raise UploadError("Too little local detail for scoring. Choose a clear ultrasound scan.")
+    foreground = gray[gray > 12]
+    if foreground.size and np.bincount(foreground).max() > .55 * foreground.size:
+        raise UploadError("Large flat fills resemble a graphic. Upload the original grayscale scan.")
+
+
 def analyze_upload(content):
     start = time.perf_counter()
     image = decode(content)
     prep = screen(image)
+    reject_flat_graphics(image)
     candidates = detect_follicles(prep.raw, enh=prep.enh)
     graph = build_graph(candidates.follicles, candidates.ovary_mask)
     result = legacy_from_preprocessed(prep)
