@@ -23,6 +23,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+validation = ["openpyxl==3.1.5", "requests>=2.32"]
 test = ["pytest==9.2.0", "ovanet[vision]"]
 vision = ["torch==2.8.0", "torchvision==0.23.0", "segmentation-models-pytorch==0.6.0"]
 train = ["ovanet[vision]", "shap", "tqdm"]
