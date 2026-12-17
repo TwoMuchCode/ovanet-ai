@@ -15,3 +15,6 @@ Three API tests passed including upload and prediction parity, consent, comparis
 
 ## Workspace and history
 Built and linted. Edge end-to-end smoke passed through two synthetic uploads, invalid content rejection, review, checklist, both consent settings, history and PDF downloads against a disposable DB. The synthetic noise fixture received a score, illustrating that the image gate cannot establish anatomy. Existing inference unchanged. Observed displaced hero rings during motion. Next fix SVG transform origin, check pan and add Research Lab. Re-run .venv\Scripts\python scripts/check_web.py after rebuilding.
+
+## Research and visual review
+Research Lab explains 287 internal images separately from grouped PCOSGen models. Interactive denominator, model, partition and metric controls, confusion counts and calibration bins use documented counts and checked-in CSVs. Fixed ring alignment and viewer pan bounds. Build, lint and expanded Edge workflow passed with WebGL disabled, including registration, reduced motion, 360 to 1920 widths, real moderate synthetic case and research controls. Inspected local screenshots. Next finalize hardening, full Python tests and documentation.

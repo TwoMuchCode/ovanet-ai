@@ -180,9 +180,15 @@ def compare_pdf(pair: Pair):
 @app.get("/api/research")
 def research() -> list[dict]:
     path = ROOT / "experiments/results/phase46/metrics.csv"
+    with path.with_name("calibration.csv").open(encoding="utf-8-sig") as stream:
+        bins = {}
+        for row in csv.DictReader(stream):
+            key = row["study"], row["model"]
+            bins.setdefault(key, []).append({k: float(row[k]) for k in ("n", "estimate", "observed")})
     fields = "n groups TN FP FN TP accuracy balanced recall specificity auc precision brier".split()
     with path.open(encoding="utf-8-sig") as stream:
         return [dict(model=row["model"], study=row["study"],
+                     calibration=bins.get((row["study"], row["model"]), []),
                      **{k: float(row[k]) if row[k] else None for k in fields})
                 for row in csv.DictReader(stream) if row["scope"] == "all" and row["weight"] == "image"]
 

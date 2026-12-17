@@ -1,0 +1,135 @@
+.lab .panel {
+  padding: clamp(18px, 3vw, 52px);
+}
+.lab h3 {
+  font-size: clamp(1.55rem, 2.4vw, 2.8rem);
+  margin: 20px 0;
+}
+.lab p {
+  max-width: 86ch;
+}
+.coverage,
+.explore {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6%;
+}
+.lab button[aria-pressed="true"] {
+  border-color: var(--aqua);
+  background: var(--active);
+  color: var(--aqua);
+}
+.coverage strong {
+  font-size: clamp(3rem, 5vw, 5rem);
+  letter-spacing: -0.06em;
+  font-weight: 500;
+  color: var(--lime);
+}
+.dots {
+  display: grid;
+  grid-template-columns: repeat(29, 1fr);
+  gap: clamp(2px, 0.45vw, 9px);
+}
+.dots i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--lime);
+  transition: opacity 0.3s;
+}
+.dots .miss {
+  background: #ffa77e;
+}
+.dots .unknown {
+  background: #59818d;
+}
+.dim .unknown {
+  opacity: 0.13;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 18px 0;
+  color: var(--mist);
+  font-size: 0.9rem;
+}
+.legend span:first-child {
+  color: var(--lime);
+}
+.legend span:nth-child(2) {
+  color: #ffa77e;
+}
+.explore {
+  align-items: start;
+  margin: 36px 0;
+}
+.model {
+  padding: 8px;
+  display: grid;
+  grid-template-columns: 9em 1fr 4em;
+  width: 100%;
+  background: transparent;
+  text-align: left;
+  border-color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.model span {
+  background: var(--panel);
+}
+.model i {
+  display: block;
+  height: 6px;
+  background: var(--aqua);
+  transition: width 0.35s;
+}
+.explore small {
+  display: block;
+  margin: 0 0 16px;
+}
+.explore h3 {
+  margin-top: 0;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.matrix div {
+  background: #ffe0bb12;
+  color: #ffba99;
+  padding: 18px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.matrix div:first-child,
+.matrix div:last-child {
+  background: var(--active);
+  color: var(--aqua);
+}
+.matrix b {
+  display: block;
+  font-size: 2rem;
+  font-weight: 500;
+}
+.lab details {
+  border-top: var(--line);
+  padding: 18px 0;
+}
+.lab details summary {
+  font-size: 1rem;
+}
+@media (max-width: 900px) {
+  .coverage,
+  .explore {
+    grid-template-columns: 100%;
+    gap: 32px;
+  }
+  .lab .model {
+    font-size: 0.8rem;
+    padding: 6px;
+  }
+  .lab .tools button {
+    font-size: 0.8rem;
+  }
+}

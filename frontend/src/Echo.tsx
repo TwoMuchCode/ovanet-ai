@@ -103,7 +103,7 @@ function Plane({ index }: { index: number }) {
             cy={y}
             rx={w + 6}
             ry={h + 6}
-            transform={`rotate(-9 ${x} ${y})`}
+            style={{ rotate: "-9deg" }}
             fill="#d4ff7812"
             stroke="#d4ff78"
             strokeWidth="5"

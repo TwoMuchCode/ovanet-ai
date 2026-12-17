@@ -15,13 +15,15 @@ export function Viewer({ detail }: { detail: Detail }) {
     magnify(1);
     pan([0, 0]);
   };
-  const shift = (x: number, y: number) =>
+  const plate = useRef<HTMLDivElement>(null);
+  const shift = (x: number, y: number) => {
+    const { width, height } = plate.current!.getBoundingClientRect();
     pan(
       [x, y].map(
-        (n, i) =>
-          Math.min(1, Math.max(-1, n / 500)) * 500 * (i === 1 ? 0.8 : 1),
+        (v, i) => Math.sign(v) * Math.min(Math.abs(v), [width, height][i] / 2),
       ),
     );
+  };
   if (!images.original)
     return (
       <div className="panel">
@@ -88,6 +90,7 @@ export function Viewer({ detail }: { detail: Detail }) {
       >
         <div
           className="plate"
+          ref={plate}
           style={{
             transform: `translate(${xy[0]}px,${xy[1]}px) scale(${zoom})`,
           }}

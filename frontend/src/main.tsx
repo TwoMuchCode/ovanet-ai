@@ -6,6 +6,7 @@ import "./style.css";
 import "./workspace.css";
 import { Analyze } from "./Analyze";
 import { History } from "./History";
+import { Research } from "./Research";
 import { Menu, X, ArrowUpRight, ArrowRight, AudioLines } from "lucide-react";
 import { Brand } from "./Brand";
 import { Echo } from "./Echo";
@@ -150,6 +151,8 @@ function App() {
           <Analyze />
         ) : page === "history" ? (
           <History />
+        ) : page === "research" ? (
+          <Research />
         ) : (
           <Home />
         )}
