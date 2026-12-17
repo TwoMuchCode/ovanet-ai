@@ -213,8 +213,9 @@ export function Analyze() {
               dates and identifying overlays first.
             </p>
             <p>
-              Checks cannot verify anatomy. This experimental model cannot
-              diagnose PCOS.
+              Checks can miss photos and scans of other organs. Verify the
+              source before uploading. This experimental model cannot diagnose
+              PCOS.
             </p>
             <p>
               Processing stays local. Up to four results stay in server memory

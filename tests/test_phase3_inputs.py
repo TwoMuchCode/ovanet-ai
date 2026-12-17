@@ -38,9 +38,44 @@ def test_invalid_uploads_never_predict(monkeypatch):
             uploads.analyze_upload(content)
 
 
+@pytest.mark.parametrize("fmt", ["PNG", "JPEG"])
+@pytest.mark.parametrize("shape", [(128, 128), (320, 450), (600, 350)])
+def test_noise_stops_before_detection(monkeypatch, fmt, shape):
+    def unexpected(*args, **kwargs):
+        pytest.fail("Rejected input reached the detector")
+
+    monkeypatch.setattr(uploads, "detect_follicles", unexpected)
+    rng = np.random.default_rng(531)
+    for pixels in (rng.integers(0, 256, shape, dtype=np.uint8),
+                   rng.normal(100, 25, shape).clip(0, 255).astype(np.uint8)):
+        with pytest.raises(uploads.UploadError, match="random noise"):
+            uploads.analyze_upload(encoded(pixels, fmt))
+
+
+def test_noise_with_margins_or_smoothing():
+    import cv2
+    pixels = np.random.default_rng(61).integers(0, 256, (360, 500), dtype=np.uint8)
+    for a in (np.pad(pixels, 55, constant_values=18), cv2.GaussianBlur(pixels, (7, 7), 1.5)):
+        with pytest.raises(uploads.UploadError, match="random noise"):
+            uploads.analyze_upload(encoded(a))
+
+
+def test_flat_palette_drawing():
+    levels = np.arange(18, 238, 20, dtype=np.uint8)
+    chart = np.tile(np.repeat(levels, 19), (250, 1))
+    with pytest.raises(uploads.UploadError, match="foreground tones"):
+        uploads.analyze_upload(encoded(chart))
+
+
 def test_quality_warning_and_empty_candidates():
     rng = np.random.default_rng(8)
-    scan = uploads.analyze_upload(encoded(rng.integers(10, 25, (128, 128), dtype=np.uint8)))
+    raw = rng.integers(10, 25, (128, 128), dtype=np.uint8)
+    with pytest.raises(uploads.UploadError):
+        uploads.analyze_upload(encoded(raw))
+    low = rng.integers(6, 29, (128, 128), dtype=np.uint8)
+    low = np.repeat(low[:, ::2], 2, axis=1)
+    low[:40] //= 2
+    scan = uploads.analyze_upload(encoded(low))
     assert not scan.prep.quality.ok
     assert "Low resolution" in str(scan.result.warnings)
     assert scan.graph.n == len(scan.candidates.follicles) == 0

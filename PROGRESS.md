@@ -1,5 +1,9 @@
 # OvaNet AI progress
 
+## Phase 5 | Input reliability
+
+Added noise and flat-palette rejection before inference. Rejected 65/75 controls, up from 52. All 128 Python tests and both Edge workflows passed. Remaining unsupported inputs and evaluation limits are recorded in [the audit](docs/PHASE_5_INPUT_QUALITY.md).
+
 ## 2026-12-17 | Phase 5.1 quality audit
 
 Fixed keyboard escape from Focus Mode. Both isolated Edge workflows, frontend lint, build and all 119 Python tests passed. Random noise remains a known false acceptance. See [audit](docs/PHASE_5_1.md).

@@ -10,6 +10,7 @@ from PIL import Image
 from ovanet.contracts import AnalysisResult, PreprocessResult, VisionResult, GraphResult
 from ovanet.detector import detect_follicles
 from ovanet.graph import build_graph
+from ovanet.input_quality import rejection_reason
 from ovanet.pipeline import legacy_from_preprocessed
 from ovanet.preprocessing import preprocess
 
@@ -104,6 +105,9 @@ def analyze_upload(content):
     image = decode(content)
     prep = screen(image)
     reject_flat_graphics(image)
+    problem = rejection_reason(image)
+    if problem:
+        raise UploadError(problem)
     candidates = detect_follicles(prep.raw, enh=prep.enh)
     graph = build_graph(candidates.follicles, candidates.ovary_mask)
     result = legacy_from_preprocessed(prep)

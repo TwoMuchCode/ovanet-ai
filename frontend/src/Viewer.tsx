@@ -246,7 +246,7 @@ export function Results({ detail }: { detail: Detail }) {
         </p>
         <div className="facts">
           <div>
-            <small>Image quality</small>
+            <small>Quality check</small>
             <h3>{r.quality.ok ? "Passed" : "Review"}</h3>
           </div>
           <div>
@@ -254,6 +254,10 @@ export function Results({ detail }: { detail: Detail }) {
             <h3>{r.measures["Viewer candidates"] ?? "—"}</h3>
           </div>
         </div>
+        <p>
+          Passing image checks does not confirm ovarian anatomy. Ignore scores
+          for unrelated images.
+        </p>
         {warnings.map((w) => (
           <p className="warning" key={w}>
             {w}

@@ -15,6 +15,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".venv/browser-test"))
+sys.path.insert(0, str(ROOT))
+from scripts.synthetic import structured_texture
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -26,6 +28,8 @@ def scan(seed):
         echo = cv2.imread(str(ROOT / "frontend/public/echo.webp"), 0)
         noise = np.random.default_rng(123).integers(0, 256, echo.shape, dtype=np.uint8)
         pixels = cv2.addWeighted(echo, .7, noise, .3, 0)
+    else:
+        pixels = structured_texture(pixels)
     Image.fromarray(pixels).save(b, format="PNG")
     return {"name": "fixture.png", "mimeType": "image/png", "buffer": b.getvalue()}
 
@@ -255,6 +259,7 @@ def check_private_controls(url):
         page.get_by_text("Start analysis", exact=True).first.click()
         upload = page.locator('input[type="file"]').first
         for name, pixels in [
+            ("noise", np.random.default_rng(2).integers(0, 256, (320, 450), dtype=np.uint8)),
             ("blank", np.full((256, 256), 100, dtype=np.uint8)),
             ("gradient", np.tile(np.arange(256, dtype=np.uint8), (256, 1))),
         ]:

@@ -33,6 +33,8 @@ Open [OvaNet](http://127.0.0.1:8000). On subsequent launches only the last comma
 
 ## Phase 4.6 research
 
+The subsequent [input reliability audit](docs/PHASE_5_INPUT_QUALITY.md) added pre-inference checks for noise and flat graphics. Some photos and unrelated ultrasound frames still receive scores. Use only known ovarian ultrasound inputs.
+
 [Development and stress results](docs/PHASE_4_6.md) and the [optional Colab notebook](notebooks/phase46_visibility.ipynb) cover separate PCOSGen visibility models. None qualified to replace Fusion V2. No changes to trained weights or scoring. The website now rejects smooth ramps and dominant flat fills before inference. The historical Phase 4.5 gradient demonstration should now show an upload error. Noise, photographs and unrelated ultrasound can still pass. Never rely on this screen to establish anatomy.
 
 ## Private local use

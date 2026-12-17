@@ -34,3 +34,6 @@ Replaced the Echo O direction with supplied artwork. Seven production files matc
 
 ## Phase 5.1
 Fixed Focus Mode keyboard navigation. Extended scripts/check_web.py with disposable mobile history, keyboard, eligibility, viewer and timing checks. Both browser workflows passed, along with lint, build and 119 Python tests in 40.32 seconds. See [audit](PHASE_5_1.md). Startup unchanged. Next check physical-device performance and prioritize false acceptance of unsupported images. Model unchanged.
+
+## Input reliability
+Added shared pre-inference quality checks. Lint, production build, 128 tests and both Edge workflows passed. The running local API was restarted. See [evidence](PHASE_5_INPUT_QUALITY.md). Next investigate independent negative examples, especially other anatomy. No model changes.

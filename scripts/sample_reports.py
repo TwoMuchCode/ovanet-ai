@@ -2,6 +2,7 @@
 from pathlib import Path
 from io import BytesIO
 
+from scripts.synthetic import structured_texture
 import numpy as np
 from PIL import Image
 
@@ -17,10 +18,10 @@ def samples():
     for seed in (7, 8):
         buf = BytesIO()
         pixels = np.random.default_rng(seed).integers(0, 256, (256, 384), dtype=np.uint8)
-        Image.fromarray(pixels).save(buf, format="PNG")
+        Image.fromarray(structured_texture(pixels)).save(buf, format="PNG")
         scan = analyze_upload(buf.getvalue())
         data = snapshot(scan.result, scan=scan)
-        data["warnings"].insert(0, "Synthetic noise fixture for layout testing only. No patient data.")
+        data["warnings"].insert(0, "Synthetic texture fixture for layout testing only. No patient data.")
         items.append((data, evidence(scan)))
     (a, left), (b, right) = items
     clinical = ClinicalInput(age=16, years_since_menarche=3, reproductive_age=None,

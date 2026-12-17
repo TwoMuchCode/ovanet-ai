@@ -1,5 +1,7 @@
 from io import BytesIO
 
+import cv2
+from scripts.synthetic import structured_texture
 import numpy as np
 from PIL import Image
 from fastapi.testclient import TestClient
@@ -13,7 +15,8 @@ client = TestClient(app, base_url="http://127.0.0.1", headers={"X-OvaNet": "loca
 
 def fixture_scan(seed):
     buffer = BytesIO()
-    Image.fromarray(np.random.default_rng(seed).integers(0, 256, (270, 360), dtype=np.uint8)).save(buffer, "PNG")
+    pixels = np.random.default_rng(seed).integers(0, 256, (270, 360), dtype=np.uint8)
+    Image.fromarray(structured_texture(pixels)).save(buffer, "PNG")
     return buffer.getvalue()
 
 
@@ -25,6 +28,15 @@ def test_local_boundary():
     assert client.post("/api/checklist", json={"age": 121}).status_code == 422
     assert not client.post("/api/checklist", json={"age": 16, "professional_pcom": True}).json()["adult_context"]
     assert client.delete("/api/history").status_code == 422
+
+
+def test_noise_has_no_score_or_history():
+    pixels = np.random.default_rng(2).integers(0, 256, (320, 450), dtype=np.uint8)
+    result = client.post("/api/analyze", content=cv2.imencode(".png", pixels)[1].tobytes())
+    assert result.status_code == 422
+    assert set(result.json()) == {"detail"}
+    assert "random noise" in result.json()["detail"]
+    assert client.get("/api/history").json() == []
 
 
 def test_parity_and_reports():

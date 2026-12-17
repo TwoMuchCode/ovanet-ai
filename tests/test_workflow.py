@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+from scripts.synthetic import structured_texture
 import numpy as np
 from PIL import Image
 from streamlit.testing.v1 import AppTest
@@ -15,7 +16,7 @@ from ovanet.report import generate_pdf_report
 def png(seed):
     buf = BytesIO()
     pixels = np.random.default_rng(seed).integers(0, 256, (256, 256), dtype=np.uint8)
-    Image.fromarray(pixels).save(buf, format="PNG", compress_level=0)
+    Image.fromarray(structured_texture(pixels)).save(buf, format="PNG", compress_level=0)
     return buf.getvalue()
 
 
