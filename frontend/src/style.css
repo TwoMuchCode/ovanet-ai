@@ -1,0 +1,489 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --sea: #031e29;
+  --deep: #052631;
+  --panel: #082f3b;
+  --active: #0b3d48;
+  --aqua: #4de8dc;
+  --lime: #d4ff78;
+  --white: #f3fffd;
+  --mist: #bcdbdf;
+  --muted: #8db3ba;
+  --line: 1px solid #9dd7d62e;
+  --black: #020c11;
+  font:
+    16px "DM Sans Variable",
+    sans-serif;
+}
+body {
+  min-width: 300px;
+}
+a,
+button,
+.primary,
+.actions,
+.bar,
+nav,
+footer,
+.eyebrow,
+.playback {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+a,
+button,
+.primary {
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    transform 0.2s;
+}
+button {
+  background: var(--panel);
+  border: var(--line);
+  border-radius: 9px;
+  padding: 0.7rem 1rem;
+  justify-content: center;
+}
+button:hover {
+  background: var(--active);
+}
+a:hover {
+  color: var(--aqua);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--aqua);
+  outline-offset: 4px;
+}
+main:focus {
+  outline: none;
+}
+.wrap {
+  width: min(88%, 1500px);
+  margin: auto;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  background: #031e29f2;
+  backdrop-filter: blur(16px);
+  border-bottom: var(--line);
+}
+.bar,
+footer {
+  justify-content: space-between;
+  height: 85px;
+}
+.brand {
+  font-size: 1.75rem;
+  letter-spacing: -0.06em;
+  font-weight: 700;
+  gap: 8px;
+}
+.brand svg {
+  width: 42px;
+  color: var(--lime);
+}
+nav {
+  gap: clamp(24px, 3vw, 58px);
+  font-size: 0.96rem;
+  color: var(--mist);
+}
+nav a {
+  position: relative;
+  font-weight: 500;
+}
+nav a[aria-current] {
+  color: var(--lime);
+}
+nav a[aria-current]:after {
+  content: "";
+  height: 2px;
+  position: absolute;
+  inset: auto 0 -10px;
+  background: currentColor;
+}
+.toggle {
+  display: none;
+}
+.hero {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 52% 78% at 76% 45%, #08647599, transparent 85%),
+    linear-gradient(113deg, var(--sea) 26%, #032533 65%, #043a42);
+  border-bottom: var(--line);
+}
+.intro {
+  position: relative;
+  min-height: clamp(610px, calc(100svh - 86px), 990px);
+  display: flex;
+  align-items: center;
+}
+.copy {
+  width: 51%;
+  z-index: 2;
+  padding-bottom: 4%;
+}
+small,
+.eyebrow,
+.playback {
+  font:
+    500 0.76rem "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.115em;
+  text-transform: uppercase;
+  color: var(--aqua);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-weight: 540;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+h1 {
+  font-size: clamp(3.75rem, 7.56vw, 8.1rem);
+  margin: 1.6rem 0;
+  letter-spacing: -0.078em;
+  line-height: 1.01;
+}
+em {
+  font-style: normal;
+  color: var(--lime);
+}
+p {
+  color: var(--mist);
+  line-height: 1.6;
+}
+.copy p {
+  font-size: clamp(1.05rem, 1.38vw, 1.45rem);
+  max-width: 25em;
+  width: 88%;
+}
+.actions {
+  gap: 2rem;
+  margin-top: 2.3rem;
+  flex-wrap: wrap;
+}
+.primary {
+  background: var(--lime);
+  color: var(--sea);
+  border-radius: 99px;
+  padding: 1.05em 1.65em;
+  gap: 1.15em;
+  border: none;
+  justify-content: center;
+  width: fit-content;
+}
+.primary:hover {
+  background: #e1ffa4;
+  color: var(--sea);
+  transform: translateY(-2px);
+}
+.actions svg,
+footer a > svg:not(.brand svg),
+button svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+.echo {
+  position: absolute;
+  inset: 0 -3% 0 48%;
+  perspective: min(115vw, 2000px);
+  display: grid;
+  place-items: center;
+  touch-action: pan-y;
+}
+.waves {
+  position: absolute;
+  width: 239%;
+  height: 110%;
+  right: -13%;
+  pointer-events: none;
+  animation: tide 13s ease-in-out infinite alternate;
+}
+@keyframes tide {
+  to {
+    transform: translate(2%, -6%) scaleY(1.14);
+    opacity: 0.68;
+  }
+}
+.echo:before {
+  content: "";
+  inset: 14% 0 14%;
+  position: absolute;
+  background: radial-gradient(ellipse, #00a49e63, transparent 67%);
+  animation: tide 7s ease-in-out infinite alternate-reverse;
+}
+.paused:before,
+.paused .waves {
+  animation-play-state: paused;
+}
+.scene {
+  width: 100%;
+  max-width: 94vh;
+  aspect-ratio: 1.5;
+  position: relative;
+  transform-style: preserve-3d;
+  bottom: 5%;
+  transform: rotateX(36deg) rotateZ(22deg);
+}
+.plane {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  backface-visibility: hidden;
+}
+.plane:first-child {
+  filter: drop-shadow(0 24px 26px #00121988) drop-shadow(0 0 10px #4de8dc44);
+}
+.marker {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.glass,
+.marker,
+.node,
+.beam {
+  opacity: 0;
+}
+.edge {
+  stroke-dashoffset: 1;
+}
+.playback {
+  position: absolute;
+  bottom: 7%;
+  width: 86%;
+  font-size: 0.66rem;
+  color: var(--mist);
+  letter-spacing: 0.06em;
+  gap: 14px;
+}
+.playback button {
+  background: transparent;
+  border: 1px solid #bcdbdf70;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  padding: 0;
+  flex: none;
+}
+.playback button:hover {
+  color: var(--lime);
+}
+.playback output {
+  color: var(--aqua);
+  min-width: 20ch;
+  text-align: right;
+}
+.track {
+  flex: 1;
+  background: #bcdbdf38;
+  height: 2px;
+}
+.track i {
+  display: block;
+  background: var(--aqua);
+  height: 100%;
+  transform-origin: left;
+}
+h2 {
+  font-size: clamp(2.4rem, 4.5vw, 5rem);
+  margin: 18px 0;
+}
+h3 {
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1.17fr;
+  gap: 8%;
+  padding: 10vh 0;
+}
+.story > div:first-child {
+  position: sticky;
+  top: 20vh;
+  align-self: start;
+}
+.story p {
+  max-width: 36ch;
+}
+.story a {
+  color: var(--lime);
+  margin-top: 24px;
+}
+article {
+  border-top: var(--line);
+  display: flex;
+  gap: 2rem;
+  padding: 2rem 0;
+}
+article p {
+  max-width: 50ch !important;
+}
+footer {
+  border-top: var(--line);
+  font-size: 0.88rem;
+  color: var(--mist);
+  height: auto;
+  padding: 32px 0;
+  flex-wrap: wrap;
+}
+@media (max-width: 1000px) {
+  .wrap {
+    width: 91%;
+  }
+  .actions {
+    gap: 1rem;
+    font-size: 0.91rem;
+  }
+  .primary {
+    padding: 0.95rem 1.2rem;
+  }
+  .playback {
+    width: 98%;
+    gap: 8px;
+    font-size: 0.58rem;
+  }
+  .eyebrow {
+    font-size: 0.69rem;
+  }
+}
+@media (max-width: 780px) {
+  .bar {
+    height: 66px;
+  }
+  .brand {
+    font-size: 1.42rem;
+  }
+  .brand svg {
+    width: 34px;
+  }
+  nav {
+    display: none;
+  }
+  nav.open {
+    display: flex;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 1.6rem;
+    background: var(--sea);
+    border-bottom: var(--line);
+    flex-direction: column;
+  }
+  .toggle {
+    display: flex;
+    background: none;
+    border: 0;
+  }
+  .intro {
+    flex-direction: column;
+    padding-top: clamp(2.3rem, 6vh, 5rem);
+    min-height: 0;
+  }
+  .copy {
+    width: 100%;
+    padding: 0;
+    text-align: center;
+  }
+  .copy p {
+    margin: auto;
+    width: 100%;
+    font-size: 1rem;
+  }
+  .eyebrow,
+  .actions {
+    justify-content: center;
+  }
+  .actions {
+    margin-top: 1.45rem;
+    gap: 1.25rem;
+  }
+  h1 {
+    font-size: clamp(3rem, 13.6vw, 5.4rem);
+    margin: 1rem 0;
+  }
+  .echo {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: min(101vw, 570px);
+    perspective: 175vw;
+  }
+  .scene {
+    width: 96%;
+    max-width: 550px;
+    bottom: 6%;
+  }
+  .waves {
+    right: -36%;
+  }
+  .playback {
+    bottom: 6%;
+    max-width: 480px;
+  }
+  .story {
+    display: block;
+  }
+  .story > div:first-child {
+    position: static;
+    margin-bottom: 40px;
+  }
+  footer {
+    gap: 24px;
+    flex-direction: column;
+    text-align: center;
+  }
+}
+@media (max-width: 390px) {
+  .actions {
+    font-size: 0.82rem;
+    gap: 0.85rem;
+  }
+  .actions .primary {
+    padding: 0.85rem;
+  }
+  .playback {
+    font-size: 0.51rem;
+  }
+  .eyebrow {
+    font-size: 0.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

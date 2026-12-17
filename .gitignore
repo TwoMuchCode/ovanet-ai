@@ -36,3 +36,6 @@ ovanet_report_*.pdf
 *.sqlite*
 *.db
 *.db-*
+
+frontend/node_modules/
+frontend/dist/
