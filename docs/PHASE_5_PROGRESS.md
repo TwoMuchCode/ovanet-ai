@@ -37,3 +37,6 @@ Fixed Focus Mode keyboard navigation. Extended scripts/check_web.py with disposa
 
 ## Input reliability
 Added shared pre-inference quality checks. Lint, production build, 128 tests and both Edge workflows passed. The running local API was restarted. See [evidence](PHASE_5_INPUT_QUALITY.md). Next investigate independent negative examples, especially other anatomy. No model changes.
+
+## Website speed
+Preload trusted Fusion V2 files at server startup and allow browser caching only for public artwork and fingerprinted frontend assets. Private API responses remain no-store. Both Edge workflows and 131 Python tests passed. The first synthetic analysis reached review in 0.94 seconds on one run. Next document the isolated model experiments.

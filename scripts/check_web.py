@@ -62,6 +62,9 @@ def check(url):
             assert d.value.path().read_bytes().startswith(b"%PDF")
 
         page.goto(url)
+        bundle = page.locator("script[src]").first.get_attribute("src")
+        assert "immutable" in page.request.get(url.rstrip("/") + bundle).headers["cache-control"]
+        assert page.request.get(url).headers["cache-control"] == "no-store"
         snap("start")
         timing = page.evaluate("""async () => {
           const start = performance.now();

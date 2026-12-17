@@ -1,5 +1,8 @@
 """Same-origin, loopback-only API. Run one worker. No public access."""
 import csv
+from contextlib import asynccontextmanager
+import re
+import logging
 from pathlib import Path
 from typing import Annotated, Literal
 from uuid import UUID
@@ -16,12 +19,23 @@ from ovanet.assessment import checklist, comparison
 from ovanet.checklist import evaluate_checklist
 from ovanet.contracts import ClinicalInput
 from ovanet.history import History, HistoryError
+from ovanet.fusion import model
 from ovanet.report import comparison_report, report
 from ovanet.uploads import MAX_BYTES, UploadError
 from ovanet.web_service import Workbench, display
 
 ROOT = Path(__file__).resolve().parents[1]
-app = FastAPI(title="OvaNet local", docs_url=None, redoc_url=None)
+@asynccontextmanager
+async def lifespan(app):
+    try:
+        await run_in_threadpool(model.preload)
+    except Exception:
+        # Keep history and research accessible. Analysis retries the usual load.
+        logging.getLogger(__name__).warning("Fusion V2 preload failed. Check the local model files.")
+    yield
+
+
+app = FastAPI(title="OvaNet local", docs_url=None, redoc_url=None, lifespan=lifespan)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
 bench = Workbench()
 
@@ -39,7 +53,13 @@ async def local(request: Request, call_next):
             if not size.isdecimal() or len(size) > 9 or int(size) > limit or "transfer-encoding" in headers:
                 return JSONResponse({"detail": "Invalid size. Scans must be at most 10 MiB."}, 413)
     response = await call_next(request)
-    response.headers.update({"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
+    cache = "no-store"
+    if response.status_code == 200 and request.method == "GET":
+        if re.fullmatch(r"/assets/[\w.-]+-[\w-]{8,}\.(?:js|css|woff2?)", request.url.path):
+            cache = "public, max-age=31536000, immutable"
+        elif request.url.path == "/echo.webp" or request.url.path.startswith("/brand/"):
+            cache = "public, max-age=3600"
+    response.headers.update({"Cache-Control": cache, "X-Content-Type-Options": "nosniff",
                              "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer",
                              "Content-Security-Policy": "default-src 'self'; img-src 'self' data: blob:; "
                                                         "style-src 'self' 'unsafe-inline'; frame-ancestors 'none'"})

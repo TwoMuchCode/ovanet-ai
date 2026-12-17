@@ -55,6 +55,11 @@ def _lazy_load():
 
 
 
+def preload():
+    """Load trusted local artifacts before accepting interactive requests."""
+    _lazy_load()
+
+
 def band_from_score(score: float) -> str:
     _lazy_load()
     if score < _bands["low"]:

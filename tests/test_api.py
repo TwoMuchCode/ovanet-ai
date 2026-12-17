@@ -21,6 +21,7 @@ def fixture_scan(seed):
 
 
 def test_local_boundary():
+    assert client.get("/api/history").headers["cache-control"] == "no-store"
     assert TestClient(app).get("/api/history").status_code == 403
     assert client.get("/api/history", headers={"origin": "https://example.org"}).status_code == 403
     assert client.post("/api/analyze", content=b"bad").status_code == 422
@@ -28,6 +29,14 @@ def test_local_boundary():
     assert client.post("/api/checklist", json={"age": 121}).status_code == 422
     assert not client.post("/api/checklist", json={"age": 16, "professional_pcom": True}).json()["adult_context"]
     assert client.delete("/api/history").status_code == 422
+
+
+def test_preload_failure_keeps_history_accessible(monkeypatch):
+    def unavailable():
+        raise FileNotFoundError()
+    monkeypatch.setattr("ovanet.api.model.preload", unavailable)
+    with TestClient(app, base_url="http://127.0.0.1", headers={"X-OvaNet": "local"}) as local:
+        assert local.get("/api/history").json() == []
 
 
 def test_noise_has_no_score_or_history():
