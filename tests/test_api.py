@@ -38,6 +38,7 @@ def test_parity_and_reports():
         response = client.post("/api/analyze", content=content)
         assert response.status_code == 200
         record = response.json()["record"]
+        assert "scoring" in response.json()["images"]
         for key in expected.keys() - {"id", "ref", "created"}:
             assert record[key] == expected[key]
         assert len(client.get("/api/history").json()) == len(ids)
@@ -49,6 +50,7 @@ def test_parity_and_reports():
         assert client.post(live + "/pdf", json=options).content.startswith(b"%PDF")
         assert client.post(live + "/save", json=options).json()["saved"]
         stored = client.get(f"/api/history/{uid}").json()
+        assert "scoring" not in stored["images"]
         assert bool(stored["images"]) == bool(stored["record"]["clinical"]) == (seed == 2)
         assert client.get(f"/api/history/{uid}/pdf").content.startswith(b"%PDF")
     for source in ("live", "history"):
@@ -66,4 +68,6 @@ def test_parity_and_reports():
 def test_evidence():
     data = client.get("/api/research").json()
     assert {item["n"] for item in data} == {60, 336}
+    assert all(row["precision"] is None for row in data if row["model"] == "majority")
+    assert all(sum(b["n"] for b in row["calibration"]) == row["n"] for row in data)
     assert all(row["TN"] + row["FP"] + row["FN"] + row["TP"] == row["n"] for row in data)

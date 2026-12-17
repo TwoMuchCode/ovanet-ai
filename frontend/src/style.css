@@ -479,6 +479,40 @@ footer {
     font-size: 0.6rem;
   }
 }
+.skip {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  transform: translateY(-160%);
+  z-index: 14;
+  background: var(--panel);
+  padding: 12px;
+}
+.skip:focus {
+  transform: none;
+}
+html {
+  scroll-padding-top: 102px;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .story article {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    @keyframes rise {
+      from {
+        opacity: 0.5;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *:before,

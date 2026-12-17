@@ -110,6 +110,10 @@ function App() {
   const [page, setPage] = useState(location.hash.slice(1) || "home"),
     [menu, setMenu] = useState(false);
   useEffect(() => {
+    document.title =
+      (pages[page as keyof typeof pages] || pages.home) + " · OvaNet";
+  }, [page]);
+  useEffect(() => {
     const change = () => {
       setPage(location.hash.slice(1) || "home");
       setMenu(false);
@@ -121,7 +125,24 @@ function App() {
   }, []);
   return (
     <>
-      <header>
+      <a
+        className="skip"
+        href="#content"
+        onClick={(e) => {
+          e.preventDefault();
+          document.querySelector("main")?.focus();
+        }}
+      >
+        Skip to content
+      </a>
+      <header
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            setMenu(false);
+            document.querySelector<HTMLButtonElement>(".toggle")?.focus();
+          }
+        }}
+      >
         <div className="wrap bar">
           <Brand />
           <button
@@ -146,7 +167,7 @@ function App() {
           </nav>
         </div>
       </header>
-      <main tabIndex={-1}>
+      <main id="content" tabIndex={-1}>
         {page === "analyze" ? (
           <Analyze />
         ) : page === "history" ? (

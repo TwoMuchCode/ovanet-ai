@@ -59,7 +59,9 @@ export function Viewer({ detail }: { detail: Detail }) {
                     ? "Region"
                     : k === "candidates"
                       ? "Candidates"
-                      : "Graph"}
+                      : k === "scoring"
+                        ? "Scoring"
+                        : "Graph"}
             </button>
           ))}
       </div>

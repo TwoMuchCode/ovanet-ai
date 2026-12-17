@@ -18,3 +18,6 @@ Built and linted. Edge end-to-end smoke passed through two synthetic uploads, in
 
 ## Research and visual review
 Research Lab explains 287 internal images separately from grouped PCOSGen models. Interactive denominator, model, partition and metric controls, confusion counts and calibration bins use documented counts and checked-in CSVs. Fixed ring alignment and viewer pan bounds. Build, lint and expanded Edge workflow passed with WebGL disabled, including registration, reduced motion, 360 to 1920 widths, real moderate synthetic case and research controls. Inspected local screenshots. Next finalize hardening, full Python tests and documentation.
+
+## Verification
+Live viewer and second-scan comparison now expose the actual legacy detector as a separate layer. Saved evidence remains the original five views. Added accessible navigation and light, dark, monochrome Echo O marks. Checked icons at 16, 24, 32 and 44 px. Canceled unused expiry timers. Python regression suite passed 119 tests in 41.65 seconds. ESLint, tsc, production build and full local Edge smoke including live and saved comparisons passed. pip check passed. No new known blocking UI bug. Next finish setup and API documentation, review Git scope.

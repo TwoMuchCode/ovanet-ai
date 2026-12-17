@@ -237,7 +237,10 @@ export function Echo() {
       render(performance.now());
     });
     observer.observe(host);
+    let idle = 0;
     const move = (e: PointerEvent) => {
+      clearTimeout(idle);
+      idle = window.setTimeout(reset, 1800);
       const r = host.getBoundingClientRect();
       dx = ((e.clientX - r.x) / r.width - 0.5) * (e.buttons ? 44 : 10);
       dy = ((e.clientY - r.y) / r.height - 0.5) * (e.buttons ? 26 : 6);
@@ -250,6 +253,7 @@ export function Echo() {
     host.addEventListener("pointerup", reset);
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(idle);
       observer.disconnect();
       resize.disconnect();
       host.removeEventListener("pointermove", move);

@@ -1,9 +1,11 @@
 """Short-lived analysis results for the single-worker local web app."""
 from base64 import b64encode
+from io import BytesIO
 from threading import Lock, Timer
 
 from ovanet.assessment import LABELS, VIEWS, evidence, snapshot
 from ovanet.uploads import analyze_upload
+from ovanet.visualization import draw_follicle_overlay
 
 
 class Workbench:
@@ -15,26 +17,36 @@ class Workbench:
         scan = analyze_upload(content)
         record = snapshot(scan.result, scan=scan)
         images = evidence(scan)
+        scoring = BytesIO()
+        draw_follicle_overlay(scan.prep.raw, scan.result.vision.follicles).save(scoring, format="PNG")
         uid = record["id"]
-        with self.lock:
-            if len(self.items) >= 4:
-                self.items.pop(next(iter(self.items)))
-            self.items[uid] = record, images
         expiry = Timer(1800, self.discard, args=(uid,))
         expiry.daemon = True
-        expiry.start()
-        return display(record, images)
+        with self.lock:
+            if len(self.items) >= 4:
+                _, oldest = self.items.pop(next(iter(self.items)))
+                oldest.cancel()
+            self.items[uid] = (record, images), expiry
+            expiry.start()
+        # Existing report and storage schemas keep the five established views.
+        return display(record, dict(images, scoring=scoring.getvalue()))
 
     def get(self, uid):
         with self.lock:
-            return self.items.get(uid)
+            entry = self.items.get(uid)
+            return entry[0] if entry else None
 
     def discard(self, uid):
         with self.lock:
-            self.items.pop(uid, None)
+            entry = self.items.pop(uid, None)
+            if entry:
+                entry[1].cancel()
 
 
 def display(record, images):
-    return dict(record=record, views=VIEWS, labels=LABELS,
+    views = dict(VIEWS)
+    if "scoring" in images:
+        views["scoring"] = ("Scoring detector", "Legacy Fusion V2 candidates. The viewer uses a different detector.")
+    return dict(record=record, views=views, labels=LABELS,
                 images={k: "data:image/png;base64," + b64encode(v).decode("ascii")
                         for k, v in images.items()})

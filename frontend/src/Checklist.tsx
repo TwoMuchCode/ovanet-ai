@@ -69,6 +69,19 @@ export function Checklist({
         Optional history review, independent of the image score. Leave uncertain
         answers unknown. Discuss symptoms with a qualified clinician.
       </p>
+      <details>
+        <summary>How to answer</summary>
+        <p>
+          Use completed years for age. Leave timing unknown if periods have not
+          started. Choose Unknown for findings you cannot verify. Only use an
+          existing professional report for the ultrasound question.
+        </p>
+        <p>
+          The scoring model never receives these answers. To include them in an
+          assessment, evaluate the checklist first and select the separate
+          inclusion option before saving or downloading.
+        </p>
+      </details>
       <form
         onSubmit={async (e) => {
           e.preventDefault();
