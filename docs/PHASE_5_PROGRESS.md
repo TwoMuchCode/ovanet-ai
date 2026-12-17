@@ -40,3 +40,6 @@ Added shared pre-inference quality checks. Lint, production build, 128 tests and
 
 ## Website speed
 Preload trusted Fusion V2 files at server startup and allow browser caching only for public artwork and fingerprinted frontend assets. Private API responses remain no-store. Both Edge workflows and 131 Python tests passed. The first synthetic analysis reached review in 0.94 seconds on one run. Next document the isolated model experiments.
+
+## Phase 5.3
+Both offline experiments completed. The appearance head regressed on development. The anatomy probe accepted nine of ten unsupported controls. See [results](PHASE_5_3.md). No promotion. Next obtain cross-source labels and reserve unseen patient groups.

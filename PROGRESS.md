@@ -1,5 +1,9 @@
 # OvaNet AI progress
 
+## 2026-12-18 | Phase 5.3 performance
+
+Moved model loading to startup. The new appearance head and source-confounded input probe remain offline. [Experimental evidence](docs/PHASE_5_3.md). All 131 tests passed.
+
 ## Phase 5 | Input reliability
 
 Added noise and flat-palette rejection before inference. Rejected 65/75 controls, up from 52. All 128 Python tests and both Edge workflows passed. Remaining unsupported inputs and evaluation limits are recorded in [the audit](docs/PHASE_5_INPUT_QUALITY.md).
