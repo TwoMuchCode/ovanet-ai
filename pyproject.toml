@@ -30,5 +30,8 @@ test = ["pytest==9.2.0", "ovanet[vision]", "httpx2==2.18.1"]
 vision = ["torch==2.8.0", "torchvision==0.23.0", "segmentation-models-pytorch==0.6.0"]
 train = ["ovanet[vision]", "shap", "tqdm"]
 
+[tool.setuptools.package-data]
+ovanet = ["assets/*.png"]
+
 [tool.setuptools.packages.find]
 include = ["ovanet*"]

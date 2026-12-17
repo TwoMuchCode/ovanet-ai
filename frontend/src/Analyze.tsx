@@ -1,3 +1,4 @@
+import { Loading } from "./Brand";
 import { useEffect, useRef, useState } from "react";
 import {
   UploadCloud,
@@ -120,7 +121,7 @@ function Upload({ onResult }: { onResult: (d: Detail) => void }) {
           </>
         )}
       </div>
-      {busy && <p role="status">Validating image and running Fusion V2…</p>}
+      {busy && <Loading>Validating image and running Fusion V2…</Loading>}
       {error && <p role="alert">{error}</p>}
     </div>
   );

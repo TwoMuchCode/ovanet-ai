@@ -1,3 +1,4 @@
+import { Loading } from "./Brand";
 import { useEffect, useState } from "react";
 import { api, message } from "./api";
 import "./lab.css";
@@ -226,7 +227,7 @@ export function Research() {
       ) : data ? (
         <Explorer data={data} />
       ) : (
-        <p role="status">Loading recorded experiments…</p>
+        <Loading>Loading recorded experiments…</Loading>
       )}
       <div className="panel">
         <small>03 / Dataset audit</small>

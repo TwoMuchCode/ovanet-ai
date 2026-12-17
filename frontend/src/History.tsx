@@ -1,3 +1,4 @@
+import { Loading } from "./Brand";
 import { useEffect, useState } from "react";
 import { api, pdf, date, message, type Detail, type Row } from "./api";
 import { Results } from "./Viewer";
@@ -74,7 +75,7 @@ export function History() {
       <small>History · Local storage</small>
       <h2>Saved assessments</h2>
       {error && <p role="alert">{error}</p>}
-      {busy && <p role="status">Working…</p>}
+      {busy && <Loading>Working…</Loading>}
       {details.length ? (
         <>
           <div className="tools">
@@ -96,7 +97,7 @@ export function History() {
           )}
         </>
       ) : !rows ? (
-        !error && <p>Loading history…</p>
+        !error && <Loading>Loading history…</Loading>
       ) : !rows.length ? (
         <div className="panel">
           <h3>No saved assessments</h3>

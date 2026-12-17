@@ -179,7 +179,7 @@ function App() {
         )}
       </main>
       <footer className="wrap">
-        <Brand />
+        <Brand decorative />
         <span>Experimental research only · No clinical diagnosis</span>
         <a href="#analyze">
           Start analysis <ArrowUpRight />

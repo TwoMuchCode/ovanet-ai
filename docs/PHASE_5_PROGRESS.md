@@ -28,3 +28,6 @@ The animation now stops offscreen and in hidden tabs. The fallback test disabled
 Run from the repository root in PowerShell with `.\.venv\Scripts\python.exe -m uvicorn ovanet.api:app --host 127.0.0.1 --port 8000 --no-access-log`. Open http://127.0.0.1:8000/. For rebuilds use `npm.cmd run build` in frontend.
 
 Current state is ready for owner review. Known limitations include false acceptance of synthetic noise, transient draft expiry, unencrypted local storage and verification in Edge only. Next task after approval is a clean Windows installation rehearsal and physical-device accessibility checks. No Phase 6 work started.
+
+## Final brand update
+Replaced the Echo O direction with supplied artwork. Seven production files matched the ZIP byte for byte. Reviewed Edge at 360, 1366 and 1920 px, icons at 16 and 32 px, plus synthetic assessment and comparison PDFs. Each sample rendered three pages. Updated metadata-only export checks to verify logo pixels and transparency. 119 tests passed in 39.89 seconds. Lint and production build passed. Restarted the local server on port 8000. Next is owner review.

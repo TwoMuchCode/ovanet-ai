@@ -66,7 +66,7 @@ Use the same origin and the header `X-OvaNet: local`. Cross-origin browser calls
 
 ### Design
 
-Echo O uses two open tilted echo curves around a focal point. Brand.tsx contains the horizontal mark. Public SVGs provide the icon and dark, light and monochrome variants. ReportLab draws a print-friendly vector interpretation. DM Sans carries headings and body text. IBM Plex Mono labels measurements and stages.
+Brand.tsx uses the supplied woman-and-wings SVG with custom lettering, switching to the standalone mark at 380 px or narrower. The web assets live in frontend/public/brand. ReportLab uses the packaged transparent print PNG in ovanet/assets. DM Sans carries headings and body text. IBM Plex Mono labels measurements and stages.
 
 | Role | Color |
 |---|---|

@@ -1,3 +1,4 @@
+import { Loading } from "./Brand";
 import { useState, useEffect } from "react";
 import { type Detail, fmt, date, api, pdf, message } from "./api";
 type Changes = {
@@ -105,7 +106,7 @@ export function Comparison({
           </button>
         </>
       ) : (
-        !error && <p role="status">Comparing records…</p>
+        !error && <Loading>Comparing records…</Loading>
       )}
     </div>
   );

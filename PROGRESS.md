@@ -1,5 +1,9 @@
 # OvaNet AI progress
 
+## 2026-12-17 | Phase 5 branding
+
+Integrated the supplied women-and-wings web and print assets. Checked mobile, desktop and PDF headers. Updated the report privacy test to account for the embedded logo. All 119 tests, frontend lint and build passed.
+
 ## 2026-12-17 | Phase 5
 
 Implemented the [Lagoon workspace](docs/PHASE_5.md) on dev with the existing Fusion V2 pipeline. Python regression tests passed (119). Built and checked the React application in Edge using synthetic fixtures and temporary history. See [checkpoints](docs/PHASE_5_PROGRESS.md). Awaiting owner review.

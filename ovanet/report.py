@@ -1,6 +1,7 @@
 """Snapshot-only ReportLab exports. No database or model access."""
 from datetime import datetime
 from io import BytesIO
+from pathlib import Path
 import re
 from xml.sax.saxutils import escape
 
@@ -80,16 +81,8 @@ def render(story, ref, title):
         c.saveState()
         c.setFillColor(colors.HexColor(TEAL))
         c.rect(0, 835, A4[0], 7, fill=1, stroke=0)
-        c.roundRect(52, 779, 27, 27, 8, stroke=0, fill=1)
-        c.setStrokeColor(colors.white)
-        c.setLineWidth(1.4)
-        c.arc(55.5, 782.5, 75.5, 802.5, 42, 330)
-        c.arc(59.5, 786.5, 71.5, 798.5, 62, 290)
-        c.setFillColor(colors.HexColor("#D4FF78"))
-        c.circle(65.5, 792.5, 1.8, stroke=0, fill=1)
-        c.setFillColor(colors.white)
-        c.setFont("Helvetica-Bold", 16)
-        c.drawString(88, 787, "OvaNet AI")
+        c.drawImage(str(Path(__file__).with_name("assets") / "ovanet-lockup-print.png"),
+                    52, 776, width=34 * 541 / 132, height=34, mask="auto")
         c.setFont("Helvetica-Bold", 9)
         c.drawRightString(542, 796, "RESEARCH PROTOTYPE   /   ULTRASOUND")
         c.setFillColor(colors.HexColor(MUTED))
