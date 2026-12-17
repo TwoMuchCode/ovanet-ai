@@ -6,6 +6,21 @@ Built by Team TwoMuchCode for HackSpire '26.
 
 > **Not a diagnosis. Not clinically validated. Not a medical device.** Research and education only.
 
+## Start the Lagoon workspace
+
+From the repository root in PowerShell, with the Python environment installed as described below and Node.js available, build the local interface once.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Set-Location frontend
+npm.cmd ci
+npm.cmd run build
+Set-Location ..
+.\.venv\Scripts\python.exe -m uvicorn ovanet.api:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Open [OvaNet](http://127.0.0.1:8000). On subsequent launches only the last command is needed. Stop with Ctrl+C. Use one local worker. Anyone with local access may read or delete shared history. The [Lagoon guide](docs/PHASE_5.md) covers the viewer, privacy, Research Lab, local API and tests.
+
 ## What it does
 
 [Phase 3 guide](docs/PHASE_3.md) covers validation thresholds, model explanations, clinical references and manual tests.
@@ -37,9 +52,9 @@ Full detail: `docs/DECISIONS.md`.
 
 ## Tech stack
 
-Python, Streamlit, OpenCV, scikit-learn, PyTorch, ReportLab.
+React, TypeScript, Vite, Python, FastAPI, OpenCV, scikit-learn, SQLite and ReportLab. Streamlit remains available. PyTorch is used for experiments.
 
-## Running locally
+## Python setup and original Streamlit interface
 
 Use 64-bit Python 3.11 and PowerShell from the repository root. For a fresh checkout, run the first two commands once. Keep the repository's trusted weights and processed data in place.
 

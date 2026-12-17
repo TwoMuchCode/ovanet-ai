@@ -240,6 +240,8 @@ button svg {
   background: radial-gradient(ellipse, #00a49e63, transparent 67%);
   animation: tide 7s ease-in-out infinite alternate-reverse;
 }
+.offscreen:before,
+.offscreen .waves,
 .paused:before,
 .paused .waves {
   animation-play-state: paused;

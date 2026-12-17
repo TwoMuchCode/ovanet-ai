@@ -108,3 +108,9 @@ Freeze test membership before scoring. Use the deployed upload validation and mo
 ## 2026-12-16 | Separate appearance research and a narrow website input check
 
 Use only PCOSGen visibility labels for the [Phase 4.6 study](PHASE_4_6.md). Cap repeated frames, keep image groups together and reserve the three specified stress groups. Do not promote any checkpoint. Poor specificity, inconsistent calibration and acquisition effects outweigh the promising ranking in development. The website rejects flat graphics before inference. The wider gate remains offline due to additional rejections on legitimate dataset files. All accepted Fusion V2 inputs and score computation are unchanged. Image exports require explicit clearance.
+
+## 2026-12-17 | Lagoon and the local API
+
+Use one loopback-only FastAPI process to serve the React build and existing Python services. Keep Streamlit as a fallback and preserve all trained artifacts. Server snapshots own scores and report data. Transient analysis uses bounded process memory. Stored evidence requires separate consent. The legacy scoring layer is live-only, so existing SQLite snapshots and PDFs retain their five views.
+
+Use procedural illustration and registered SVG planes with CSS perspective for the homepage. Research Lab separates original folder agreement from PCOSGen appearance experiments. See [Phase 5](PHASE_5.md).

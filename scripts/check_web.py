@@ -58,6 +58,13 @@ def check(url):
             assert d.value.path().read_bytes().startswith(b"%PDF")
 
         page.goto(url)
+        fallback = browser.new_page()
+        fallback.add_init_script("delete window.ResizeObserver")
+        fallback.goto(url)
+        expect(fallback.get_by_alt_text("Synthetic ultrasound illustration")).to_be_visible()
+        fallback.get_by_role("link", name="Start analysis").first.click()
+        expect(fallback.get_by_text("Drop a scan here")).to_be_visible()
+        fallback.close()
         expect(button("Pause animation")).to_be_visible()
         snap("start")
         expect(page.locator("output")).to_have_text("Acoustic sweep", timeout=8000)

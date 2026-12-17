@@ -21,3 +21,10 @@ Research Lab explains 287 internal images separately from grouped PCOSGen models
 
 ## Verification
 Live viewer and second-scan comparison now expose the actual legacy detector as a separate layer. Saved evidence remains the original five views. Added accessible navigation and light, dark, monochrome Echo O marks. Checked icons at 16, 24, 32 and 44 px. Canceled unused expiry timers. Python regression suite passed 119 tests in 41.65 seconds. ESLint, tsc, production build and full local Edge smoke including live and saved comparisons passed. pip check passed. No new known blocking UI bug. Next finish setup and API documentation, review Git scope.
+
+## Handoff
+The animation now stops offscreen and in hidden tabs. The fallback test disabled ResizeObserver and reached the upload screen. Lint, build and Edge workflow passed again after that change. The guide, roadmap and decision log are updated. No public deployment or push. The pre-existing Phase 4.6 verification notes remain outside the Phase 5 commits.
+
+Run from the repository root in PowerShell with `.\.venv\Scripts\python.exe -m uvicorn ovanet.api:app --host 127.0.0.1 --port 8000 --no-access-log`. Open http://127.0.0.1:8000/. For rebuilds use `npm.cmd run build` in frontend.
+
+Current state is ready for owner review. Known limitations include false acceptance of synthetic noise, transient draft expiry, unencrypted local storage and verification in Edge only. Next task after approval is a clean Windows installation rehearsal and physical-device accessibility checks. No Phase 6 work started.

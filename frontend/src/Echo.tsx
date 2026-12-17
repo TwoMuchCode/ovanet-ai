@@ -145,6 +145,24 @@ const phases = [
   "Three layers",
 ];
 export function Echo() {
+  if (
+    !("IntersectionObserver" in window) ||
+    !("ResizeObserver" in window) ||
+    !CSS.supports("transform-style", "preserve-3d")
+  ) {
+    return (
+      <div className="echo paused">
+        <img
+          width="95%"
+          src="/echo.webp"
+          alt="Synthetic ultrasound illustration"
+        />
+      </div>
+    );
+  }
+  return <AnimatedEcho />;
+}
+function AnimatedEcho() {
   const root = useRef<HTMLDivElement>(null);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const [paused, setPaused] = useState(reduced.matches);
@@ -230,11 +248,18 @@ export function Echo() {
       if (paused) render(performance.now());
     });
     resize.observe(scene);
-    const observer = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
+    let onScreen = false;
+    const syncVisibility = () => {
+      visible = onScreen && !document.hidden;
+      host.classList.toggle("offscreen", !visible);
       last = 0;
       cancelAnimationFrame(frame);
-      render(performance.now());
+      if (visible) render(performance.now());
+    };
+    document.addEventListener("visibilitychange", syncVisibility);
+    const observer = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      syncVisibility();
     });
     observer.observe(host);
     let idle = 0;
@@ -255,6 +280,7 @@ export function Echo() {
       cancelAnimationFrame(frame);
       clearTimeout(idle);
       observer.disconnect();
+      document.removeEventListener("visibilitychange", syncVisibility);
       resize.disconnect();
       host.removeEventListener("pointermove", move);
       host.removeEventListener("pointerleave", reset);
