@@ -70,6 +70,7 @@ class History:
 
     def search(self, text="", start=None, end=None, model=None, band=None, newest=True):
         sql = """SELECT id, ref, created, model, score, band,
+                 json_extract(payload, '$.quality.ok') AS quality_ok,
                  EXISTS(SELECT 1 FROM images WHERE assessment=assessments.id) AS has_images
                  FROM assessments WHERE instr(upper(ref),upper(?))>0"""
         params = [text.strip()]

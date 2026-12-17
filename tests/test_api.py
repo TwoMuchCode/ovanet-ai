@@ -1,0 +1,69 @@
+from io import BytesIO
+
+import numpy as np
+from PIL import Image
+from fastapi.testclient import TestClient
+
+from ovanet.api import app
+from ovanet.assessment import snapshot
+from ovanet.uploads import analyze_upload
+
+client = TestClient(app, base_url="http://127.0.0.1", headers={"X-OvaNet": "local"})
+
+
+def fixture_scan(seed):
+    buffer = BytesIO()
+    Image.fromarray(np.random.default_rng(seed).integers(0, 256, (270, 360), dtype=np.uint8)).save(buffer, "PNG")
+    return buffer.getvalue()
+
+
+def test_local_boundary():
+    assert TestClient(app).get("/api/history").status_code == 403
+    assert client.get("/api/history", headers={"origin": "https://example.org"}).status_code == 403
+    assert client.post("/api/analyze", content=b"bad").status_code == 422
+    assert client.post("/api/analyze", content=b"x", headers={"content-length": "11000000"}).status_code == 413
+    assert client.post("/api/checklist", json={"age": 121}).status_code == 422
+    assert not client.post("/api/checklist", json={"age": 16, "professional_pcom": True}).json()["adult_context"]
+    assert client.delete("/api/history").status_code == 422
+
+
+def test_parity_and_reports():
+    ids = []
+    clinical = {"age": 31, "years_since_menarche": 15, "reproductive_age": True}
+    assert client.post("/api/checklist", json=clinical).json()["adult_context"]
+    for seed in (1, 2):
+        content = fixture_scan(seed)
+        scan = analyze_upload(content)
+        expected = snapshot(scan.result, scan=scan)
+        response = client.post("/api/analyze", content=content)
+        assert response.status_code == 200
+        record = response.json()["record"]
+        for key in expected.keys() - {"id", "ref", "created"}:
+            assert record[key] == expected[key]
+        assert len(client.get("/api/history").json()) == len(ids)
+        uid = record["id"]
+        ids.append(uid)
+        live = f"/api/live/{uid}"
+        assert client.post(live + "/save", json={"score": 10}).status_code == 422
+        options = {} if seed == 1 else {"consent": True, "clinical": clinical}
+        assert client.post(live + "/pdf", json=options).content.startswith(b"%PDF")
+        assert client.post(live + "/save", json=options).json()["saved"]
+        stored = client.get(f"/api/history/{uid}").json()
+        assert bool(stored["images"]) == bool(stored["record"]["clinical"]) == (seed == 2)
+        assert client.get(f"/api/history/{uid}/pdf").content.startswith(b"%PDF")
+    for source in ("live", "history"):
+        pair = dict(first=ids[0], second=ids[1], source=source)
+        assert client.post("/api/compare", json=pair).json()["rows"]
+        assert client.post("/api/compare/pdf", json=pair).content.startswith(b"%PDF")
+    assert client.delete(live).status_code == 204
+    assert client.post(live + "/pdf", json={}).status_code == 410
+    client.delete(f"/api/history/{ids[0]}")
+    assert len(client.get("/api/history").json()) == 1
+    client.delete("/api/history?confirm=DELETE%20ALL")
+    assert not client.get("/api/history").json()
+
+
+def test_evidence():
+    data = client.get("/api/research").json()
+    assert {item["n"] for item in data} == {60, 336}
+    assert all(row["TN"] + row["FP"] + row["FN"] + row["TP"] == row["n"] for row in data)
