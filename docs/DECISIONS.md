@@ -104,3 +104,7 @@ Keep SQLite and ReportLab separate from scoring. Save once per upload on request
 ## 2026-12-16 | No external accuracy claim
 
 Freeze test membership before scoring. Use the deployed upload validation and model unchanged. Keep moderate results separate and restrict binary agreement to unique original Kaggle split labels. Telkom and XAI overlap other sources. Hospital photos have record-level context only. Retain Fusion V2 for education only and require privacy review before any public demo. [Evidence](PHASE_4_5.md).
+
+## 2026-12-16 | Separate appearance research and a narrow website input check
+
+Use only PCOSGen visibility labels for the [Phase 4.6 study](PHASE_4_6.md). Cap repeated frames, keep image groups together and reserve the three specified stress groups. Do not promote any checkpoint. Poor specificity, inconsistent calibration and acquisition effects outweigh the promising ranking in development. The website rejects flat graphics before inference. The wider gate remains offline due to additional rejections on legitimate dataset files. All accepted Fusion V2 inputs and score computation are unchanged. Image exports require explicit clearance.

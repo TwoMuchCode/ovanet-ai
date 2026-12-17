@@ -16,6 +16,10 @@ Built by Team TwoMuchCode for HackSpire '26.
 4. The explanation shows signed terms from fitted coefficients. The checklist records history independently and does not diagnose PCOS.
 5. Download an illustrated research PDF, explicitly save local snapshots and compare two saved records. See the [Phase 4 instructions](docs/PHASE_4.md). The [grouped radiomics benchmark](docs/PHASE_2C.md) remains separate.
 
+## Phase 4.6 research
+
+[Development and stress results](docs/PHASE_4_6.md) and the [optional Colab notebook](notebooks/phase46_visibility.ipynb) cover separate PCOSGen visibility models. None qualified to replace Fusion V2. No changes to trained weights or scoring. The website now rejects smooth ramps and dominant flat fills before inference. The historical Phase 4.5 gradient demonstration should now show an upload error. Noise, photographs and unrelated ultrasound can still pass. Never rely on this screen to establish anatomy.
+
 ## Private local use
 
 Launch from the repository root with `.venv\Scripts\python -m streamlit run app/streamlit_app.py`. The project config binds to 127.0.0.1. Never expose this app to a shared network. Anyone who can access the app can read and delete its shared, unencrypted history in `.local/assessments.sqlite3`.
