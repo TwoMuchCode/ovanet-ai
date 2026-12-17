@@ -11,6 +11,7 @@ export function Viewer({ detail }: { detail: Detail }) {
     [focus, focusMode] = useState(false);
   const root = useRef<HTMLDivElement>(null),
     drag = useRef([0, 0]);
+  const focusButton = useRef<HTMLButtonElement>(null);
   const reset = () => {
     magnify(1);
     pan([0, 0]);
@@ -38,8 +39,25 @@ export function Viewer({ detail }: { detail: Detail }) {
     <div
       className={"viewer " + (focus ? "focus" : "")}
       ref={root}
+      role={focus ? "dialog" : undefined}
+      aria-modal={focus || undefined}
+      aria-label={focus ? "Scan inspection" : undefined}
       onKeyDown={(e) => {
-        if (e.key === "Escape") focusMode(false);
+        if (!focus) return;
+        if (e.key === "Escape") {
+          focusMode(false);
+          focusButton.current?.focus();
+        }
+        if (e.key !== "Tab") return;
+        const controls = e.currentTarget.querySelectorAll<HTMLElement>(
+          "button:enabled, input:enabled, summary, [tabindex='0']",
+        );
+        const first = controls[0],
+          last = controls[controls.length - 1];
+        if (e.target === (e.shiftKey ? first : last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
       }}
     >
       <div className="tools">
@@ -134,7 +152,11 @@ export function Viewer({ detail }: { detail: Detail }) {
           <Scan />
           Fit
         </button>
-        <button aria-pressed={focus} onClick={() => focusMode(!focus)}>
+        <button
+          ref={focusButton}
+          aria-pressed={focus}
+          onClick={() => focusMode(!focus)}
+        >
           <Focus />
           {focus ? "Exit" : "Focus"}
         </button>

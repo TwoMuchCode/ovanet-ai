@@ -31,3 +31,6 @@ Current state is ready for owner review. Known limitations include false accepta
 
 ## Final brand update
 Replaced the Echo O direction with supplied artwork. Seven production files matched the ZIP byte for byte. Reviewed Edge at 360, 1366 and 1920 px, icons at 16 and 32 px, plus synthetic assessment and comparison PDFs. Each sample rendered three pages. Updated metadata-only export checks to verify logo pixels and transparency. 119 tests passed in 39.89 seconds. Lint and production build passed. Restarted the local server on port 8000. Next is owner review.
+
+## Phase 5.1
+Fixed Focus Mode keyboard navigation. Extended scripts/check_web.py with disposable mobile history, keyboard, eligibility, viewer and timing checks. Both browser workflows passed, along with lint, build and 119 Python tests in 40.32 seconds. See [audit](PHASE_5_1.md). Startup unchanged. Next check physical-device performance and prioritize false acceptance of unsupported images. Model unchanged.
