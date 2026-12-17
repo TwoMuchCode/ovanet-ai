@@ -12,3 +12,6 @@ React, Echo O, responsive navigation, seven-step overview, automatic sweep, cand
 
 ## Local services
 Three API tests passed including upload and prediction parity, consent, comparison, PDF and local boundaries. Fixed empty majority precision by returning null. One uvicorn worker holds up to four transient drafts for 30 minutes. History uses the existing database, no schema change. Run .venv\Scripts\python -m uvicorn ovanet.api:app --host 127.0.0.1 --no-access-log after building. Next wire the React viewer and checklist to these endpoints, then history, research and browser tests.
+
+## Workspace and history
+Built and linted. Edge end-to-end smoke passed through two synthetic uploads, invalid content rejection, review, checklist, both consent settings, history and PDF downloads against a disposable DB. The synthetic noise fixture received a score, illustrating that the image gate cannot establish anatomy. Existing inference unchanged. Observed displaced hero rings during motion. Next fix SVG transform origin, check pan and add Research Lab. Re-run .venv\Scripts\python scripts/check_web.py after rebuilding.

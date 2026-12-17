@@ -3,6 +3,9 @@ import { useEffect, useState } from "react";
 import "@fontsource-variable/dm-sans/wght.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./style.css";
+import "./workspace.css";
+import { Analyze } from "./Analyze";
+import { History } from "./History";
 import { Menu, X, ArrowUpRight, ArrowRight, AudioLines } from "lucide-react";
 import { Brand } from "./Brand";
 import { Echo } from "./Echo";
@@ -143,7 +146,13 @@ function App() {
         </div>
       </header>
       <main tabIndex={-1}>
-        <Home />
+        {page === "analyze" ? (
+          <Analyze />
+        ) : page === "history" ? (
+          <History />
+        ) : (
+          <Home />
+        )}
       </main>
       <footer className="wrap">
         <Brand />

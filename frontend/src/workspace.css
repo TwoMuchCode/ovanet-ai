@@ -1,0 +1,377 @@
+.page {
+  padding: clamp(30px, 5vw, 86px) 0;
+  min-height: 75vh;
+  overflow-wrap: anywhere;
+}
+.page h2 {
+  font-size: clamp(2.15rem, 4vw, 4.6rem);
+  margin: 14px 0 32px;
+}
+.page h3 {
+  margin: 14px 0;
+}
+.page p {
+  margin: 10px 0;
+  font-size: 0.96rem;
+}
+.panel,
+.drop,
+.viewer {
+  background: var(--deep);
+  border: var(--line);
+  border-radius: 20px;
+  padding: clamp(18px, 2vw, 36px);
+  min-width: 0;
+}
+.page > .panel,
+.page > .workspace,
+.comparison {
+  margin: 18px 0;
+}
+.workspace,
+.fields,
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(350px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.drop {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 1px dashed #4de8dc77;
+  background:
+    radial-gradient(ellipse at top, #0b3d48, transparent), var(--black);
+  min-height: 370px;
+  text-align: center;
+  align-self: stretch;
+}
+.drop > svg {
+  color: var(--aqua);
+}
+.drop.drag {
+  border-color: var(--lime);
+}
+.drop img,
+.duo img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+}
+.tools,
+.between,
+.facts,
+.sliders,
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.between,
+.history-row,
+.sliders {
+  justify-content: space-between;
+}
+.page button {
+  font-size: 0.9rem;
+  min-height: 42px;
+}
+.page .primary {
+  padding: 0.82rem 1.4rem;
+}
+.page small {
+  font-size: 0.71rem;
+}
+.tools {
+  margin: 14px 0;
+}
+.viewer {
+  background: var(--black);
+  padding: 12px;
+  position: sticky;
+  top: 102px;
+}
+.viewer .tools {
+  justify-content: center;
+  gap: 5px;
+  margin: 4px 0 12px;
+}
+.viewer .tools button {
+  background: transparent;
+  border: 0;
+  color: var(--mist);
+  padding: 8px 12px;
+}
+.viewer .tools button:hover,
+.viewer .tools button[aria-pressed="true"] {
+  background: var(--active);
+  color: var(--aqua);
+}
+.viewer p,
+.history-row p {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.viewer p {
+  margin: 12px;
+}
+.viewport {
+  height: clamp(285px, 49vh, 680px);
+  display: grid;
+  place-items: center;
+  container-type: size;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  background: #010609;
+  user-select: none;
+  margin-bottom: 8px;
+}
+.viewport:active {
+  cursor: grabbing;
+}
+.plate {
+  position: relative;
+  pointer-events: none;
+}
+.plate img {
+  display: block;
+  max-width: 100cqw;
+  max-height: 100cqh;
+}
+.plate .overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.plate i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-left: 1px solid var(--aqua);
+}
+.viewer.focus,
+.viewer:fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: auto;
+  border-radius: 0;
+}
+.viewer.focus .viewport,
+.viewer:fullscreen .viewport {
+  height: calc(100dvh - 255px);
+}
+body:has(.focus) {
+  overflow: hidden;
+}
+.score {
+  font-size: 1.2rem;
+  color: var(--mist);
+  margin-top: 16px;
+}
+.score strong {
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  color: var(--white);
+  font-size: 3.1rem;
+}
+.score b {
+  font:
+    500 1rem "IBM Plex Mono",
+    monospace;
+  color: var(--aqua);
+  margin-left: 10px;
+}
+.facts {
+  margin: 20px 0;
+  padding-top: 18px;
+  border-top: var(--line);
+  gap: 30px;
+}
+.facts h3 {
+  margin: 4px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+summary::marker {
+  color: var(--aqua);
+}
+details[open] > summary {
+  margin-bottom: 16px;
+}
+.summary details,
+.viewer details {
+  border-top: var(--line);
+  margin-top: 18px;
+  padding-top: 18px;
+  font-size: 0.92rem;
+}
+.summary details summary {
+  font-size: 1rem;
+}
+.page .warning,
+.page [role="alert"],
+.page .danger {
+  color: #ffba99;
+}
+.page [role="alert"] {
+  border-left: 3px solid;
+  padding: 10px;
+  background: #482b28;
+}
+.fields,
+.duo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+  margin: 24px 0;
+  border: 0;
+  min-width: 0;
+}
+.fields {
+  align-items: end;
+}
+label {
+  font-size: 0.92rem;
+  color: var(--mist);
+}
+input,
+select {
+  background: var(--sea);
+  border: var(--line);
+  padding: 10px;
+  min-height: 42px;
+  border-radius: 8px;
+  accent-color: var(--aqua);
+  max-width: 100%;
+}
+.fields input,
+.fields select,
+.filters input,
+.filters select {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+.filters {
+  align-items: end;
+  gap: 16px;
+}
+.filters label {
+  max-width: 230px;
+}
+input[type="checkbox"] {
+  min-height: auto;
+  width: 18px;
+  height: 18px;
+  margin: 0 10px 0 0;
+  vertical-align: middle;
+}
+.panel > label {
+  display: block;
+  margin: 20px 0;
+  cursor: pointer;
+}
+.sliders label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px;
+}
+.sliders input {
+  width: 110px;
+}
+.history-row {
+  border-top: var(--line);
+  padding: 24px 0;
+}
+.history-row p {
+  margin: 6px 0;
+}
+.history-row label {
+  font-family: "IBM Plex Mono", monospace;
+}
+.scroll,
+.viewer details {
+  overflow: auto;
+  max-height: 460px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  padding: 10px 4px;
+  text-align: right;
+  border-bottom: var(--line);
+}
+th {
+  color: var(--aqua);
+  background: var(--deep);
+  position: sticky;
+  top: 0;
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+.comparison button {
+  margin-top: 18px;
+}
+@media (max-width: 960px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .viewer {
+    position: static;
+  }
+  .page h2 {
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 620px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .viewer .tools button {
+    font-size: 0.81rem;
+    padding: 6px;
+  }
+  .viewer {
+    padding: 6px;
+  }
+  .filters label {
+    width: 100%;
+    max-width: 100%;
+  }
+  .page button {
+    padding: 10px;
+  }
+  .viewport {
+    height: 38vh;
+  }
+  .duo {
+    gap: 10px;
+  }
+  .page .duo p {
+    font-size: 0.76rem;
+  }
+  .history-row {
+    display: grid;
+  }
+  .page h2 {
+    font-size: 2rem;
+  }
+  .page .between h2 {
+    max-width: 65%;
+  }
+}
