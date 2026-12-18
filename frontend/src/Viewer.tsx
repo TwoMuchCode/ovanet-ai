@@ -239,16 +239,18 @@ export function Viewer({ detail }: { detail: Detail }) {
       {layer !== "original" && (
         <div className="sliders">
           <label>
-            Opacity
+            Opacity <span aria-hidden="true">{alpha}%</span>
             <input
+              aria-valuetext={alpha + "%"}
               type="range"
               value={alpha}
               onChange={(e) => opacity(+e.target.value)}
             />
           </label>
           <label>
-            Before / after
+            Before / after <span aria-hidden="true">{split}%</span>
             <input
+              aria-valuetext={split + "%"}
               type="range"
               value={split}
               onChange={(e) => slide(+e.target.value)}
@@ -336,12 +338,12 @@ export function Results({ detail }: { detail: Detail }) {
           <strong>{+r.score.toFixed(2)}</strong> / 100 <b>{r.band}</b>
         </div>
         <h3>Experimental score</h3>
-          {r.model.startsWith("fusion-v2") && (
-            <p className="warning">
-              Fusion V2 returned HIGH for 34 of 41 scans labelled Normal in a
-              separate hospital dataset. A high score can be misleading.
-            </p>
-          )}
+        {r.model.startsWith("fusion-v2") && (
+          <p className="warning">
+            Fusion V2 returned HIGH for 34 of 41 scans labelled Normal in a
+            separate hospital dataset. A high score can be misleading.
+          </p>
+        )}
         <p>
           Similarity to training labels. The score cannot diagnose PCOS or
           estimate its probability. A moderate result is inconclusive.

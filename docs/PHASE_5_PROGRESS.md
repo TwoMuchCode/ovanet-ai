@@ -49,3 +49,7 @@ Added partial EfficientNet tuning, fixed hospital source evaluation and small ve
 
 ## Phase 5.3 follow-up
 Optional multi-threshold Outlines view and hospital warning live. Corrected source-grid mapping and tested segmentation via one-to-one mask overlap. 134 Python tests passed in 34.63 seconds. Lint, production build and both Edge checks passed. See [follow-up](PHASE_5_3_FOLLOWUP.md). Next obtain multi-scanner expert outlines before further promotion decisions. Phase 5.4 has not started.
+
+## Phase 5.4 | Review and navigation
+
+Added an interactive synthetic layer explorer alongside the existing animation, upload guidance, review shortcuts, visible slider values and persistent comparison selections across filters. Lint, production build and both Edge workflows passed with synthetic fixtures and disposable databases. No model changes. Next check narrow layouts and shortcut focus, then run the full suite. Start from frontend with npm.cmd run build then use .venv\Scripts\python -m uvicorn ovanet.api:app --host 127.0.0.1 --port 8000 from the repository root.

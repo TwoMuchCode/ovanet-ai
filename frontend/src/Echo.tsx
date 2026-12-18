@@ -38,6 +38,91 @@ const edges = [
 ];
 
 const fan = "M411 13 Q500 88 589 13 L1087 452 A782 782 0 0 1 -87 452Z";
+
+export function LayerExplorer() {
+  const [mode, choose] = useState(1);
+  const [amount, adjust] = useState(90);
+  const layers = ["Scan", "Markers", "Connections"];
+  return (
+    <figure className="explorer">
+      <figcaption>
+        <small>Synthetic illustration</small>
+        <span>2D</span>
+      </figcaption>
+      <svg
+        viewBox="-130 -10 1260 790"
+        role="img"
+        aria-label={`Synthetic scan · ${layers[mode]}`}
+      >
+        <clipPath id="illustration">
+          <path d={fan} />
+        </clipPath>
+        <image
+          href="/echo.webp"
+          x="-100"
+          width="1200"
+          height="800"
+          clipPath="url(#illustration)"
+        />
+        <path d={fan} fill="none" stroke="#82d9d9" strokeWidth="2" />
+        {mode > 0 && (
+          <g opacity={amount / 100}>
+            {mode === 2 &&
+              edges.map(([a, b]) => (
+                <line
+                  key={a + "-" + b}
+                  x1={pts[a][0]}
+                  y1={pts[a][1]}
+                  x2={pts[b][0]}
+                  y2={pts[b][1]}
+                  stroke="var(--aqua)"
+                  strokeWidth="5"
+                />
+              ))}
+            {pts.map(([x, y, w, h]) =>
+              mode === 1 ? (
+                <ellipse
+                  key={x}
+                  cx={x}
+                  cy={y}
+                  rx={w + 5}
+                  ry={h + 5}
+                  transform={`rotate(-9 ${x} ${y})`}
+                  fill="none"
+                  stroke="var(--lime)"
+                  strokeWidth="5"
+                />
+              ) : (
+                <circle key={x} cx={x} cy={y} r="12" fill="var(--lime)" />
+              ),
+            )}
+          </g>
+        )}
+      </svg>
+      <div role="group" aria-label="Illustration layer">
+        {layers.map((label, i) => (
+          <button
+            key={label}
+            aria-pressed={mode === i}
+            onClick={() => choose(i)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <label>
+        Overlay
+        <input
+          type="range"
+          disabled={!mode}
+          value={amount}
+          onChange={(e) => adjust(+e.target.value)}
+        />
+        <span>{mode ? amount + "%" : "Off"}</span>
+      </label>
+    </figure>
+  );
+}
 const ramp = (t: number, a: number, b: number) => {
   const u = Math.max(0, Math.min(1, (t - a) / (b - a)));
   return u * u * (3 - 2 * u);

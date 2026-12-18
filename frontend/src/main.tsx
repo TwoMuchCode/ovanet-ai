@@ -4,12 +4,13 @@ import "@fontsource-variable/dm-sans/wght.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./style.css";
 import "./workspace.css";
+import "./refine.css";
 import { Analyze } from "./Analyze";
 import { History } from "./History";
 import { Research } from "./Research";
 import { Menu, X, ArrowUpRight, ArrowRight, AudioLines } from "lucide-react";
 import { Brand } from "./Brand";
-import { Echo } from "./Echo";
+import { Echo, LayerExplorer } from "./Echo";
 const steps = [
   [
     "Choose a frame",
@@ -73,14 +74,12 @@ function Home() {
       <section className="wrap story">
         <div>
           <small>Inside OvaNet</small>
-          <h2>
-            From image
-            <br /> to insight.
-          </h2>
+          <h2>Inside a scan.</h2>
           <p>
-            The three layers illustrate processing steps on a single 2D image.
-            They do not reconstruct anatomy.
+            Switch layers to see how a single 2D image becomes a set of
+            measurements. This illustration does not reconstruct anatomy.
           </p>
+          <LayerExplorer />
           <a href="#research">
             Review the evidence <ArrowUpRight />
           </a>
@@ -120,8 +119,18 @@ function App() {
       window.scrollTo(0, 0);
       document.querySelector("main")?.focus();
     };
+    const outside = (e: Event) => {
+      if (e.target instanceof Element && !e.target.closest("header"))
+        setMenu(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
     window.addEventListener("hashchange", change);
-    return () => window.removeEventListener("hashchange", change);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      window.removeEventListener("hashchange", change);
+    };
   }, []);
   return (
     <>
@@ -144,16 +153,19 @@ function App() {
         }}
       >
         <div className="wrap bar">
-          <Brand />
+          <div onClickCapture={() => setMenu(false)}>
+            <Brand />
+          </div>
           <button
             aria-label="Menu"
             aria-expanded={menu}
+            aria-controls="navigation"
             className="toggle"
             onClick={() => setMenu(!menu)}
           >
             {menu ? <X /> : <Menu />}
           </button>
-          <nav className={menu ? "open" : ""}>
+          <nav id="navigation" aria-label="Main" className={menu ? "open" : ""}>
             {Object.entries(pages).map(([id, label]) => (
               <a
                 key={id}

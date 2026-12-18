@@ -161,7 +161,42 @@ export function History() {
               {reverse ? "Oldest" : "Newest"} first
             </button>
           </div>
-          <div className="tools">
+          <div className="filter-info">
+            <span role="status">
+              {start && end && start > end
+                ? "Choose an end date on or after the start date."
+                : `${results?.length ?? 0} of ${rows.length} records`}
+            </span>
+            {(text || band || model || start || end) && (
+              <button
+                onClick={() => {
+                  find("");
+                  filter("");
+                  version("");
+                  from("");
+                  to("");
+                }}
+              >
+                Reset filters
+              </button>
+            )}
+          </div>
+          <div className="tools selection">
+            {picked.map((id, i) => {
+              const ref = rows.find((r) => r.id === id)?.ref;
+              return (
+                <button
+                  className="chosen"
+                  key={id}
+                  aria-label={`Remove ${ref} from comparison`}
+                  onClick={() => select(picked.filter((x) => x !== id))}
+                >
+                  <b>{i ? "B" : "A"}</b>
+                  {ref}
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              );
+            })}
             <button
               className="primary"
               disabled={busy || picked.length !== 2}
@@ -175,7 +210,12 @@ export function History() {
           </div>
           {!results?.length && <p>No matching assessments.</p>}
           {results?.map((r) => (
-            <div className="history-row" key={r.id}>
+            <div
+              className={
+                picked.includes(r.id) ? "history-row picked" : "history-row"
+              }
+              key={r.id}
+            >
               <label>
                 <input
                   type="checkbox"
