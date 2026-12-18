@@ -69,3 +69,7 @@ Research Lab now highlights hospital transfer and offers keyboard-accessible sec
 ## Narrated showcase
 
 Offline Kokoro speech added to the original demo without re-encoding the picture. ONNX Runtime 1.32 crashed on import so the isolated speech runtime uses 1.20.1. Verified matching video streams, audio in 11 cue windows, three export tests and Edge offline playback. See PORTFOLIO.md for reproduction. Next review the voice by ear.
+
+## Behind the Score | Film cut
+
+Rendered a 173.67 second short film with original music, 28 on-device speech cues, synthetic app footage, aggregate results and two illustrative Commons photographs. Original walkthroughs untouched. scripts/check_film.py decoded all 4,168 frames and verified all voice windows and 50 captions. File stays in .local/portfolio/Behind-the-Score.mp4. Next package and test the offline player.
