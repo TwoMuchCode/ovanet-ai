@@ -19,6 +19,8 @@ These are engineering choices for a grayscale demonstration. No sensitivity or s
 | Detail | Reject Laplacian variance below 2 on the original grayscale image. Warn from 2 to below 10. This depends on resolution and noise. |
 | Color | Resize to 256 square. Count pixels where the largest and smallest color channels differ by more than 40. Reject above 25% of pixels, warn above 2% through 25%. |
 
+[Phase 4.6](PHASE_4_6.md) added two checks before prediction. On a 256 × 256 grayscale copy, the app rejects images with standard deviation above 15 if fewer than 5% of pixels have absolute Laplacian values of at least 6. On the original grayscale image, it rejects a single shade occupying more than 55% of pixels brighter than 12.
+
 Some photographs, noise and non-ovarian scans will pass. Some legitimate scans will fail, including color Doppler images. Use de-identified grayscale ovarian scans only. A pass is not confirmation of modality, anatomy or diagnostic quality.
 
 ### Model and explanations
@@ -31,7 +33,7 @@ The signed values are standardized inputs multiplied by the average fitted linea
 
 The separate viewer detector e9d9555 uses stricter area and contrast filtering. Orange markers show equivalent-area radii with IDs, yellow points mark centers and blue widths reflect graph weights. All measurements use resized pixels or relative units. Comparisons use historical overlays and a five-point descriptive margin. No progression claim is supported.
 
-Changing the primary upload clears the checklist and analysis cache. Failed attempts never enter the cache. Successful entries are keyed by file content and capped at three per session. The PDF uses an anonymous reference and omits the clinical answers. No persistent history was added.
+Changing the primary upload clears the checklist and analysis cache. Failed attempts never enter the cache. Successful entries are keyed by file content and capped at three per session. Since [Phase 4](PHASE_4.md), the PDF uses an anonymous reference and can include the evaluated checklist by request. Save Assessment writes to a shared, unencrypted local database. Saving images requires separate consent.
 
 ## Clinical history
 

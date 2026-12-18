@@ -44,6 +44,10 @@ Integrated the supplied women-and-wings web and print assets. Checked mobile, de
 
 Implemented the [Lagoon workspace](docs/PHASE_5.md) on dev with the existing Fusion V2 pipeline. Python regression tests passed (119). Built and checked the React application in Edge using synthetic fixtures and temporary history. See [checkpoints](docs/PHASE_5_PROGRESS.md). Awaiting owner review.
 
+## 2026-12-17 | Phase 4.6 verification
+
+All 116 tests passed in 63.03 seconds on dev. Compared all eight aggregate CSVs (1,449 rows) with local development, stress and website screening outputs using relative tolerance 0.00001. All matched. Updated the Phase 3 guide for current screening and optional history. No retraining or model promotion. Owner review remains pending before Phase 5.
+
 ## 2026-12-16 | Phase 4.6
 
 Trained grouped texture models, SVM, forest and two frozen ImageNet heads on CPU. The capped cohort has 396 images, 11 positive-bearing similarity groups and no verified patient independence. EfficientNet led development ranking but had 23 false positives among 36 reserved negatives. No model promotion. [Full evidence](docs/PHASE_4_6.md). The live graphics check improved control rejection from 36 to 52 of 75. A wider research guard rejected 61. Security and privacy review remains necessary for any cloud transfer. 116 tests passed. No Colab execution, frontend redesign or push.
