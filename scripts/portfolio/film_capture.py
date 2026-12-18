@@ -1,6 +1,6 @@
 """Capture the actual application using only synthetic fixtures on a disposable server."""
-from check_web import main, scan, sync_playwright, cv2, np, expect
-from film_voice import WORK
+from scripts.check_web import main, scan, sync_playwright, cv2, np, expect
+from .film_voice import WORK
 
 
 def capture(url):

@@ -7,7 +7,7 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from scripts.check_web import main, scan, sync_playwright, expect
 from imageio_ffmpeg import get_ffmpeg_exe
@@ -17,7 +17,7 @@ FPS = 15
 
 
 def record(url):
-    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "previews").mkdir(parents=True, exist_ok=True)
     font = ImageFont.truetype("segoeui.ttf", 25)
     bold = ImageFont.truetype("segoeuib.ttf", 19)
     with sync_playwright() as pw:
@@ -42,7 +42,7 @@ def record(url):
             nonlocal previous
             shot = Image.open(BytesIO(page.screenshot(type="jpeg", quality=95)))
             if still:
-                shot.save(OUT / (still + ".jpg"), quality=92)
+                shot.save(OUT / "previews" / (still + ".jpg"), quality=92)
             frame = Image.new("RGB", (1280, 800), "#01151d")
             frame.paste(shot)
             draw = ImageDraw.Draw(frame)

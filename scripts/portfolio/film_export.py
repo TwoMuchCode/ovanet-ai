@@ -5,7 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def render(digest):
@@ -23,7 +23,7 @@ def render(digest):
                          for i in range(0,len(paragraphs),4))
     for key, data in {
         "logo": (ROOT / "frontend/public/brand/ovanet-lockup.svg").read_bytes(),
-        "poster": (work / "still-title.jpg").read_bytes(),
+        "poster": (work / "previews" / "still-title.jpg").read_bytes(),
         "captions": captions.encode(),
         "movie": movie,
     }.items():

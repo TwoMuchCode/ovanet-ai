@@ -4,7 +4,7 @@ import sys
 import subprocess
 import hashlib
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / ".venv" / d) for d in ("voice-runtime", "voice", "browser-test")]
 import numpy as np
 from kokoro_onnx import Kokoro

@@ -15,22 +15,22 @@ The opening and closing use the [same hospital comparison](PHASE_5_3_FOLLOWUP.md
 
 **Rebuild only when needed**
 
-Use the Windows environment described below, including SciPy, Kokoro, Playwright, FFmpeg and a local frontend build. Retain the original silent demo OvaNet.mp4 and its export.jpg for the animated title and report shot. If rebuilding them, use the same synthetic inputs and review the cut. Review the score, count, terms and crop positions after any product change. The cue timing and editorial graphics assume this specific synthetic fixture and the recorded Fusion V2 version.
+Use the Windows environment described below, including SciPy, Kokoro, Playwright, FFmpeg and a local frontend build. Retain the original silent demo OvaNet.mp4 and its previews/export.jpg for the animated title and report shot. If rebuilding them, use the same synthetic inputs and review the cut. Review the score, count, terms and crop positions after any product change. The cue timing and editorial graphics assume this specific synthetic fixture and the recorded Fusion V2 version.
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/film_capture.py
-.\.venv\Scripts\python.exe scripts/film_voice.py
-.\.venv\Scripts\python.exe scripts/film_sound.py
-.\.venv\Scripts\python.exe scripts/film_edit.py --preview
-.\.venv\Scripts\python.exe scripts/film_edit.py
-.\.venv\Scripts\python.exe scripts/check_film.py
+.\.venv\Scripts\python.exe -m scripts.portfolio.film_capture
+.\.venv\Scripts\python.exe -m scripts.portfolio.film_voice
+.\.venv\Scripts\python.exe -m scripts.portfolio.film_sound
+.\.venv\Scripts\python.exe -m scripts.portfolio.film_edit --preview
+.\.venv\Scripts\python.exe -m scripts.portfolio.film_edit
+.\.venv\Scripts\python.exe -m scripts.portfolio.check_film
 ```
 
 Review the MP4, poster, transcript and logo, then substitute the printed digest for REVIEWED_SHA256. The exporter only embeds the movie, poster, WebVTT captions and logo. The browser test verifies playback offline. Captions can be enabled from the player menu.
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/film_export.py REVIEWED_SHA256
-.\.venv\Scripts\python.exe scripts/check_portfolio.py
+.\.venv\Scripts\python.exe -m scripts.portfolio.film_export REVIEWED_SHA256
+.\.venv\Scripts\python.exe -m scripts.portfolio.check_portfolio
 ```
 
 ## A 30-second introduction
@@ -98,15 +98,15 @@ Use Windows, Edge, Segoe UI, the [built frontend and project Python environment]
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install --target .venv/browser-test playwright==1.66.0 imageio-ffmpeg==0.6.0
-.\.venv\Scripts\python.exe scripts/portfolio_demo.py
+.\.venv\Scripts\python.exe -m scripts.portfolio.portfolio_demo
 Get-FileHash .local/portfolio/OvaNet.mp4
 ```
 
 Watch the MP4 through the end before approving its hash. Verify that all frames are synthetic, labels are readable and no private data appears. Check the tracked synthetic cover and logo too. The hash detects subsequent changes to the video. It cannot review the content.
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/portfolio_export.py REVIEWED_SHA256
-.\.venv\Scripts\python.exe scripts/check_portfolio.py
+.\.venv\Scripts\python.exe -m scripts.portfolio.portfolio_export REVIEWED_SHA256
+.\.venv\Scripts\python.exe -m scripts.portfolio.check_portfolio
 ```
 
 Replace `REVIEWED_SHA256` with the reviewed file's 64 hexadecimal characters. Open `.local/portfolio/OvaNet.html` directly in Edge. The exported file is self-contained. For a static host, stage only this file as `index.html` after owner approval and verify that playback works with the host's content policy. Never serve the project root or the whole `.local` folder.
@@ -119,11 +119,11 @@ The current Git tree already includes 15 reference JPEGs under `data/gold_test_a
 
 Open .local/portfolio/OvaNet.html to play the narrated edition. The standalone video is OvaNet-Narrated.mp4. OvaNet.mp4 remains silent.
 
-The 11 cues in scripts/narrate_demo.py match the original 697-frame recording. A new recording requires reviewing the timing and updating the source hash. Keep imageio-ffmpeg in .venv/browser-test as above. Install kokoro-onnx==0.5.0 into .venv/voice with pip --target and onnxruntime==1.20.1 into .venv/voice-runtime with --no-deps. Download voices-v1.0.bin and kokoro-v1.0.int8.onnx from the [Kokoro ONNX release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) into .local/voice. Speech uses af_heart locally. Review narration and pronunciation before distribution.
+The 11 cues in scripts/portfolio/narrate_demo.py match the original 697-frame recording. A new recording requires reviewing the timing and updating the source hash. Keep imageio-ffmpeg in .venv/browser-test as above. Install kokoro-onnx==0.5.0 into .venv/voice with pip --target and onnxruntime==1.20.1 into .venv/voice-runtime with --no-deps. Download voices-v1.0.bin and kokoro-v1.0.int8.onnx from the [Kokoro ONNX release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) into .local/voice. Speech uses af_heart locally. Review narration and pronunciation before distribution.
 
 ~~~powershell
-.\.venv\Scripts\python.exe scripts/narrate_demo.py
+.\.venv\Scripts\python.exe -m scripts.portfolio.narrate_demo
 Get-FileHash .local/portfolio/OvaNet-Narrated.mp4
-.\.venv\Scripts\python.exe scripts/portfolio_export.py REVIEWED_SHA256 --narrated
-.\.venv\Scripts\python.exe scripts/check_portfolio.py
+.\.venv\Scripts\python.exe -m scripts.portfolio.portfolio_export REVIEWED_SHA256 --narrated
+.\.venv\Scripts\python.exe -m scripts.portfolio.check_portfolio
 ~~~

@@ -72,7 +72,7 @@ Offline Kokoro speech added to the original demo without re-encoding the picture
 
 ## Behind the Score | Film cut
 
-Rendered a 173.67 second short film with original music, 28 on-device speech cues, synthetic app footage, aggregate results and two illustrative Commons photographs. Original walkthroughs untouched. scripts/check_film.py decoded all 4,168 frames and verified all voice windows and 50 captions. File stays in .local/portfolio/Behind-the-Score.mp4. Next package and test the offline player.
+Rendered a 173.67 second short film with original music, 28 on-device speech cues, synthetic app footage, aggregate results and two illustrative Commons photographs. Original walkthroughs untouched. scripts/portfolio/check_film.py decoded all 4,168 frames and verified all voice windows and 50 captions. File stays in .local/portfolio/Behind-the-Score.mp4. Next package and test the offline player.
 
 ## Behind the Score | Offline release candidate
 

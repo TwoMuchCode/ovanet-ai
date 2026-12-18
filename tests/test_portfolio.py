@@ -3,7 +3,7 @@ from hashlib import sha256
 
 import pytest
 
-from scripts import portfolio_export
+from scripts.portfolio import portfolio_export
 
 
 def test_unreviewed_video_fails_closed(tmp_path, monkeypatch):
@@ -40,7 +40,7 @@ def test_narration_requires_its_own_review(tmp_path, monkeypatch):
 
 
 def test_film_export_allowlist_and_transcript(tmp_path, monkeypatch):
-    from scripts import film_export
+    from scripts.portfolio import film_export
 
     template = film_export.ROOT / "docs/portfolio/film.html"
     monkeypatch.setattr(film_export, "ROOT", tmp_path)
@@ -48,7 +48,7 @@ def test_film_export_allowlist_and_transcript(tmp_path, monkeypatch):
         "docs/portfolio/film.html": template.read_bytes(),
         ".local/portfolio/Behind-the-Score.mp4": b"film",
         ".local/film/film.vtt": b"WEBVTT\n\n00:00:00.1 --> 00:00:02.5\nA <script> cue.",
-        ".local/film/still-title.jpg": b"approved poster",
+        ".local/film/previews/still-title.jpg": b"approved poster",
         ".local/film/unreviewed.jpg": b"private capture",
         "frontend/public/brand/ovanet-lockup.svg": b"brand",
     }

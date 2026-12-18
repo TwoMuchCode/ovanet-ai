@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / ".local" / "film"
 LINES = [
     ("cold", "Forty-one hospital scans carried the same label. Normal."),
@@ -37,12 +37,12 @@ LINES = [
 
 
 def clip(name, text):
-    return WORK / (name + "-" + hashlib.sha256(text.encode()).hexdigest()[:12] + ".npy")
+    return WORK / "narration" / (name + "-" + hashlib.sha256(text.encode()).hexdigest()[:12] + ".npy")
 
 
 if __name__ == "__main__":
-    from narrate_demo import Kokoro, VOICE, np
-    WORK.mkdir(parents=True, exist_ok=True)
+    from .narrate_demo import Kokoro, VOICE, np
+    (WORK / "narration").mkdir(parents=True, exist_ok=True)
     engine = Kokoro(str(VOICE / "kokoro-v1.0.int8.onnx"), str(VOICE / "voices-v1.0.bin"))
     for key, line in LINES:
         path = clip(key, line)

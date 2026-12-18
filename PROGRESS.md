@@ -1,5 +1,9 @@
 # OvaNet AI progress
 
+## 2026-12-18 | Workspace cleanup
+
+Removed the disposable Phase 6 installation copy and temporary caches. Grouped production tools in scripts/portfolio and separated previews and narration from finished media. See the README folder guide and [updated commands](docs/PORTFOLIO.md). All 143 tests passed. Film verification, byte-identical HTML regeneration and offline Edge playback passed.
+
 ## 2026-12-18 | Phase 6 local release checks
 
 [Release review](docs/PHASE_6.md). Clean Windows environment, both Edge workflows, lint, production build, 12 accessibility states, standalone film playback and 143 Python tests passed. Fixed a Windows launcher issue in setup instructions, heading and contrast findings, and missing headers on rejected requests. One offline page staged under .local/showcase. Physical phones, assistive technology and publication permissions remain open. Keep the app and repository private.

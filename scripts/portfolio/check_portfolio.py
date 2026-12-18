@@ -3,11 +3,12 @@ from pathlib import Path
 import time
 import sys
 
-from check_web import sync_playwright
+from scripts.check_web import sync_playwright
 
-folder = Path(__file__).resolve().parents[1] / ".local" / "portfolio"
+folder = Path(__file__).resolve().parents[2] / ".local" / "portfolio"
 source = folder.parent / "showcase/index.html" if "--staged" in sys.argv else folder / "OvaNet.html"
 url = source.as_uri()
+(folder / "previews").mkdir(parents=True, exist_ok=True)
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="msedge")
     page = browser.new_page(offline=True, has_touch=True)
@@ -36,7 +37,7 @@ with sync_playwright() as pw:
     for w, h in [(1366, 900), (360, 780)]:
         page.set_viewport_size(dict(width=w, height=h))
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        page.screenshot(path=folder / f"case{w}.jpg")
+        page.screenshot(path=folder / "previews" / f"case{w}.jpg")
         if w == 360 and "Behind the Score" in page.title():
             credits = page.get_by_text("Research notes and credits")
             credits.tap()

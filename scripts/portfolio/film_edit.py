@@ -4,8 +4,8 @@ import subprocess
 import sys
 
 
-from film_voice import ROOT, WORK
-from film_sound import timeline, FPS
+from .film_voice import ROOT, WORK
+from .film_sound import timeline, FPS
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -48,7 +48,7 @@ def words(text,size,face,color):
 @lru_cache(24)
 def asset(name):
     if name == "export":
-        return np.array(Image.open(OUT/"export.jpg").convert("RGB"))
+        return np.array(Image.open(OUT/"previews"/"export.jpg").convert("RGB"))
     pic = ImageOps.exif_transpose(Image.open(WORK/(name+".jpg"))).convert("RGB")
     if name in ("hall","room"):
         pic.thumbnail((2200,2600))
@@ -272,6 +272,7 @@ def frame(key,t,p,index):
 
 
 def run(preview=False):
+    (WORK / "previews").mkdir(parents=True, exist_ok=True)
     scenes = list(timeline())
     if not preview:
         proc = subprocess.Popen([get_ffmpeg_exe(),"-loglevel","error","-y","-f","rawvideo",
@@ -283,7 +284,7 @@ def run(preview=False):
         for j in ([round(count*.8)] if preview else range(count)):
             img = frame(key,j/FPS,j/count,index)
             if preview:
-                img.save(WORK/("still-"+key+".jpg"),quality=94)
+                img.save(WORK/"previews"/("still-"+key+".jpg"),quality=94)
                 continue
             if j<10 and prev is not None and key not in ("reveal","decide","unseen","percent"):
                 img = Image.blend(prev,img,ease((j+1)/10))

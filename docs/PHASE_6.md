@@ -43,7 +43,7 @@ npm.cmd install --prefix .local/a11y --ignore-scripts --no-audit --no-fund axe-c
 .\.venv\Scripts\python.exe scripts/check_accessibility.py
 .\.venv\Scripts\python.exe scripts/check_web.py
 .\.venv\Scripts\python.exe scripts/release_check.py --stage
-.\.venv\Scripts\python.exe scripts/check_portfolio.py --staged
+.\.venv\Scripts\python.exe -m scripts.portfolio.check_portfolio --staged
 ```
 
 ## Remaining checks before distribution

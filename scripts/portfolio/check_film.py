@@ -4,12 +4,13 @@ import sys
 import subprocess
 import cv2
 import numpy as np
-from film_voice import WORK, ROOT
-from film_sound import FPS, timeline, RATE
+from .film_voice import WORK, ROOT
+from .film_sound import FPS, timeline, RATE
 
 sys.path.insert(0, str(ROOT / ".venv/browser-test"))
 from imageio_ffmpeg import get_ffmpeg_exe
 
+(WORK / "previews").mkdir(parents=True, exist_ok=True)
 movie = ROOT / ".local/portfolio/Behind-the-Score.mp4"
 scenes = list(timeline())
 expected = sum(row[2] for row in scenes)
@@ -23,7 +24,7 @@ while True:
         break
     if frames in checks:
         assert picture.shape == (720,1280,3)
-        cv2.imwrite(str(WORK / ("review-"+checks[frames]+".jpg")),picture)
+        cv2.imwrite(str(WORK / "previews" / ("review-"+checks[frames]+".jpg")),picture)
     frames += 1
 capture.release()
 assert frames == expected

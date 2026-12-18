@@ -20,6 +20,21 @@ Built by Team TwoMuchCode for HackSpire '26.
 
 **Engineering decision** &nbsp; Keep Fusion V2 available for research. The experimental score cannot establish a diagnosis. Try the [offline short film](docs/PORTFOLIO.md#behind-the-score--short-film) for a walkthrough without patient data.
 
+## Where to find things
+
+| Task | Folder |
+| --- | --- |
+| Edit the React website | [frontend/src](frontend/src) |
+| Work on the API, image processing, reports or history | [ovanet](ovanet) |
+| Use the original Streamlit interface | [app](app) |
+| Review data and trained artifacts | [data](data) and [weights](weights) |
+| Review experiments | [experiments/results](experiments/results) and [notebooks](notebooks) |
+| Run application checks or research tools | [tests](tests) and [scripts](scripts) |
+| Build or verify the short film | [scripts/portfolio](scripts/portfolio) and [production guide](docs/PORTFOLIO.md) |
+| Read design decisions and validation reports | [docs](docs) |
+
+On the development machine, open `.local/showcase/index.html` for the standalone presentation. Finished videos and previous editions are in `.local/portfolio/`. Preview images stay in `previews/` subfolders. The private evaluation collection remains at `.local/validation_collection/`. These local files are excluded from Git and do not come with a fresh checkout.
+
 ## Start the Lagoon workspace
 
 Use 64-bit Python 3.11, Node.js with npm and Windows PowerShell. From the repository root, create the environment if missing and build the frontend. Only load model artifacts from a trusted checkout.

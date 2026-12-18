@@ -1,5 +1,5 @@
 """Compose an original instrumental bed, mix it around the narration and time subtitles."""
-from film_voice import LINES, WORK, clip
+from .film_voice import LINES, WORK, clip
 import numpy as np
 from scipy.signal import butter, sosfilt
 import textwrap
