@@ -43,3 +43,6 @@ Preload trusted Fusion V2 files at server startup and allow browser caching only
 
 ## Phase 5.3
 Both offline experiments completed. The appearance head regressed on development. The anatomy probe accepted nine of ten unsupported controls. See [results](PHASE_5_3.md). No promotion. Next obtain cross-source labels and reserve unseen patient groups.
+
+## Phase 5.3 follow-up · model evaluation
+Added partial EfficientNet tuning, fixed hospital source evaluation and small versus full grouped training. Source shortcuts remain severe. No model promotion. Checkpoints and the private review folder stay in .local/phase53. Next finish outline evidence and release checks.
