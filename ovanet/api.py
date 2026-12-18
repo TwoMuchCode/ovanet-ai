@@ -92,7 +92,13 @@ class Options(BaseModel):
     clinical: Answer | None = None
 
 
+class Boundary(BaseModel):
+    points: list[tuple[int, int]]
+    pixels: int
+
+
 class Detail(BaseModel):
+    outlines: list[Boundary] | None = None
     record: dict
     images: dict[str, str]
     views: dict[str, tuple[str, str]]

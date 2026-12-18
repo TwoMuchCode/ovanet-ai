@@ -59,6 +59,7 @@ def test_parity_and_reports():
         response = client.post("/api/analyze", content=content)
         assert response.status_code == 200
         record = response.json()["record"]
+        assert isinstance(response.json()["outlines"], list)
         assert "scoring" in response.json()["images"]
         for key in expected.keys() - {"id", "ref", "created"}:
             assert record[key] == expected[key]
@@ -71,6 +72,7 @@ def test_parity_and_reports():
         assert client.post(live + "/pdf", json=options).content.startswith(b"%PDF")
         assert client.post(live + "/save", json=options).json()["saved"]
         stored = client.get(f"/api/history/{uid}").json()
+        assert stored["outlines"] is None
         assert "scoring" not in stored["images"]
         assert bool(stored["images"]) == bool(stored["record"]["clinical"]) == (seed == 2)
         assert client.get(f"/api/history/{uid}/pdf").content.startswith(b"%PDF")

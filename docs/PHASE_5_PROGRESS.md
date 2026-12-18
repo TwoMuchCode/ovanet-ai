@@ -46,3 +46,6 @@ Both offline experiments completed. The appearance head regressed on development
 
 ## Phase 5.3 follow-up · model evaluation
 Added partial EfficientNet tuning, fixed hospital source evaluation and small versus full grouped training. Source shortcuts remain severe. No model promotion. Checkpoints and the private review folder stay in .local/phase53. Next finish outline evidence and release checks.
+
+## Phase 5.3 follow-up
+Optional multi-threshold Outlines view and hospital warning live. Corrected source-grid mapping and tested segmentation via one-to-one mask overlap. 134 Python tests passed in 34.63 seconds. Lint, production build and both Edge checks passed. See [follow-up](PHASE_5_3_FOLLOWUP.md). Next obtain multi-scanner expert outlines before further promotion decisions. Phase 5.4 has not started.

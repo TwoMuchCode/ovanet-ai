@@ -7,8 +7,7 @@ polygon, label "follicle" for each follicle polygon).
 
 Ovary mask -> Dice score vs GT polygon.
 Follicle detection -> precision/recall via nearest-centroid matching
-(a predicted follicle counts as a match if its center falls inside, or
-within one GT-follicle-radius of, a GT follicle polygon).
+(historical tolerance of 1.5 mean vertex radii).
 """
 
 import glob
@@ -17,19 +16,24 @@ import os
 
 import numpy as np
 import cv2
-from PIL import Image
-
-from ovanet.preprocessing import preprocess
-from ovanet.detector import detect_follicles
+from ovanet.uploads import analyze_upload
 from ovanet.contracts import IMAGE_SIZE
 
 ANNOT_DIR = "data/gold_test_annotations"
 IMAGES_DIR = os.path.join(ANNOT_DIR, "images")
 
 
+def grid_points(points, width, height):
+    """Map original Labelme coordinates to the 256-square processing grid."""
+    xy = np.asarray(points, dtype=float)
+    if min(width, height) <= 0 or xy.ndim != 2 or xy.shape[1] != 2 or len(xy) < 3:
+        raise ValueError("Invalid source dimensions or polygon")
+    return np.clip((xy + .5) * IMAGE_SIZE / [width, height] - .5, 0, IMAGE_SIZE - 1)
+
+
 def polygon_to_mask(points, shape=(IMAGE_SIZE, IMAGE_SIZE)):
     mask = np.zeros(shape, dtype=np.uint8)
-    pts = np.array(points, dtype=np.int32).reshape(-1, 1, 2)
+    pts = np.rint(points).astype(np.int32).reshape(-1, 1, 2)
     cv2.fillPoly(mask, [pts], 1)
     return mask
 
@@ -59,7 +63,7 @@ def match_follicles(pred_follicles, gt_follicles):
             d = np.hypot(pf.cx - gx, pf.cy - gy)
             if d < best_d:
                 best_d, best_j = d, j
-        # count as a match if within the GT follicle's own radius (generous but fair)
+        # count as a match if within the 1.5 times the mean vertex radius (generous but fair)
         if best_j >= 0 and best_d <= gt_follicles[best_j][2] * 1.5:
             matched_gt.add(best_j)
             tp += 1
@@ -82,21 +86,18 @@ def main():
         with open(jp, "r") as f:
             ann = json.load(f)
 
-        img_name = os.path.basename(ann.get("imagePath", os.path.basename(jp).replace(".json", ".jpg")))
-        img_path = os.path.join(IMAGES_DIR, img_name)
-        if not os.path.exists(img_path):
-            print(f"SKIP (image not found): {img_path}")
-            continue
-
-        img = np.array(Image.open(img_path).convert("L"))
-        prep = preprocess(img)
-        vision = detect_follicles(prep.raw)
-
+        img_name = os.path.basename(ann["imagePath"].replace(chr(92), "/"))
+        with open(os.path.join(IMAGES_DIR, img_name), "rb") as source:
+            scan = analyze_upload(source.read())
+        height, width = scan.original.shape[:2]
+        if (width, height) != (ann["imageWidth"], ann["imageHeight"]):
+            raise ValueError("Annotation dimensions mismatch")
+        vision = scan.candidates
         gt_ovary_mask = None
         gt_follicles = []
         for shape in ann.get("shapes", []):
             label = shape.get("label", "").lower()
-            points = shape.get("points", [])
+            points = grid_points(shape["points"], width, height)
             if label == "ovary":
                 gt_ovary_mask = polygon_to_mask(points)
             elif label.startswith("follicle"):

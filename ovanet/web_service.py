@@ -5,6 +5,7 @@ from threading import Lock, Timer
 
 from ovanet.assessment import LABELS, VIEWS, evidence, snapshot
 from ovanet.uploads import analyze_upload
+from ovanet.outline import boundaries, outlines
 from ovanet.visualization import draw_follicle_overlay
 
 
@@ -29,7 +30,9 @@ class Workbench:
             self.items[uid] = (record, images), expiry
             expiry.start()
         # Existing report and storage schemas keep the five established views.
-        return display(record, dict(images, scoring=scoring.getvalue()))
+        detail = display(record, dict(images, scoring=scoring.getvalue()))
+        detail["outlines"] = boundaries(outlines(scan.prep.raw, scan.candidates.ovary_mask))
+        return detail
 
     def get(self, uid):
         with self.lock:

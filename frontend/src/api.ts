@@ -17,6 +17,7 @@ export type Row = {
   quality_ok?: number;
 };
 export type Detail = {
+  outlines?: { points: [number, number][]; pixels: number }[] | null;
   record: Row & {
     quality: { ok: boolean; reasons: string[]; blur_var: number };
     warnings: string[];

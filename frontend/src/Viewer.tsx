@@ -3,9 +3,12 @@ import { Maximize, Minus, Plus, Scan, Focus } from "lucide-react";
 import { type Detail, fmt, date } from "./api";
 export function Viewer({ detail }: { detail: Detail }) {
   const { images, views, record } = detail;
+  const [selected, select] = useState<number | null>(null);
+  const start = useRef([0, 0]);
   const [layer, setLayer] = useState("original"),
     [alpha, opacity] = useState(100),
     [split, slide] = useState(0);
+  const tracing = layer === "outlines";
   const [zoom, magnify] = useState(1),
     [xy, pan] = useState([0, 0]),
     [focus, focusMode] = useState(false);
@@ -50,7 +53,7 @@ export function Viewer({ detail }: { detail: Detail }) {
         }
         if (e.key !== "Tab") return;
         const controls = e.currentTarget.querySelectorAll<HTMLElement>(
-          "button:enabled, input:enabled, summary, [tabindex='0']",
+          "button:enabled, input:enabled, select:enabled, summary, [tabindex='0']",
         );
         const first = controls[0],
           last = controls[controls.length - 1];
@@ -82,14 +85,49 @@ export function Viewer({ detail }: { detail: Detail }) {
                         : "Graph"}
             </button>
           ))}
+        {detail.outlines && (
+          <button
+            aria-pressed={tracing}
+            onClick={() => {
+              setLayer("outlines");
+              select(null);
+              slide(0);
+              opacity(100);
+            }}
+          >
+            Outlines
+          </button>
+        )}
       </div>
       <div
         className="viewport"
         tabIndex={0}
         aria-label="Scan. Drag or use arrow keys to pan. Fit resets the view."
         onPointerDown={(e) => {
+          start.current = [e.clientX, e.clientY];
           e.currentTarget.setPointerCapture(e.pointerId);
           drag.current = [e.clientX - xy[0], e.clientY - xy[1]];
+        }}
+        onPointerUp={(e) => {
+          if (
+            !tracing ||
+            Math.hypot(
+              e.clientX - start.current[0],
+              e.clientY - start.current[1],
+            ) > 4
+          )
+            return;
+          const svg = plate.current?.querySelector("svg");
+          const matrix = svg?.getScreenCTM();
+          if (!svg || !matrix) return;
+          const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+            matrix.inverse(),
+          );
+          if (!alpha || point.x < (256 * split) / 100) return;
+          const i = Array.from(svg.querySelectorAll("polygon")).findIndex((p) =>
+            p.isPointInFill(point),
+          );
+          select(i < 0 ? null : i);
         }}
         onPointerMove={(e) => {
           if (e.currentTarget.hasPointerCapture(e.pointerId))
@@ -118,15 +156,40 @@ export function Viewer({ detail }: { detail: Detail }) {
           <img src={images.original} alt="Original ultrasound" />
           {layer !== "original" && (
             <>
-              <img
-                className="overlay"
-                alt={views[layer][0]}
-                src={images[layer]}
-                style={{
-                  opacity: alpha / 100,
-                  clipPath: `inset(0 0 0 ${split}%)`,
-                }}
-              />
+              {tracing ? (
+                <svg
+                  className="outline-grid"
+                  aria-hidden="true"
+                  viewBox="0 0 256 256"
+                  preserveAspectRatio="none"
+                  style={{
+                    opacity: alpha / 100,
+                    clipPath: `inset(0 0 0 ${split}%)`,
+                  }}
+                >
+                  {detail.outlines?.map((item, i) => (
+                    <polygon
+                      key={i}
+                      points={item.points
+                        .map(([x, y]) => [x + 0.5, y + 0.5].join(","))
+                        .join(" ")}
+                      stroke={selected === i ? "var(--lime)" : "var(--aqua)"}
+                      strokeWidth={selected === i ? 1.6 : 0.85}
+                      fill={selected === i ? "#d4ff7833" : "transparent"}
+                    />
+                  ))}
+                </svg>
+              ) : (
+                <img
+                  className="overlay"
+                  alt={views[layer][0]}
+                  src={images[layer]}
+                  style={{
+                    opacity: alpha / 100,
+                    clipPath: `inset(0 0 0 ${split}%)`,
+                  }}
+                />
+              )}
               {split > 0 && split < 100 && <i style={{ left: split + "%" }} />}
             </>
           )}
@@ -193,11 +256,44 @@ export function Viewer({ detail }: { detail: Detail }) {
           </label>
         </div>
       )}
-      <p>
-        {views[layer][1]}{" "}
-        {layer !== "original" &&
-          "Overlay fitted back to the source aspect ratio."}
-      </p>
+      {tracing && detail.outlines && (
+        <div className="trace-help">
+          <small>Experimental · Live only</small>
+          <p>
+            These outlines follow dark patches. They can miss follicles and mark
+            unrelated tissue. They do not affect scoring, saved records or PDFs.
+          </p>
+          {detail.outlines.length ? (
+            <label>
+              Tap inside a boundary or select a region
+              <select
+                value={selected ?? ""}
+                onChange={(e) =>
+                  select(e.target.value === "" ? null : Number(e.target.value))
+                }
+              >
+                <option value="">All outlines</option>
+                {detail.outlines.map((item, i) => (
+                  <option value={i} key={i}>
+                    Region {i + 1} · {item.pixels} pixels on the 256 × 256 grid
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : (
+            <p>
+              No enclosed dark regions found. This does not rule out follicles.
+            </p>
+          )}
+        </div>
+      )}
+      {!tracing && (
+        <p>
+          {views[layer][1]}{" "}
+          {layer !== "original" &&
+            "Overlay fitted back to the source aspect ratio."}
+        </p>
+      )}
       {layer === "candidates" && (
         <details>
           <summary>Inspect candidate coordinates</summary>
@@ -240,6 +336,12 @@ export function Results({ detail }: { detail: Detail }) {
           <strong>{+r.score.toFixed(2)}</strong> / 100 <b>{r.band}</b>
         </div>
         <h3>Experimental score</h3>
+          {r.model.startsWith("fusion-v2") && (
+            <p className="warning">
+              Fusion V2 returned HIGH for 34 of 41 scans labelled Normal in a
+              separate hospital dataset. A high score can be misleading.
+            </p>
+          )}
         <p>
           Similarity to training labels. The score cannot diagnose PCOS or
           estimate its probability. A moderate result is inconclusive.

@@ -148,6 +148,23 @@
   width: 100%;
   height: 100%;
 }
+.outline-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.trace-help {
+  padding: 12px;
+}
+.trace-help p {
+  margin: 8px 0;
+}
+.trace-help select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
 .plate i {
   position: absolute;
   inset: 0 auto 0 0;

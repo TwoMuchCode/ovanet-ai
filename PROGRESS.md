@@ -1,5 +1,9 @@
 # OvaNet AI progress
 
+## 2026-12-18 | Follicle and hospital follow-up
+
+Corrected detector evaluation coordinates, added the optional live Outlines view and tested on a new hospital source. No classifier promoted. [Results and limitations](docs/PHASE_5_3_FOLLOWUP.md). All 134 tests and both Edge workflows passed.
+
 ## 2026-12-18 | Phase 5.3 performance
 
 Moved model loading to startup. The new appearance head and source-confounded input probe remain offline. [Experimental evidence](docs/PHASE_5_3.md). All 131 tests passed.
