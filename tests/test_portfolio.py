@@ -26,3 +26,14 @@ def test_export_excludes_neighboring_files(tmp_path, monkeypatch):
     assert secret.decode() not in html
     assert html.count("base64,") == 3
     assert not any(tag in html.lower() for tag in ("<script", "<iframe", "<form", "<input"))
+
+
+def test_narration_requires_its_own_review(tmp_path, monkeypatch):
+    monkeypatch.setattr(portfolio_export, "LOCAL", tmp_path)
+    (tmp_path / "OvaNet.mp4").write_bytes(b"silent")
+    (tmp_path / "OvaNet-Narrated.mp4").write_bytes(b"voice")
+    with pytest.raises(ValueError, match="SHA256"):
+        portfolio_export.render(sha256(b"silent").hexdigest(), narrated=True)
+    page = portfolio_export.render(sha256(b"voice").hexdigest(), narrated=True)
+    assert "AI-narrated" in page
+    assert b64encode(b"voice").decode() in page

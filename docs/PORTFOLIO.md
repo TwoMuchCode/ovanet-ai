@@ -83,3 +83,16 @@ Replace `REVIEWED_SHA256` with the reviewed file's 64 hexadecimal characters. Op
 ## Release boundaries
 
 The current Git tree already includes 15 reference JPEGs under `data/gold_test_annotations/images`. Review rights, identifying overlays, processed data, model permissions and Git history before changing repository visibility. A synthetic showcase does not clear the repository for publication. Check the presentation on a physical phone and other browser engines before distributing. No publication or upload is part of this phase.
+
+## Optional AI narration
+
+Open .local/portfolio/OvaNet.html to play the narrated edition. The standalone video is OvaNet-Narrated.mp4. OvaNet.mp4 remains silent.
+
+The 11 cues in scripts/narrate_demo.py match the original 697-frame recording. A new recording requires reviewing the timing and updating the source hash. Keep imageio-ffmpeg in .venv/browser-test as above. Install kokoro-onnx==0.5.0 into .venv/voice with pip --target and onnxruntime==1.20.1 into .venv/voice-runtime with --no-deps. Download voices-v1.0.bin and kokoro-v1.0.int8.onnx from the [Kokoro ONNX release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) into .local/voice. Speech uses af_heart locally. Review narration and pronunciation before distribution.
+
+~~~powershell
+.\.venv\Scripts\python.exe scripts/narrate_demo.py
+Get-FileHash .local/portfolio/OvaNet-Narrated.mp4
+.\.venv\Scripts\python.exe scripts/portfolio_export.py REVIEWED_SHA256 --narrated
+.\.venv\Scripts\python.exe scripts/check_portfolio.py
+~~~

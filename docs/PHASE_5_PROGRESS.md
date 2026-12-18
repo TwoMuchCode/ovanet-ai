@@ -65,3 +65,7 @@ Research Lab now highlights hospital transfer and offers keyboard-accessible sec
 ## Phase 5.5 | Local handoff
 
 [Portfolio guide](PORTFOLIO.md) includes the two architecture diagrams, resume wording, interview questions, build commands and release restrictions. README, roadmap and guide local links checked. Python suite passed 136 tests in 34.18 seconds. Dependency check clean. Offline file verified in Edge. Launch .local/portfolio/OvaNet.html directly or use the Phase 5.4 startup commands for local inference. Video SHA256 78C647CCFE7AA8342C5CDDE51637C7C41807BC60E613447B80258509FECBFEB9. No publication. Next review the 15 existing tracked JPEGs and repository history before changing visibility. Clean Windows and physical device verification remain pending for Phase 6.
+
+## Narrated showcase
+
+Offline Kokoro speech added to the original demo without re-encoding the picture. ONNX Runtime 1.32 crashed on import so the isolated speech runtime uses 1.20.1. Verified matching video streams, audio in 11 cue windows, three export tests and Edge offline playback. See PORTFOLIO.md for reproduction. Next review the voice by ear.
