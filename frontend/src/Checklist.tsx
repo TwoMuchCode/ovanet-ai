@@ -159,7 +159,7 @@ export function Checklist({
       {error && <p role="alert">{error}</p>}
       {review && (
         <div role="status">
-          <h3>{review.summary}</h3>
+          <h2>{review.summary}</h2>
           {Object.entries({
             Reported: review.criteria_met,
             Absent: review.reported_absent,

@@ -32,7 +32,7 @@ export function Comparison({
   }, [first, second, source]);
   return (
     <div className="comparison">
-      <h3>Compare assessments</h3>
+      <h2>Compare assessments</h2>
       <p>
         Differences describe model outputs. They cannot show clinical
         improvement or deterioration.

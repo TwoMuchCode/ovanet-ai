@@ -166,7 +166,7 @@ h3 {
   letter-spacing: -0.055em;
   line-height: 1.08;
 }
-h1 {
+.copy h1 {
   font-size: clamp(3.75rem, 7.56vw, 8.1rem);
   margin: 1.6rem 0;
   letter-spacing: -0.078em;
@@ -316,10 +316,11 @@ button svg {
   height: 100%;
   transform-origin: left;
 }
-h2 {
+.story h2 {
   font-size: clamp(2.4rem, 4.5vw, 5rem);
   margin: 18px 0;
 }
+h2,
 h3 {
   font-size: 1.55rem;
   letter-spacing: -0.03em;
@@ -427,7 +428,7 @@ footer {
     margin-top: 1.45rem;
     gap: 1.25rem;
   }
-  h1 {
+  .copy h1 {
     font-size: clamp(3rem, 13.6vw, 5.4rem);
     margin: 1rem 0;
   }

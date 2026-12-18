@@ -68,7 +68,7 @@
   text-align: right;
   color: var(--aqua);
 }
-.analysis h2 {
+.analysis h1 {
   margin-bottom: 18px;
 }
 .quick {
@@ -80,7 +80,7 @@
   margin-left: auto;
 }
 .quick button,
-.guide h3,
+.guide h2,
 .guide > div,
 .selection .chosen {
   display: flex;
@@ -100,7 +100,7 @@
   background: linear-gradient(115deg, var(--panel), var(--deep));
   border-color: #4de8dc55;
 }
-.guide h3 {
+.guide h2 {
   margin-top: 0;
 }
 .guide > div {

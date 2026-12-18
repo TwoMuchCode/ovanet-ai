@@ -44,9 +44,9 @@ function Coverage() {
     <div className="panel coverage">
       <div>
         <small>01 / Active model · Fusion V2</small>
-        <h3 id="coverage" tabIndex={-1}>
+        <h2 id="coverage" tabIndex={-1}>
           Which scans count?
-        </h3>
+        </h2>
         <p>
           One dot per distinct image in the original Kaggle internal test split.
           Switch the denominator to see how much uncertainty the headline leaves
@@ -104,9 +104,9 @@ function Explorer({ data }: { data: Experiment[] }) {
   return (
     <div className="panel">
       <small>02 / Experimental models · PCOSGen</small>
-      <h3 id="transfer" tabIndex={-1}>
+      <h2 id="transfer" tabIndex={-1}>
         How well do patterns transfer?
-      </h3>
+      </h2>
       <p>
         Predicting source labels for visible polycystic appearance. This is a
         different task from Fusion V2. Results below use forced binary decisions
@@ -224,7 +224,7 @@ export function Research() {
   return (
     <section className="wrap page lab">
       <small>Research Lab</small>
-      <h2>Behind the numbers.</h2>
+      <h1>Behind the numbers.</h1>
       <div className="lab-guide">
         <div role="group" aria-label="Research sections">
           {Object.entries({
@@ -262,9 +262,9 @@ export function Research() {
       )}
       <div className="panel">
         <small>03 / Dataset audit</small>
-        <h3 id="sources" tabIndex={-1}>
+        <h2 id="sources" tabIndex={-1}>
           Where did the images come from?
-        </h3>
+        </h2>
         <p>
           21,171 readable source entries, including reference copies,
           represented 8,048 distinct files. Repeated scans and uncertain labels

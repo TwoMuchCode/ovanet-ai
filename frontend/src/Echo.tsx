@@ -396,7 +396,7 @@ function AnimatedEcho() {
             cy={69 + ((i * 113) % 610)}
             r={(i % 3) * 0.55 + 0.6}
             fill="#a4fff9"
-            opacity=".52"
+            opacity=".30"
           />
         ))}
       </svg>

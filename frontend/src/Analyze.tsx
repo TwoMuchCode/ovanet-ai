@@ -128,7 +128,7 @@ function Upload({ onResult }: { onResult: (d: Detail) => void }) {
           <div className="upload-symbol">
             <UploadCloud size={42} />
           </div>
-          <h3>{drag ? "Release to preview" : "Drop a scan here"}</h3>
+          <h2>{drag ? "Release to preview" : "Drop a scan here"}</h2>
         </>
       )}
       {file && size && (
@@ -197,7 +197,7 @@ export function Analyze() {
     const panel = workspace.current?.querySelector<HTMLElement>(target);
     if (!panel) return;
     if (panel instanceof HTMLDetailsElement) panel.open = true;
-    (panel.querySelector<HTMLElement>("summary, h3") ?? panel).focus({
+    (panel.querySelector<HTMLElement>("summary, h2") ?? panel).focus({
       preventScroll: true,
     });
     panel.scrollIntoView({ block: "start" });
@@ -219,7 +219,7 @@ export function Analyze() {
   useEffect(() => {
     if (detail || session) {
       window.scrollTo(0, 0);
-      workspace.current?.querySelector("h2")?.focus({ preventScroll: true });
+      workspace.current?.querySelector("h1")?.focus({ preventScroll: true });
     }
   }, [detail, session]);
   function reset() {
@@ -252,7 +252,7 @@ export function Analyze() {
     <section className="wrap page analysis" ref={workspace}>
       <small>Analyze · Fusion V2</small>
       <div className="between">
-        <h2 tabIndex={-1}>{detail ? "Scan review" : "Ultrasound workspace"}</h2>
+        <h1 tabIndex={-1}>{detail ? "Scan review" : "Ultrasound workspace"}</h1>
         {detail && (
           <button disabled={busy} onClick={reset}>
             New scan
@@ -288,10 +288,10 @@ export function Analyze() {
         <div className="workspace">
           <Upload onResult={set} />
           <div className="panel guide">
-            <h3>
+            <h2>
               <ShieldCheck color="var(--aqua)" size={26} />
               Before you begin
-            </h3>
+            </h2>
             <div>
               <ScanLine />
               <p>
@@ -329,7 +329,7 @@ export function Analyze() {
       {detail && (
         <>
           <div className="panel export">
-            <h3 tabIndex={-1}>Save or export</h3>
+            <h2 tabIndex={-1}>Save or export</h2>
             <p>
               History is shared on this computer and stored unencrypted. A live
               PDF includes images. Save before leaving this page to retain the

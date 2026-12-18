@@ -73,7 +73,7 @@ export function History() {
   return (
     <section className="wrap page">
       <small>History · Local storage</small>
-      <h2>Saved assessments</h2>
+      <h1>Saved assessments</h1>
       {error && <p role="alert">{error}</p>}
       {busy && <Loading>Working…</Loading>}
       {details.length ? (
@@ -100,7 +100,7 @@ export function History() {
         !error && <Loading>Loading history…</Loading>
       ) : !rows.length ? (
         <div className="panel">
-          <h3>No saved assessments</h3>
+          <h2>No saved assessments</h2>
           <p>
             Choose Save assessment after reviewing a scan. Images are optional.
           </p>

@@ -77,3 +77,7 @@ Rendered a 173.67 second short film with original music, 28 on-device speech cue
 ## Behind the Score | Offline release candidate
 
 Open .local/portfolio/OvaNet.html in Edge. Older narrated edition retained in OvaNet-Walkthrough.html. The [guide](PORTFOLIO.md) covers build, credits and sources. Offline Edge playback and captions verified at 1366 and 360 px layouts. Four portfolio tests passed. Review sound on actual speakers before sharing. No release or model change.
+
+## Phase 6 | Clean install and accessibility
+
+Windows 3.11.9 fresh venv and npm ci from an isolated dev archive succeeded. The py launcher could not see Python, so the README uses python. Dependency check, frontend lint, production build and both clean Edge workflows passed with disposable history. Corrected page heading levels and viewer semantics. Dimmed background dots after sampling text contrast. Twelve Edge states passed axe checks. Gradients need manual review, lowest measured sample now 5.4. Next finish local release checks, API privacy and full regression. No physical device or screen reader test yet.

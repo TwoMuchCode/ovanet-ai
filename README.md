@@ -25,7 +25,8 @@ Built by Team TwoMuchCode for HackSpire '26.
 Use 64-bit Python 3.11, Node.js with npm and Windows PowerShell. From the repository root, create the environment if missing and build the frontend. Only load model artifacts from a trusted checkout.
 
 ```powershell
-if (-not (Test-Path .venv\Scripts\python.exe)) { py -3.11 -m venv .venv }
+python --version
+if (-not (Test-Path .venv\Scripts\python.exe)) { python -m venv .venv }
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Set-Location frontend
 npm.cmd ci

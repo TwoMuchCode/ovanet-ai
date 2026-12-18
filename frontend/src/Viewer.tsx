@@ -31,7 +31,7 @@ export function Viewer({ detail }: { detail: Detail }) {
   if (!images.original)
     return (
       <div className="panel">
-        <h3>Images unavailable</h3>
+        <h2>Images unavailable</h2>
         <p>
           This snapshot contains measurements only. Its original views cannot be
           recreated.
@@ -101,6 +101,7 @@ export function Viewer({ detail }: { detail: Detail }) {
       </div>
       <div
         className="viewport"
+        role="group"
         tabIndex={0}
         aria-label="Scan. Drag or use arrow keys to pan. Fit resets the view."
         onPointerDown={(e) => {
@@ -337,7 +338,7 @@ export function Results({ detail }: { detail: Detail }) {
         <div className="score">
           <strong>{+r.score.toFixed(2)}</strong> / 100 <b>{r.band}</b>
         </div>
-        <h3 tabIndex={-1}>Experimental score</h3>
+        <h2 tabIndex={-1}>Experimental score</h2>
         {r.model.startsWith("fusion-v2") && (
           <p className="warning">
             Fusion V2 returned HIGH for 34 of 41 scans labelled Normal in a
