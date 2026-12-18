@@ -337,7 +337,7 @@ export function Results({ detail }: { detail: Detail }) {
         <div className="score">
           <strong>{+r.score.toFixed(2)}</strong> / 100 <b>{r.band}</b>
         </div>
-        <h3>Experimental score</h3>
+        <h3 tabIndex={-1}>Experimental score</h3>
         {r.model.startsWith("fusion-v2") && (
           <p className="warning">
             Fusion V2 returned HIGH for 34 of 41 scans labelled Normal in a

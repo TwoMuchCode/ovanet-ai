@@ -1,6 +1,7 @@
 import { Loading } from "./Brand";
 import { useEffect, useRef, useState } from "react";
 import {
+  ChartNoAxesColumn,
   UploadCloud,
   FileDown,
   Save,
@@ -83,10 +84,12 @@ function Upload({ onResult }: { onResult: (d: Detail) => void }) {
         e.preventDefault();
         if (e.dataTransfer.files.length !== 1) {
           over(false);
-          if (!busy)
+          if (!busy) {
+            choose(undefined);
             warn(
               "Drop one scan at a time. You can compare a second scan after review.",
             );
+          }
           return;
         }
         choose(e.dataTransfer.files[0]);
@@ -213,6 +216,12 @@ export function Analyze() {
     },
     [detail],
   );
+  useEffect(() => {
+    if (detail || session) {
+      window.scrollTo(0, 0);
+      workspace.current?.querySelector("h2")?.focus({ preventScroll: true });
+    }
+  }, [detail, session]);
   function reset() {
     renew((s) => s + 1);
     set(undefined);
@@ -252,6 +261,10 @@ export function Analyze() {
       </div>
       {detail && (
         <div className="quick" role="group" aria-label="Review shortcuts">
+          <button onClick={() => jump(".summary")}>
+            <ChartNoAxesColumn />
+            Score
+          </button>
           <button onClick={() => jump(":scope > details:first-of-type")}>
             <ListChecks />
             Checklist
@@ -273,13 +286,7 @@ export function Analyze() {
         <Results detail={detail} />
       ) : (
         <div className="workspace">
-          <Upload
-            onResult={(value) => {
-              set(value);
-              window.scrollTo(0, 0);
-              workspace.current?.querySelector("h2")?.focus();
-            }}
-          />
+          <Upload onResult={set} />
           <div className="panel guide">
             <h3>
               <ShieldCheck color="var(--aqua)" size={26} />

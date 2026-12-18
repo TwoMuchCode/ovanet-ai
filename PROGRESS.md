@@ -1,5 +1,9 @@
 # OvaNet AI progress
 
+## 2026-12-18 | Phase 5.4 review experience
+
+Interactive synthetic scan layers, upload guidance, keyboard-accessible review controls and visible history selections across filters. [Review guide](docs/PHASE_5_4.md). Lint, build, both Edge workflows and all 134 Python tests passed. Fusion V2 is unchanged.
+
 ## 2026-12-18 | Follicle and hospital follow-up
 
 Corrected detector evaluation coordinates, added the optional live Outlines view and tested on a new hospital source. No classifier promoted. [Results and limitations](docs/PHASE_5_3_FOLLOWUP.md). All 134 tests and both Edge workflows passed.

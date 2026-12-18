@@ -53,3 +53,7 @@ Optional multi-threshold Outlines view and hospital warning live. Corrected sour
 ## Phase 5.4 | Review and navigation
 
 Added an interactive synthetic layer explorer alongside the existing animation, upload guidance, review shortcuts, visible slider values and persistent comparison selections across filters. Lint, production build and both Edge workflows passed with synthetic fixtures and disposable databases. No model changes. Next check narrow layouts and shortcut focus, then run the full suite. Start from frontend with npm.cmd run build then use .venv\Scripts\python -m uvicorn ovanet.api:app --host 127.0.0.1 --port 8000 from the repository root.
+
+## Phase 5.4 | Verification complete
+
+Added Score navigation, focus restoration and narrow-screen review controls. Verified desktop and mobile layouts, multiple-file handling, review navigation and filtered selection. Both Edge workflows, lint, production build and 134 Python tests passed. No known blocking regression. Physical phones and other browser engines remain unverified. [Startup and review guide](PHASE_5_4.md). Next check the guide on a physical phone before release preparation.

@@ -206,3 +206,20 @@
     scroll-margin-top: 80px;
   }
 }
+
+.analysis .summary {
+  scroll-margin-top: 104px;
+}
+@media (max-width: 620px) {
+  .quick {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quick button {
+    padding-inline: 4px;
+    font-size: 0.86rem;
+  }
+  .quick span {
+    grid-column: 1/-1;
+  }
+}
