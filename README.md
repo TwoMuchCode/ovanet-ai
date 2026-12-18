@@ -1,5 +1,7 @@
 # OvaNet AI
 
+**[New to OvaNet? Start here](docs/start-here/README.md)** for Windows setup, a practice scan and a plain-English explanation of the model and results.
+
 A local research workspace for exploring ovarian ultrasound images, inspecting model decisions and testing how well image patterns transfer between datasets.
 
 Built by Team TwoMuchCode for HackSpire '26.
