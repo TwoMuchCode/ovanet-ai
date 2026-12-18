@@ -21,4 +21,5 @@ Phase 1 is complete when setup is repeatable, the app renders and finishes a sam
 4.6. [Model reliability experiments](docs/PHASE_4_6.md) complete. Keep Fusion V2 for demonstration. Require an independent annotated source before deployment consideration. Stop for owner review.
 
 5. [Lagoon frontend](docs/PHASE_5.md) implemented locally. React and FastAPI share the established services with Streamlit. Ready for owner review.
-6. After approval, test a clean Windows installation and physical devices, audit accessibility and data handling, and prepare a synthetic-only portfolio demo. Keep private history off public networks.
+5.5. [Portfolio presentation](docs/PORTFOLIO.md) complete locally. Offline synthetic demonstration, architecture and interview guide verified. No public release.
+6. After approval, test a clean Windows installation and physical devices, audit accessibility and data handling, and review the synthetic portfolio demo for publication. Keep private history off public networks.

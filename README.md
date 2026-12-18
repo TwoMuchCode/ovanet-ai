@@ -1,16 +1,31 @@
 # OvaNet AI
 
-Experimental ovarian ultrasound image analysis with a separate clinical history checklist.
+A local research workspace for exploring ovarian ultrasound images, inspecting model decisions and testing how well image patterns transfer between datasets.
 
 Built by Team TwoMuchCode for HackSpire '26.
 
 > **Not a diagnosis. Not clinically validated. Not a medical device.** Research and education only.
 
+![Synthetic OvaNet demonstration showing a scan, candidate markers and spatial graph](docs/portfolio/overview.jpg)
+
+[Architecture and demo](docs/PORTFOLIO.md) | [Review a scan](docs/PHASE_5_4.md) | [Hospital evaluation](docs/PHASE_5_3_FOLLOWUP.md) | [Model experiments](docs/PHASE_4_6.md)
+
+## What the evaluation tells us
+
+| Evaluation | Observed result | Interpretation |
+| --- | --- | --- |
+| Internal test | 166 matched folder labels, 16 disagreed, 105 moderate | 91.2% agreement among decisive results at 63.4% coverage |
+| Separate hospital source | 34 of 41 Normal scans scored HIGH | The model frequently failed to transfer |
+| [Dataset audit](docs/PHASE_4_5.md) | 8,048 distinct files | Related frames can still represent the same patient |
+
+**Engineering decision** &nbsp; Keep Fusion V2 available for research. The experimental score cannot establish a diagnosis. Try the [synthetic offline presentation](docs/PORTFOLIO.md#build-the-presentation-locally) for a walkthrough without patient data.
+
 ## Start the Lagoon workspace
 
-From the repository root in PowerShell, with the Python environment installed as described below and Node.js available, build the local interface once.
+Use 64-bit Python 3.11, Node.js with npm and Windows PowerShell. From the repository root, create the environment if missing and build the frontend. Only load model artifacts from a trusted checkout.
 
 ```powershell
+if (-not (Test-Path .venv\Scripts\python.exe)) { py -3.11 -m venv .venv }
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Set-Location frontend
 npm.cmd ci
@@ -31,7 +46,7 @@ Open [OvaNet](http://127.0.0.1:8000). On subsequent launches only the last comma
 4. The explanation shows signed terms from fitted coefficients. The checklist records history independently and does not diagnose PCOS.
 5. Download an illustrated research PDF, explicitly save local snapshots and compare two saved records. See the [Phase 4 instructions](docs/PHASE_4.md). The [grouped radiomics benchmark](docs/PHASE_2C.md) remains separate.
 
-## Phase 4.6 research
+## Model reliability and limitations
 
 See the [hospital transfer and outline audit](docs/PHASE_5_3_FOLLOWUP.md) before interpreting predictions. Fusion V2 returned HIGH on 34/41 scans labelled Normal in a separate dataset. The optional live Outlines view is for visual inspection only.
 
@@ -41,11 +56,13 @@ The subsequent [input reliability audit](docs/PHASE_5_INPUT_QUALITY.md) added pr
 
 ## Private local use
 
+Keep both interfaces on loopback. The repository contains previously tracked reference images. Review the [release boundaries](docs/PORTFOLIO.md#release-boundaries) before sharing any files.
+
 Launch from the repository root with `.venv\Scripts\python -m streamlit run app/streamlit_app.py`. The project config binds to 127.0.0.1. Never expose this app to a shared network. Anyone who can access the app can read and delete its shared, unencrypted history in `.local/assessments.sqlite3`.
 
 Use de-identified research data only. Save Assessment stores measurements once per upload. Checklist inclusion and local image storage require separate selections. The live PDF contains images even when local image storage is off. Downloads remain on your device after deletion.
 
-## Honest findings (reported, not hidden)
+## Historical experiments
 
 - **Dataset confound:** labels in the underlying public dataset correlate strongly with image-acquisition metadata (width, height, brightness, contrast) — a model using *only* that metadata reaches AUROC ≈ 0.99. Our real radiomics+graph model (AUROC ≈ 0.96 on held-out test) does not exceed this baseline. We report the shortcut baseline next to every headline number rather than hiding it.
 - **Follicle detection** uses classical computer vision (no pretrained segmentation model was available). Tuned on 15 annotated images with precision ≈ 0.13, recall ≈ 0.20 after tuning. A real limitation, not a solved problem.
@@ -80,7 +97,7 @@ Open http://127.0.0.1:8501 and press Ctrl+C in PowerShell to stop. Select .venv\
 
 The full suite includes optional GCN and U-Net checks. Normal prediction needs no PyTorch. Direct runtime versions live in pyproject.toml. The optional requirements-train.txt installs extra experimental tools. No training step is needed to run the app.
 
-### Manual smoke test
+### Private Streamlit smoke test
 
 1. Upload data/gold_test_annotations/images/img_0_1195.jpg. Check all five tabs and the quality messages. A scan mask is an approximate analysis region.
 2. Look for a fusion v2 result, attribution and graph statistics. Download and open the PDF. Compare its rounded score and band with the page.

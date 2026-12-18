@@ -1,0 +1,85 @@
+# OvaNet | Portfolio and interview guide
+
+**Category** &nbsp; Applied machine learning, computer vision and full-stack engineering. Built by Team TwoMuchCode. Credit the team and describe your own contributions accurately.
+
+## A 30-second introduction
+
+> We built a local web app to investigate ovarian ultrasound image patterns. You can compare the original frame with candidate markers and a spatial graph, then inspect the features behind an experimental score. The most important result came from testing it on a different source. The model frequently scored Normal scans HIGH, so we kept the limitations visible and the application restricted to research.
+
+## Architecture
+
+```mermaid
+flowchart TD
+  UI["React and TypeScript viewer"] --> API["FastAPI on loopback"]
+  API --> Q{"File and quality checks"}
+  Q -->|Fail| RE["Explain rejection"]
+  Q -->|Pass| P["Image preparation"]
+  P --> V["Viewer candidates, graph and outlines"]
+  P --> L["Legacy scoring detector"]
+  L --> F["Five texture and eight spatial inputs"]
+  F --> M["Fusion V2 and signed contributions"]
+  V --> R["Scan review"]
+  M --> R
+  C["Separate checklist"] -->|Optional inclusion| E["Save or export"]
+  R --> E
+  E -->|Explicit save| DB["SQLite history"]
+  E --> PDF["Live PDF with images"]
+  DB --> H["Compare snapshots and export reports"]
+```
+
+### How the demonstration stays separate
+
+```mermaid
+flowchart LR
+  S["Synthetic fixture"] --> B["Temporary local server"]
+  B --> T["Disposable SQLite"]
+  B --> V["Captioned video"]
+  V --> A["Visual review and SHA256 check"]
+  A --> X["Offline HTML"]
+  P["Synthetic cover and logo"] --> X
+```
+
+The offline file contains no inference endpoint or upload form. It plays the recorded workflow. Keep the local research app on the development machine.
+
+## Resume wording
+
+Choose the lines that match your contribution. Update the test count if it changes.
+
+- Co-developed a React and FastAPI ultrasound research workspace with interactive image overlays, feature explanations, SQLite assessment history and PDF comparisons.
+- Evaluated an experimental classifier across 287 internal test images and a separate 301-image hospital dataset, documenting inconclusive results and sensitivity to acquisition conditions.
+- Automated synthetic browser workflows with Playwright and isolated SQLite databases to check upload validation, model output, reporting and history without modifying user records.
+
+## Questions to prepare for
+
+**What was the accuracy?** On the original internal test, 166 of 182 decisive outputs matched folder labels. The other 105 of 287 were moderate. That gives 91.2% agreement at 63.4% decisive coverage. The result cannot establish clinical accuracy. In a separate [hospital evaluation](PHASE_5_3_FOLLOWUP.md), 34 of 41 Normal scans scored HIGH.
+
+**Why keep two detection views?** The trained weights depend on a specific detector and feature order. We retained that path and exposed the newer viewer overlays separately. Changing the inputs would require new training and validation.
+
+**Why keep the checklist separate?** The image and clinical records lack verified pairing for supervised fusion. Feeding responses into the image score would make it harder to interpret.
+
+**Why avoid deploying the API publicly?** Local records share a database and stored history is unencrypted. A public service would need user isolation, authorization, secure retention and a separate privacy review. The offline file demonstrates the workflow without accepting uploads.
+
+**What would you improve next?** Reserve unseen patients from multiple scanners, obtain expert image labels and outlines, evaluate rejection and coverage, and compare against acquisition-only baselines before choosing a replacement.
+
+## Build the presentation locally
+
+Use Windows, Edge, Segoe UI, the [built frontend and project Python environment](../README.md). These optional tools stay under the ignored virtual environment. The recorder uses the same temporary server harness as the browser tests. Rebuilding replaces generated copies under `.local/portfolio`. Keep approved copies separately before recording again.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --target .venv/browser-test playwright==1.66.0 imageio-ffmpeg==0.6.0
+.\.venv\Scripts\python.exe scripts/portfolio_demo.py
+Get-FileHash .local/portfolio/OvaNet.mp4
+```
+
+Watch the MP4 through the end before approving its hash. Verify that all frames are synthetic, labels are readable and no private data appears. Check the tracked synthetic cover and logo too. The hash detects subsequent changes to the video. It cannot review the content.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/portfolio_export.py REVIEWED_SHA256
+.\.venv\Scripts\python.exe scripts/check_portfolio.py
+```
+
+Replace `REVIEWED_SHA256` with the reviewed file's 64 hexadecimal characters. Open `.local/portfolio/OvaNet.html` directly in Edge. The exported file is self-contained. For a static host, stage only this file as `index.html` after owner approval and verify that playback works with the host's content policy. Never serve the project root or the whole `.local` folder.
+
+## Release boundaries
+
+The current Git tree already includes 15 reference JPEGs under `data/gold_test_annotations/images`. Review rights, identifying overlays, processed data, model permissions and Git history before changing repository visibility. A synthetic showcase does not clear the repository for publication. Check the presentation on a physical phone and other browser engines before distributing. No publication or upload is part of this phase.

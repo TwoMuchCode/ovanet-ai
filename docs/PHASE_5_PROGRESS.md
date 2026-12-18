@@ -61,3 +61,7 @@ Added Score navigation, focus restoration and narrow-screen review controls. Ver
 ## Phase 5.5 | Synthetic showcase
 
 Research Lab now highlights hospital transfer and offers keyboard-accessible section navigation. Fixed decorative numbering in the accessible labels after a browser timeout. Lint, build and both Edge workflows passed. Recorded a silent captioned synthetic walkthrough with a temporary database. Decoded all 697 frames. Packaged a self-contained offline case study with a reviewed video hash. Switched the playback test to property polling to respect the page security policy. Offline Edge playback and 360/1366 layouts passed. Open .local/portfolio/OvaNet.html directly. Next document the architecture, privacy gate and interview guide and run Python regression tests.
+
+## Phase 5.5 | Local handoff
+
+[Portfolio guide](PORTFOLIO.md) includes the two architecture diagrams, resume wording, interview questions, build commands and release restrictions. README, roadmap and guide local links checked. Python suite passed 136 tests in 34.18 seconds. Dependency check clean. Offline file verified in Edge. Launch .local/portfolio/OvaNet.html directly or use the Phase 5.4 startup commands for local inference. Video SHA256 78C647CCFE7AA8342C5CDDE51637C7C41807BC60E613447B80258509FECBFEB9. No publication. Next review the 15 existing tracked JPEGs and repository history before changing visibility. Clean Windows and physical device verification remain pending for Phase 6.

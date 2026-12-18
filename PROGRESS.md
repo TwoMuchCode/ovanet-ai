@@ -1,5 +1,9 @@
 # OvaNet AI progress
 
+## 2026-12-18 | Phase 5.5 portfolio
+
+[Presentation and architecture](docs/PORTFOLIO.md). Added a synthetic MP4 and offline case study under ignored .local/portfolio. Research Lab highlights source transfer. Corrected inaccessible button labels and a playback test incompatible with the restrictive content policy. Both Edge workflows, offline playback, lint, build, pip check and 136 Python tests passed. Keep the research API local. Review rights and privacy for 15 previously tracked reference images before any public release.
+
 ## 2026-12-18 | Phase 5.4 review experience
 
 Interactive synthetic scan layers, upload guidance, keyboard-accessible review controls and visible history selections across filters. [Review guide](docs/PHASE_5_4.md). Lint, build, both Edge workflows and all 134 Python tests passed. Fusion V2 is unchanged.
