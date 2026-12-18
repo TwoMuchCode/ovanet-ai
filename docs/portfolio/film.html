@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; media-src data:; base-uri 'none'; form-action 'none'">
+<title>Behind the Score | An OvaNet short film</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 22%,#10393e,transparent 56%),#040f17;color:#f6f6eb;font:17px/1.6 system-ui,sans-serif}
+main{width:min(92%,1160px);margin:auto;padding:26px 0 64px}
+header,.intro,section{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:space-between}
+header{padding-bottom:18px;border-bottom:1px solid #ffffff30}
+small,time{color:#64eddf;font:500 14px/1.6 Consolas,monospace;letter-spacing:.07em}
+.intro{padding:28px 0;gap:12px}
+h1{margin:0;font-size:clamp(36px,5.2vw,76px);letter-spacing:-.055em;line-height:1.1}
+em{color:#d9fd85;font-family:Georgia,serif;font-weight:400}
+p{color:#c3dbdb;margin:0 0 16px;max-width:74ch}
+.intro p{max-width:40ch;margin:0}
+video{background:#02131b;width:100%;max-height:72vh;display:block;border-radius:12px;box-shadow:0 16px 60px #0006}
+section{margin:34px 0;align-items:start}
+article{flex:1 1 250px;border-top:1px solid #ffffff30;padding-top:15px}
+h2{font-size:21px;letter-spacing:-.025em;margin:8px 0}
+summary{cursor:pointer;padding:14px 0;color:#d9fd85}
+details{border-top:1px solid #ffffff30}
+summary:focus-visible,video:focus-visible{outline:3px solid #d9fd85}
+footer{font-size:14px;color:#aec8c8;margin-top:24px}
+@media(max-width:600px){header{gap:10px}small{font-size:12px}.intro{padding:20px 0}section{gap:12px}}
+</style>
+<main>
+<header><img src="data:image/svg+xml;base64,{{logo}}" width="148" alt="OvaNet"><small>TEAM TWOMUCHCODE &nbsp; / &nbsp; SHORT FILM &nbsp; 02:54</small></header>
+<div class="intro"><h1>Behind <em>the Score</em></h1><p>Forty-one hospital scans carried the same label. What did our model see?</p></div>
+<video controls playsinline preload="metadata" aria-label="Behind the Score, with English narration and captions" poster="data:image/jpeg;base64,{{poster}}" src="data:video/mp4;base64,{{movie}}"><track kind="captions" label="English" srclang="en" src="data:text/vtt;base64,{{captions}}"></video>
+<section>
+<article><time>00:00 / THE QUESTION</time><h2>The scan or the scanner?</h2><p>A hospital dataset exposes a gap between the labels and our model's output.</p></article>
+<article><time>00:31 / THE BUILD</time><h2>Follow the evidence</h2><p>Trace a synthetic image from upload to spatial graph, then see why two detectors produce different markers.</p></article>
+<article><time>01:32 / THE TEST</time><h2>Count the missing results</h2><p>An internal agreement figure changes meaning when 105 inconclusive results come back into view.</p></article>
+</section>
+<details><summary>Read the transcript</summary>{{transcript}}</details>
+<details><summary>Research notes and credits</summary>
+<p>The internal Kaggle test includes 287 distinct images. Of 182 decisive outputs, 166 matched the folder label and 16 disagreed. The resulting 91.2% agreement covers 63.4% of the test. Patient independence is unverified.</p>
+<p>Hospital evaluation &middot; Borna et al., 2025, DOI 10.3389/fphys.2025.1520898. Of 301 entries, 41 were labelled Normal and 34 of those scored HIGH. Hospital and training labels differ. The comparison highlights a transfer problem.</p>
+<p>Illustrative photographs from Wikimedia Commons &middot; Ultrasound (1), Linda Bartlett, National Cancer Institute, public domain. Hospital hallway in Lagos, Beendy234, CC0. The locations and equipment pictured are illustrative. The film shows no patient from the evaluation.</p>
+<p>Original instrumental music and edit for OvaNet. AI narration generated locally with Kokoro. Screen recordings and captures use synthetic inputs. Aggregate research findings come from the project's documented evaluations.</p></details>
+<footer>OvaNet &nbsp; / &nbsp; Computer vision research prototype &nbsp; / &nbsp; No clinical diagnosis</footer>
+</main></html>

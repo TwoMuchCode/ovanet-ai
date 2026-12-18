@@ -9,7 +9,7 @@ url = (folder / "OvaNet.html").as_uri()
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="msedge")
     page = browser.new_page(offline=True)
-    page.set_default_timeout(8000)
+    page.set_default_timeout(20000)
     requests = []
     page.on("request", lambda r: requests.append(r.url[:100]))
     page.goto(url)
@@ -21,6 +21,15 @@ with sync_playwright() as pw:
         raise AssertionError(prop)
 
     wait_video("duration", lambda value: value and value > 40)
+    if "Behind the Score" in page.title():
+        video = page.locator("video")
+        video.evaluate("v => v.textTracks[0].mode = 'showing'")
+        page.wait_for_timeout(800)
+        assert video.evaluate("v => v.textTracks[0].cues.length") == 50
+        page.get_by_text("Read the transcript").click()
+        assert "Forty-one hospital scans" in page.locator("details").first.inner_text()
+        page.get_by_text("Read the transcript").click()
+        page.evaluate("scrollTo(0,0)")
     assert not page.locator("script, input, form, iframe").count()
     for w, h in [(1366, 900), (360, 780)]:
         page.set_viewport_size(dict(width=w, height=h))

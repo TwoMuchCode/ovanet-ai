@@ -2,6 +2,37 @@
 
 **Category** &nbsp; Applied machine learning, computer vision and full-stack engineering. Built by Team TwoMuchCode. Credit the team and describe your own contributions accurately.
 
+## Behind the Score | Short film
+
+Open `.local/portfolio/OvaNet.html` locally or play `Behind-the-Score.mp4` in the same folder. The film runs 2 minutes 54 seconds with AI narration, original music and English captions. The page has a transcript and credits. The previous 46-second narrated presentation is preserved in `OvaNet-Walkthrough.html`. Keep the film and the original recordings separate. The walkthrough export commands below replace OvaNet.html, so back up the current film page before running those commands.
+
+The opening and closing use the [same hospital comparison](PHASE_5_3_FOLLOWUP.md). The grayscale incident and internal counts come from [Phase 4.5](PHASE_4_5.md). The metadata experiment comes from [the acquisition audit](DECISIONS.md). The app demonstration uses a synthetic fixture. The research plots use aggregate results. The photographs do not show the study site or a study participant.
+
+**Photographs from Wikimedia Commons**
+
+- [Ultrasound (1)](https://commons.wikimedia.org/wiki/File:Ultrasound_(1).jpg), Linda Bartlett, National Cancer Institute, public domain. Save the original as `.local/film/room.jpg`. SHA256 `ba5bc13357d26dfda4b5969f1fadcfb21503adc73452085acb70d4a78fc33a1a`.
+- [Hospital hallway in Lagos](https://commons.wikimedia.org/wiki/File:Hospital_hallway_in_Lagos.jpg), Beendy234, CC0. Save as `.local/film/hall.jpg`. SHA256 `6e86ca5533f5c37b2702e0e2a3d7d60eee01b147d176433d204f03fcd92ef614`.
+
+**Rebuild only when needed**
+
+Use the Windows environment described below, including SciPy, Kokoro, Playwright, FFmpeg and a local frontend build. Retain the original silent demo OvaNet.mp4 and its export.jpg for the animated title and report shot. If rebuilding them, use the same synthetic inputs and review the cut. Review the score, count, terms and crop positions after any product change. The cue timing and editorial graphics assume this specific synthetic fixture and the recorded Fusion V2 version.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/film_capture.py
+.\.venv\Scripts\python.exe scripts/film_voice.py
+.\.venv\Scripts\python.exe scripts/film_sound.py
+.\.venv\Scripts\python.exe scripts/film_edit.py --preview
+.\.venv\Scripts\python.exe scripts/film_edit.py
+.\.venv\Scripts\python.exe scripts/check_film.py
+```
+
+Review the MP4, poster, transcript and logo, then substitute the printed digest for REVIEWED_SHA256. The exporter only embeds the movie, poster, WebVTT captions and logo. The browser test verifies playback offline. Captions can be enabled from the player menu.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/film_export.py REVIEWED_SHA256
+.\.venv\Scripts\python.exe scripts/check_portfolio.py
+```
+
 ## A 30-second introduction
 
 > We built a local web app to investigate ovarian ultrasound image patterns. You can compare the original frame with candidate markers and a spatial graph, then inspect the features behind an experimental score. The most important result came from testing it on a different source. The model frequently scored Normal scans HIGH, so we kept the limitations visible and the application restricted to research.

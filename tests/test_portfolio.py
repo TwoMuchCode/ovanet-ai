@@ -37,3 +37,29 @@ def test_narration_requires_its_own_review(tmp_path, monkeypatch):
     page = portfolio_export.render(sha256(b"voice").hexdigest(), narrated=True)
     assert "AI-narrated" in page
     assert b64encode(b"voice").decode() in page
+
+
+def test_film_export_allowlist_and_transcript(tmp_path, monkeypatch):
+    from scripts import film_export
+
+    template = film_export.ROOT / "docs/portfolio/film.html"
+    monkeypatch.setattr(film_export, "ROOT", tmp_path)
+    files = {
+        "docs/portfolio/film.html": template.read_bytes(),
+        ".local/portfolio/Behind-the-Score.mp4": b"film",
+        ".local/film/film.vtt": b"WEBVTT\n\n00:00:00.1 --> 00:00:02.5\nA <script> cue.",
+        ".local/film/still-title.jpg": b"approved poster",
+        ".local/film/unreviewed.jpg": b"private capture",
+        "frontend/public/brand/ovanet-lockup.svg": b"brand",
+    }
+    for name, content in files.items():
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+    with pytest.raises(ValueError, match="SHA256"):
+        film_export.render("unknown")
+    html = film_export.render(sha256(b"film").hexdigest())
+    assert b64encode(b"private capture").decode() not in html
+    assert "A &lt;script&gt; cue." in html
+    assert "<script" not in html and "{{" not in html
+    assert html.count("base64,") == 4

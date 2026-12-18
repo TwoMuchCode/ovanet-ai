@@ -1,5 +1,9 @@
 # OvaNet AI progress
 
+## 2026-12-18 | Behind the Score
+
+[Short film and credits](docs/PORTFOLIO.md). Updated the offline page with the 2m54s film. Verified 4,168 frames, 28 voice cues, 50 captions and Edge offline playback. All four portfolio tests passed. Original walkthroughs preserved. Review voice and music on the intended playback device before sharing.
+
 ## 2026-12-18 | Phase 5.5 portfolio
 
 [Presentation and architecture](docs/PORTFOLIO.md). Added a synthetic MP4 and offline case study under ignored .local/portfolio. Research Lab highlights source transfer. Corrected inaccessible button labels and a playback test incompatible with the restrictive content policy. Both Edge workflows, offline playback, lint, build, pip check and 136 Python tests passed. Keep the research API local. Review rights and privacy for 15 previously tracked reference images before any public release.
