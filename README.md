@@ -8,7 +8,7 @@ Built by Team TwoMuchCode for HackSpire '26.
 
 ![Synthetic OvaNet demonstration showing a scan, candidate markers and spatial graph](docs/portfolio/overview.jpg)
 
-[Architecture and demo](docs/PORTFOLIO.md) | [Review a scan](docs/PHASE_5_4.md) | [Hospital evaluation](docs/PHASE_5_3_FOLLOWUP.md) | [Model experiments](docs/PHASE_4_6.md)
+[Release review](docs/PHASE_6.md) | [Architecture and demo](docs/PORTFOLIO.md) | [Review a scan](docs/PHASE_5_4.md) | [Hospital evaluation](docs/PHASE_5_3_FOLLOWUP.md) | [Model experiments](docs/PHASE_4_6.md)
 
 ## What the evaluation tells us
 
@@ -18,7 +18,7 @@ Built by Team TwoMuchCode for HackSpire '26.
 | Separate hospital source | 34 of 41 Normal scans scored HIGH | The model frequently failed to transfer |
 | [Dataset audit](docs/PHASE_4_5.md) | 8,048 distinct files | Related frames can still represent the same patient |
 
-**Engineering decision** &nbsp; Keep Fusion V2 available for research. The experimental score cannot establish a diagnosis. Try the [synthetic offline presentation](docs/PORTFOLIO.md#build-the-presentation-locally) for a walkthrough without patient data.
+**Engineering decision** &nbsp; Keep Fusion V2 available for research. The experimental score cannot establish a diagnosis. Try the [offline short film](docs/PORTFOLIO.md#behind-the-score--short-film) for a walkthrough without patient data.
 
 ## Start the Lagoon workspace
 

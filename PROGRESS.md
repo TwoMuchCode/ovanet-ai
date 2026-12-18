@@ -1,5 +1,9 @@
 # OvaNet AI progress
 
+## 2026-12-18 | Phase 6 local release checks
+
+[Release review](docs/PHASE_6.md). Clean Windows environment, both Edge workflows, lint, production build, 12 accessibility states, standalone film playback and 143 Python tests passed. Fixed a Windows launcher issue in setup instructions, heading and contrast findings, and missing headers on rejected requests. One offline page staged under .local/showcase. Physical phones, assistive technology and publication permissions remain open. Keep the app and repository private.
+
 ## 2026-12-18 | Behind the Score
 
 [Short film and credits](docs/PORTFOLIO.md). Updated the offline page with the 2m54s film. Verified 4,168 frames, 28 voice cues, 50 captions and Edge offline playback. All four portfolio tests passed. Original walkthroughs preserved. Review voice and music on the intended playback device before sharing.

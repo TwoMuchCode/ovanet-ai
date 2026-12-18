@@ -81,3 +81,7 @@ Open .local/portfolio/OvaNet.html in Edge. Older narrated edition retained in Ov
 ## Phase 6 | Clean install and accessibility
 
 Windows 3.11.9 fresh venv and npm ci from an isolated dev archive succeeded. The py launcher could not see Python, so the README uses python. Dependency check, frontend lint, production build and both clean Edge workflows passed with disposable history. Corrected page heading levels and viewer semantics. Dimmed background dots after sampling text contrast. Twelve Edge states passed axe checks. Gradients need manual review, lowest measured sample now 5.4. Next finish local release checks, API privacy and full regression. No physical device or screen reader test yet.
+
+## Phase 6 | Release candidate
+
+[Release review and commands](PHASE_6.md). Staged one offline page at .local/showcase/index.html. Hardened early API rejection headers. Clean runtime browser regression, lint, build, offline player and 143 Python tests passed. Keep private history and all training assets off public networks. Next verify a physical phone and screen reader before owner review for distribution.

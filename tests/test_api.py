@@ -94,3 +94,22 @@ def test_evidence():
     assert all(row["precision"] is None for row in data if row["model"] == "majority")
     assert all(sum(b["n"] for b in row["calibration"]) == row["n"] for row in data)
     assert all(row["TN"] + row["FP"] + row["FN"] + row["TP"] == row["n"] for row in data)
+
+
+def test_private_errors_cannot_be_cached_or_framed():
+    for response in (
+        client.get("/api/history", headers={"origin": "https://example.org"}),
+        client.post("/api/analyze", content=b"x", headers={"content-length": "11000000"}),
+        client.post("/api/analyze", content=b"unreadable"),
+    ):
+        assert response.status_code in (403, 413, 422)
+        assert response.headers["cache-control"] == "no-store"
+        assert response.headers["x-frame-options"] == "DENY"
+        assert response.headers["referrer-policy"] == "no-referrer"
+
+
+def test_local_app_keeps_private_paths_outside_static_mount():
+    for path in ("/.local/assessments.sqlite3", "/weights/fusion_v2.joblib",
+                 "/data/processed/manifest.csv", "/.env", "/.git/config"):
+        assert client.get(path).status_code == 404
+    assert client.get("/api/history", headers={"host": "invalid.example"}).status_code == 400

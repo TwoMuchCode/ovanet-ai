@@ -22,4 +22,4 @@ Phase 1 is complete when setup is repeatable, the app renders and finishes a sam
 
 5. [Lagoon frontend](docs/PHASE_5.md) implemented locally. React and FastAPI share the established services with Streamlit. Ready for owner review.
 5.5. [Portfolio presentation](docs/PORTFOLIO.md) complete locally. Offline synthetic demonstration, architecture and interview guide verified. No public release.
-6. After approval, test a clean Windows installation and physical devices, audit accessibility and data handling, and review the synthetic portfolio demo for publication. Keep private history off public networks.
+6. [Release preparation](docs/PHASE_6.md) verified locally. Physical-device checks, assistive technology, rights and owner review remain open. Keep the live app and source private.

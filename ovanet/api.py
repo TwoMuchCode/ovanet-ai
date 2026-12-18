@@ -42,17 +42,26 @@ bench = Workbench()
 
 @app.middleware("http")
 async def local(request: Request, call_next):
+    rejected = reject_request(request)
+    response = rejected if rejected is not None else await call_next(request)
+    return apply_headers(request, response)
+
+
+def reject_request(request: Request) -> Response | None:
     headers = request.headers
     if request.url.path.startswith("/api/"):
         origin = headers.get("origin")
-        if headers.get("x-ovanet") != "local" or (origin and origin != f"http://{headers['host']}"):
+        if headers.get("x-ovanet") != "local" or (origin and origin != f"http://{headers.get('host', '')}"):
             return Response(status_code=403)
         limit = MAX_BYTES if request.url.path == "/api/analyze" else 8192
         if request.method in ("POST", "PUT", "PATCH"):
             size = headers.get("content-length", "")
             if not size.isdecimal() or len(size) > 9 or int(size) > limit or "transfer-encoding" in headers:
                 return JSONResponse({"detail": "Invalid size. Scans must be at most 10 MiB."}, 413)
-    response = await call_next(request)
+    return None
+
+
+def apply_headers(request: Request, response: Response) -> Response:
     cache = "no-store"
     if response.status_code == 200 and request.method == "GET":
         if re.fullmatch(r"/assets/[\w.-]+-[\w-]{8,}\.(?:js|css|woff2?)", request.url.path):
