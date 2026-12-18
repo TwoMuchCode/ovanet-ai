@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; media-src data:; base-uri 'none'; form-action 'none'">
+<title>OvaNet | Ultrasound research case study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 88% 0,#0a444f,transparent 48%),#031e29;color:#f3fffd;font:17px/1.55 system-ui,sans-serif}
+main{width:min(91%,1080px);margin:auto;padding:36px 0 60px}
+header,section{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid #ffffff30;padding-bottom:24px}
+small,summary{color:#4de8dc;font-weight:600}
+h1{font-size:clamp(36px,5vw,66px);line-height:1.06;letter-spacing:-.052em;margin:38px 0 16px}
+em{font-style:normal;color:#d4ff78}
+p{max-width:75ch;color:#bcdbdf;margin:8px 0 24px}
+video{width:100%;display:block;border-radius:18px;border:1px solid #ffffff30;background:#031921}
+section{align-items:start;margin:28px 0}
+article{flex:1 1 260px;border-top:1px solid #ffffff30;padding-top:18px}
+h2{font-size:21px;margin:8px 0}summary{cursor:pointer}summary:focus-visible,video:focus-visible{outline:3px solid #d4ff78}
+</style>
+<main>
+<header><img src="data:image/svg+xml;base64,{{logo}}" width="154" alt="OvaNet"><small>Team TwoMuchCode &nbsp; / &nbsp; Engineering case study</small></header>
+<h1>What can a scan tell us?<br><em>Where does the model fail?</em></h1>
+<p>Explore the evidence behind an experimental ultrasound score. This silent, captioned walkthrough uses a synthetic image. OvaNet cannot diagnose PCOS.</p>
+<video controls playsinline preload="metadata" aria-label="Synthetic OvaNet demonstration with captions" poster="data:image/jpeg;base64,{{cover}}" src="data:video/mp4;base64,{{movie}}"></video>
+<section>
+<article><small>01 / Engineering</small><h2>Inspect the layers</h2><p>React and FastAPI connect the viewer to Python image processing. The viewer highlights possible follicles and links nearby spots. A separate layer shows the detector used for scoring.</p></article>
+<article><small>02 / Evaluation</small><h2>Keep the denominator visible</h2><p>Of 287 internal test images, 166 matched folder labels, 16 disagreed and 105 were inconclusive. Folder labels and model scores cannot establish a clinical diagnosis.</p></article>
+<article><small>03 / Decision</small><h2>Keep it experimental</h2><p>Fusion V2 returned HIGH on 34 of 41 hospital images labelled Normal. Testing across scanners and reviewing annotations matter before using any new model.</p></article>
+</section>
+<details><summary>Read the walkthrough</summary><p>A synthetic scan separates into the frame, markers and graph. The upload preview shows file details. Analysis displays an estimated scan area, candidate spots and spatial links. The separate scoring view explains which detector contributed to a moderate result. The user can choose what to retain or download a PDF with images. Research Lab shows why the 91.2% agreement among decisive results leaves out 105 images and why the hospital findings limit transfer.</p></details>
+</main>
+</html>

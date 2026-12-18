@@ -44,7 +44,9 @@ function Coverage() {
     <div className="panel coverage">
       <div>
         <small>01 / Active model · Fusion V2</small>
-        <h3>Which scans count?</h3>
+        <h3 id="coverage" tabIndex={-1}>
+          Which scans count?
+        </h3>
         <p>
           One dot per distinct image in the original Kaggle internal test split.
           Switch the denominator to see how much uncertainty the headline leaves
@@ -102,7 +104,9 @@ function Explorer({ data }: { data: Experiment[] }) {
   return (
     <div className="panel">
       <small>02 / Experimental models · PCOSGen</small>
-      <h3>How well do patterns transfer?</h3>
+      <h3 id="transfer" tabIndex={-1}>
+        How well do patterns transfer?
+      </h3>
       <p>
         Predicting source labels for visible polycystic appearance. This is a
         different task from Fusion V2. Results below use forced binary decisions
@@ -221,6 +225,33 @@ export function Research() {
     <section className="wrap page lab">
       <small>Research Lab</small>
       <h2>Behind the numbers.</h2>
+      <div className="lab-guide">
+        <div role="group" aria-label="Research sections">
+          {Object.entries({
+            coverage: "Coverage",
+            transfer: "Model comparison",
+            sources: "Dataset audit",
+          }).map(([id, label], i) => (
+            <button
+              key={id}
+              disabled={id === "transfer" && !data}
+              onClick={() => {
+                const heading = document.getElementById(id);
+                heading?.focus({ preventScroll: true });
+                heading?.closest(".panel")?.scrollIntoView({ block: "start" });
+              }}
+            >
+              <span aria-hidden="true">0{i + 1}</span>
+              {label}
+            </button>
+          ))}
+        </div>
+        <p>
+          <strong>Transfer warning</strong> Fusion V2 scored 34 of 41 scans
+          labelled Normal as HIGH in a separate hospital dataset. Scores cannot
+          establish a diagnosis.
+        </p>
+      </div>
       <Coverage />
       {error ? (
         <p role="alert">{error}</p>
@@ -231,7 +262,9 @@ export function Research() {
       )}
       <div className="panel">
         <small>03 / Dataset audit</small>
-        <h3>Where did the images come from?</h3>
+        <h3 id="sources" tabIndex={-1}>
+          Where did the images come from?
+        </h3>
         <p>
           21,171 readable source entries, including reference copies,
           represented 8,048 distinct files. Repeated scans and uncertain labels

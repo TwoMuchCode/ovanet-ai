@@ -57,3 +57,7 @@ Added an interactive synthetic layer explorer alongside the existing animation, 
 ## Phase 5.4 | Verification complete
 
 Added Score navigation, focus restoration and narrow-screen review controls. Verified desktop and mobile layouts, multiple-file handling, review navigation and filtered selection. Both Edge workflows, lint, production build and 134 Python tests passed. No known blocking regression. Physical phones and other browser engines remain unverified. [Startup and review guide](PHASE_5_4.md). Next check the guide on a physical phone before release preparation.
+
+## Phase 5.5 | Synthetic showcase
+
+Research Lab now highlights hospital transfer and offers keyboard-accessible section navigation. Fixed decorative numbering in the accessible labels after a browser timeout. Lint, build and both Edge workflows passed. Recorded a silent captioned synthetic walkthrough with a temporary database. Decoded all 697 frames. Packaged a self-contained offline case study with a reviewed video hash. Switched the playback test to property polling to respect the page security policy. Offline Edge playback and 360/1366 layouts passed. Open .local/portfolio/OvaNet.html directly. Next document the architecture, privacy gate and interview guide and run Python regression tests.

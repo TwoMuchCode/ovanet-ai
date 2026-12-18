@@ -133,3 +133,48 @@
     font-size: 0.8rem;
   }
 }
+
+.lab-guide {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.lab-guide [role="group"] {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lab-guide button span {
+  font:
+    500 0.8rem "IBM Plex Mono",
+    monospace;
+  color: var(--aqua);
+  margin-right: 8px;
+}
+.lab-guide p {
+  flex: 1 1 360px;
+  border-left: 2px solid var(--lime);
+  padding-left: 16px;
+  margin: 0;
+  font-size: 0.92rem;
+}
+.lab-guide strong {
+  color: var(--lime);
+  margin-right: 0.4em;
+}
+.lab > .panel {
+  scroll-margin-top: 102px;
+}
+@media (max-width: 540px) {
+  .lab-guide {
+    gap: 16px;
+  }
+  .lab-guide button {
+    flex: auto;
+    padding: 10px;
+  }
+  .lab > .panel {
+    scroll-margin-top: 78px;
+  }
+}

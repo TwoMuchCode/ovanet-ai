@@ -286,6 +286,11 @@ def check(url):
         fits()
         button("Menu").click()
         page.get_by_role("link", name="Research Lab").click()
+        for label, section in [("Dataset audit", "sources"), ("Model comparison", "transfer"), ("Coverage", "coverage")]:
+            button(label).click()
+            expect(page.locator("#" + section)).to_be_focused()
+            expect(page.locator("#" + section)).to_be_in_viewport()
+            fits()
         button("182 decisive").click()
         expect(page.get_by_text("91.2%", exact=True)).to_be_visible()
         button("Reserved stress split").click()
